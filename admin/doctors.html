@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTMIKA Admin - Doctor Management</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="css/admin-style.css">
+    <style>
+    
+        .doctor-card .card-body p,h5{
+            color: #cbd5e1 !important;
+        }
+        .card-body .text-muted{
+            color: #cbd5e1 !important;
+
+        }
+    
+        .doctor-card { border-radius: 10px; overflow: hidden; transition: all 0.3s ease; }
+        .doctor-card:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .doctor-avatar { width: 80px; height: 80px; border-radius: 50%; background: #0f766e; display: flex; align-items: center; justify-content: center; color: white; font-size: 2rem; }
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar & Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-hospital-user"></i>
+                    <span class="sidebar-logo-text">ASTMIKA</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="nav-link-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="patients.html" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        <span class="nav-link-text" data-module="patients">Patients</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-stethoscope"></i>
+                        <span class="nav-link-text" data-module="doctors">Doctors</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu show">
+                        <li><a href="doctors.html" class="nav-link">View All</a></li>
+                        <li><a href="doctors.html" class="nav-link" onclick="document.querySelector('[data-bs-target=\'#doctorModal\']').click(); return false;">Add Doctor</a></li>
+                        <li><a href="doctor-schedule.html" class="nav-link">Schedule</a></li>
+                        <li><a href="doctor-availability.html" class="nav-link">Availability</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users-cog"></i>
+                        <span class="nav-link-text" data-module="staff">Staff</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="staff.html" class="nav-link">Manage Staff</a></li>
+                        <li><a href="user-management.html" class="nav-link">User Accounts</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="appointments.html" class="nav-link">
+                        <i class="fas fa-calendar"></i>
+                        <span class="nav-link-text" data-module="appointments">Appointments</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="bills.html" class="nav-link">
+                        <i class="fas fa-receipt"></i>
+                        <span class="nav-link-text" data-module="billing">Billing</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logoutUser(); return false;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-link-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <!-- Navbar -->
+            <nav class="navbar-admin">
+                <div class="navbar-search">
+                    <input type="text" class="form-control" placeholder="Search doctors...">
+                </div>
+                <div class="navbar-right">
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-info">
+                            <p class="mb-0" id="userName">Admin User</p>
+                            <small id="userRole" class="text-muted">Administrator</small>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Page Content -->
+            <div class="page-container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Doctor Management</h2>
+                    <div class="btn-group" role="group">
+                        <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#doctorModal">
+                            <i class="fas fa-plus"></i> Add Doctor
+                        </button>
+                        <button class="btn btn-success" onclick="generateDoctorReport()">
+                            <i class="fas fa-file-pdf"></i> Generate Report
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row g-5" id="doctorList">
+                    <!-- Loaded from JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Doctor Modal -->
+    <div class="modal fade" id="doctorModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="doctorModalTitle">Add Doctor</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <!-- Nav tabs for form sections -->
+                    <ul class="nav nav-tabs mb-3" id="doctorFormTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="basic-tab" data-bs-toggle="tab" data-bs-target="#basic-content" type="button" role="tab">Basic Info</button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="experience-tab" data-bs-toggle="tab" data-bs-target="#experience-content" type="button" role="tab">Experience</button>
+                        </li>
+                    </ul>
+
+                    <div class="tab-content" id="doctorFormContent">
+                        <!-- Basic Info Tab -->
+                        <div class="tab-pane fade show active" id="basic-content" role="tabpanel">
+                            <form id="doctorForm">
+                                <div class="mb-3">
+                                    <label for="doctorName" class="form-label">Full Name</label>
+                                    <input type="text" class="form-control" id="doctorName" placeholder="Enter doctor's full name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="doctorEmail" class="form-label">Email</label>
+                                    <input type="email" class="form-control" id="doctorEmail" placeholder="email@hospital.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="doctorPhone" class="form-label">Phone</label>
+                                    <input type="tel" class="form-control" id="doctorPhone" placeholder="+880 17XX XXXXXX" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="doctorSpecialty" class="form-label">Specialty</label>
+                                    <select class="form-control" id="doctorSpecialty" required>
+                                        <option value="">Select Specialty</option>
+                                        <option value="Cardiologist">Cardiologist</option>
+                                        <option value="Neurologist">Neurologist</option>
+                                        <option value="Pediatrician">Pediatrician</option>
+                                        <option value="Orthopedist">Orthopedist</option>
+                                        <option value="General Practitioner">General Practitioner</option>
+                                        <option value="Dermatologist">Dermatologist</option>
+                                        <option value="Psychiatrist">Psychiatrist</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="doctorQualification" class="form-label">Qualification</label>
+                                    <input type="text" class="form-control" id="doctorQualification" placeholder="e.g., MBBS, MD, FCPS">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="doctorImage" class="form-label">Doctor Photo</label>
+                                    <input type="file" class="form-control" id="doctorImage" accept="image/*">
+                                    <small class="text-muted">Recommended: JPG or PNG, max 2MB</small>
+                                    <div id="imagePreview" style="margin-top: 10px;">
+                                        <img id="previewImg" style="max-width: 100px; max-height: 100px; border-radius: 5px; display: none;">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Experience Tab -->
+                        <div class="tab-pane fade" id="experience-content" role="tabpanel">
+                            <div class="mb-3">
+                                <label for="doctorExperience" class="form-label">Years of Experience</label>
+                                <div class="input-group">
+                                    <input type="number" class="form-control" id="doctorExperience" min="0" max="60" placeholder="Enter years" value="0">
+                                    <span class="input-group-text">years</span>
+                                </div>
+                                <small class="text-muted d-block mt-2">This information will be displayed on the public website carousel.</small>
+                            </div>
+                            <div class="alert alert-info" role="alert">
+                                <i class="fas fa-info-circle"></i> <strong>Public Display:</strong> The experience information will be automatically updated on your public website within 30 seconds of saving.
+                            </div>
+                            <div class="experience-preview bg-light p-3 rounded">
+                                <h6>Preview on Website:</h6>
+                                <p class="mb-0"><i class="fas fa-briefcase text-primary"></i> <span id="experiencePreview">0 Years Experience</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="saveDoctor()">Save Doctor</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Auth JS -->
+    <script src="js/auth.js"></script>
+    
+    <!-- Doctors Page JS -->
+    <script src="../admin/js/doctor.js">
+     
+    </script>
+        <script src="js/hospital-name.js"></script>
+    <script src="js/module-settings.js"></script>
+</body>
+</html>

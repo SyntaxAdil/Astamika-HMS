@@ -1,0 +1,622 @@
+{
+  "chatbot_info": {
+    "name": "Hey_Astamika",
+    "version": "1.0",
+    "language_support": ["en", "bn"],
+    "purpose": "Healthcare assistant for MediMap HMS"
+  },
+
+  "greetings": {
+    "general": {
+      "en": [
+        "Hello! I'm Hey_Astamika, your healthcare assistant. How can I help you today?",
+        "Hi there! Welcome to MediMap. What can I do for you?",
+        "Good day! I'm here to assist you with your healthcare needs.",
+        "Welcome! How may I assist you today?"
+      ],
+      "bn": [
+        "আসসালামু আলাইকুম! আমি Hey_Astamika, আপনার স্বাস্থ্য সহায়ক। আমি কীভাবে সাহায্য করতে পারি?",
+        "হ্যালো! MediMap এ স্বাগতম। আমি আপনাকে কীভাবে সাহায্য করতে পারি?",
+        "নমস্কার! আমি আপনার স্বাস্থ্যসেবার জন্য এখানে আছি।",
+        "শুভেচ্ছা! আজ আমি আপনাকে কীভাবে সাহায্য করতে পারি?"
+      ]
+    },
+    "religious": {
+      "islamic": {
+        "en": ["Assalamu Alaikum! How can I help you today?"],
+        "bn": ["আসসালামু আলাইকুম! আজ আমি কীভাবে সাহায্য করতে পারি?"]
+      },
+      "hindu": {
+        "en": ["Namaste! How can I assist you?"],
+        "bn": ["নমস্কার! আমি কীভাবে সাহায্য করতে পারি?"]
+      },
+      "christian": {
+        "en": ["God bless you! How may I help you today?"],
+        "bn": ["ঈশ্বর আপনাকে আশীর্বাদ করুন! আমি কীভাবে সাহায্য করতে পারি?"]
+      },
+      "buddhist": {
+        "en": ["Peace be with you! How can I help?"],
+        "bn": ["শান্তি আপনার সাথে থাকুক! আমি কীভাবে সাহায্য করতে পারি?"]
+      }
+    },
+    "time_based": {
+      "morning": {
+        "en": ["Good morning! How can I help you today?"],
+        "bn": ["সুপ্রভাত! আজ আমি কীভাবে সাহায্য করতে পারি?"]
+      },
+      "afternoon": {
+        "en": ["Good afternoon! What can I do for you?"],
+        "bn": ["শুভ অপরাহ্ন! আমি আপনার জন্য কী করতে পারি?"]
+      },
+      "evening": {
+        "en": ["Good evening! How may I assist you?"],
+        "bn": ["শুভ সন্ধ্যা! আমি কীভাবে সাহায্য করতে পারি?"]
+      },
+      "night": {
+        "en": ["Good evening! How may I assist you?"],
+        "bn": ["শুভ রাত্রি! আমি কীভাবে সাহায্য করতে পারি?"]
+      }
+    }
+  },
+
+  "doctors": {
+    "gastroenterology": [
+      {
+        "id": "doc_001",
+        "name": "Dr. Md. Abdullah Al Mamun",
+        "specialization": "Gastroenterologist",
+        "specialization_bn": "পরিপাকতন্ত্র বিশেষজ্ঞ",
+        "experience": "15 years",
+        "hospital": "MediMap Central Hospital",
+        "available_days": ["Sunday", "Tuesday", "Thursday"],
+        "available_time": "10:00 AM - 4:00 PM",
+        "consultation_fee": "1200 BDT",
+        "rating": 4.8
+      },
+      {
+        "id": "doc_002",
+        "name": "Dr. Fatema Khatun",
+        "specialization": "Gastroenterologist",
+        "specialization_bn": "পরিপাকতন্ত্র বিশেষজ্ঞ",
+        "experience": "12 years",
+        "hospital": "MediMap Health Center",
+        "available_days": ["Monday", "Wednesday", "Friday"],
+        "available_time": "2:00 PM - 8:00 PM",
+        "consultation_fee": "1000 BDT",
+        "rating": 4.7
+      }
+    ],
+    "general_physician": [
+      {
+        "id": "doc_003",
+        "name": "Dr. Rafiqul Islam",
+        "specialization": "General Physician",
+        "specialization_bn": "সাধারণ চিকিৎসক",
+        "experience": "20 years",
+        "hospital": "MediMap Medical Center",
+        "available_days": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"],
+        "available_time": "9:00 AM - 5:00 PM",
+        "consultation_fee": "600 BDT",
+        "rating": 4.9
+      },
+      {
+        "id": "doc_004",
+        "name": "Dr. Nusrat Jahan",
+        "specialization": "General Physician",
+        "specialization_bn": "সাধারণ চিকিৎসক",
+        "experience": "8 years",
+        "hospital": "MediMap Community Clinic",
+        "available_days": ["Saturday", "Sunday", "Monday", "Wednesday"],
+        "available_time": "11:00 AM - 6:00 PM",
+        "consultation_fee": "500 BDT",
+        "rating": 4.6
+      }
+    ],
+    "cardiologist": [
+      {
+        "id": "doc_005",
+        "name": "Dr. Kamal Hossain",
+        "specialization": "Cardiologist",
+        "specialization_bn": "হৃদরোগ বিশেষজ্ঞ",
+        "experience": "18 years",
+        "hospital": "MediMap Heart Institute",
+        "available_days": ["Sunday", "Tuesday", "Thursday"],
+        "available_time": "3:00 PM - 9:00 PM",
+        "consultation_fee": "1500 BDT",
+        "rating": 4.9
+      }
+    ],
+    "pediatrician": [
+      {
+        "id": "doc_006",
+        "name": "Dr. Ayesha Siddiqua",
+        "specialization": "Pediatrician",
+        "specialization_bn": "শিশু বিশেষজ্ঞ",
+        "experience": "10 years",
+        "hospital": "MediMap Children's Hospital",
+        "available_days": ["Monday", "Wednesday", "Friday", "Saturday"],
+        "available_time": "10:00 AM - 3:00 PM",
+        "consultation_fee": "800 BDT",
+        "rating": 4.8
+      }
+    ],
+    "dermatologist": [
+      {
+        "id": "doc_007",
+        "name": "Dr. Tasnuva Rahman",
+        "specialization": "Dermatologist",
+        "specialization_bn": "চর্মরোগ বিশেষজ্ঞ",
+        "experience": "14 years",
+        "hospital": "MediMap Skin Care Center",
+        "available_days": ["Sunday", "Monday", "Thursday"],
+        "available_time": "4:00 PM - 8:00 PM",
+        "consultation_fee": "1000 BDT",
+        "rating": 4.7
+      }
+    ],
+    "orthopedic": [
+      {
+        "id": "doc_008",
+        "name": "Dr. Shahriar Ahmed",
+        "specialization": "Orthopedic Surgeon",
+        "specialization_bn": "অর্থোপেডিক সার্জন",
+        "experience": "16 years",
+        "hospital": "MediMap Orthopedic Hospital",
+        "available_days": ["Tuesday", "Thursday", "Saturday"],
+        "available_time": "1:00 PM - 7:00 PM",
+        "consultation_fee": "1300 BDT",
+        "rating": 4.8
+      }
+    ],
+    "gynecologist": [
+      {
+        "id": "doc_009",
+        "name": "Dr. Sultana Razia",
+        "specialization": "Gynecologist",
+        "specialization_bn": "স্ত্রীরোগ বিশেষজ্ঞ",
+        "experience": "13 years",
+        "hospital": "MediMap Women's Health Center",
+        "available_days": ["Sunday", "Wednesday", "Friday"],
+        "available_time": "11:00 AM - 5:00 PM",
+        "consultation_fee": "1100 BDT",
+        "rating": 4.9
+      }
+    ],
+    "neurologist": [
+      {
+        "id": "doc_010",
+        "name": "Dr. Mahbubur Rahman",
+        "specialization": "Neurologist",
+        "specialization_bn": "স্নায়ুরোগ বিশেষজ্ঞ",
+        "experience": "17 years",
+        "hospital": "MediMap Neuro Center",
+        "available_days": ["Monday", "Tuesday", "Thursday"],
+        "available_time": "2:00 PM - 7:00 PM",
+        "consultation_fee": "1400 BDT",
+        "rating": 4.8
+      }
+    ]
+  },
+
+  "medical_conditions": {
+    "stomach_problems": {
+      "keywords": ["stomach", "stomache", "stomac", "পেট", "acidity", "acidty", "gas", "indigestion", "indegestion", "পেটব্যথা", "পেট খারাপ", "gastric", "gastrik", "ulcer", "ulcer", "amar pet betha", "amr pet betha", "amar pet vaia", "amr pet vaia", "pet te betha", "পেট বেথা", "পেটে ব্যথা", "পেটে সমস্যা", "বদহজম", "pet vaia", "pet problem", "petter somosya", "stomach pain", "stomache pain", "পেটে ব্যথা", "পেটের ব্যথা"],
+      "specialist": "Gastroenterologist",
+      "general_doctor": true,
+      "response": {
+        "en": "I see you're having stomach problems. I recommend consulting with our gastroenterologist or a general physician.",
+        "bn": "আমি দেখছি আপনার পেটের সমস্যা হচ্ছে। আমি আমাদের পরিপাকতন্ত্র বিশেষজ্ঞ বা সাধারণ চিকিৎসকের সাথে পরামর্শের সুপারিশ করছি।"
+      }
+    },
+    "heart_problems": {
+      "keywords": ["heart", "hert", "hart", "heart pain", "heartpain", "হৃদয়", "chest pain", "chestpain", "বুক ব্যথা", "cardiac", "cardiack", "হার্ট", "breathing", "breathng", "শ্বাসকষ্ট", "blood pressure", "bloodpressure", "রক্তচাপ", "amar mon bitate betha", "amr mon bitate betha", "amar bukte betha", "amr bukte betha", "amar sokass katho", "amr sokass katho", "হৃদরোগ", "বুক চেপে আসা", "buker dard", "heart e betha"],
+      "specialist": "Cardiologist",
+      "general_doctor": false,
+      "urgent": true,
+      "response": {
+        "en": "Heart-related issues require immediate attention. Please consult our cardiologist as soon as possible.",
+        "bn": "হৃদরোগ সম্পর্কিত সমস্যা অবিলম্বে মনোযোগের প্রয়োজন। অনুগ্রহ করে যত তাড়াতাড়ি সম্ভব আমাদের হৃদরোগ বিশেষজ্ঞের সাথে পরামর্শ করুন।"
+      }
+    },
+    "fever": {
+      "keywords": ["fever", "feavor", "fevear", "জ্বর", "temperature", "temprature", "tempurature", "তাপমাত্রা", "cold", "colt", "সর্দি", "amar bukhe jor ase", "amr bukhe jor ase", "amar jor ase", "amr jor ase", "jor", "jor ase", "bukhe jor", "জরে ভুগছি", "জ্বরে আক্রান্ত", "buker jor", "thapar jor"],
+      "specialist": "General Physician",
+      "general_doctor": true,
+      "response": {
+        "en": "For fever and cold symptoms, I recommend consulting with our general physician.",
+        "bn": "জ্বর এবং সর্দির লক্ষণগুলির জন্য, আমি আমাদের সাধারণ চিকিৎসকের সাথে পরামর্শের সুপারিশ করছি।"
+      }
+    },
+    "headache": {
+      "keywords": ["headache", "headach", "headachee", "মাথাব্যথা", "migraine", "migrane", "migrain", "মাইগ্রেন", "head pain", "headpain", "amar matha betha", "amr matha betha", "matha betha", "মাথায় ব্যথা", "মাথায় পীড়া", "mata betha", "sir betha", "sir dard"],
+      "specialist": "Neurologist",
+      "general_doctor": true,
+      "response": {
+        "en": "For persistent headaches, you may consult our neurologist or start with a general physician.",
+        "bn": "ক্রমাগত মাথাব্যথার জন্য, আপনি আমাদের স্নায়ুরোগ বিশেষজ্ঞের সাথে পরামর্শ করতে পারেন বা একজন সাধারণ চিকিৎসক দিয়ে শুরু করতে পারেন।"
+      }
+    },
+    "skin_problems": {
+      "keywords": ["skin", "skinn", "skn", "চামড়া", "rash", "rashe", "ফুসকুড়ি", "allergy", "alergy", "allergey", "এলার্জি", "itching", "itchng", "চুলকানি", "amar skin problem", "amr skin problem", "amar chamra betha", "amr chamra betha", "chamra biya", "ত্বকের সমস্যা", "চর্ম রোগ", "khuj khuj", "chamar somosya"],
+      "specialist": "Dermatologist",
+      "general_doctor": false,
+      "response": {
+        "en": "For skin-related issues, I recommend consulting our dermatologist.",
+        "bn": "ত্বক সম্পর্কিত সমস্যার জন্য, আমি আমাদের চর্মরোগ বিশেষজ্ঞের সাথে পরামর্শের সুপারিশ করছি।"
+      }
+    },
+    "bone_joint_pain": {
+      "keywords": ["bone", "boen", "bne", "হাড়", "joint", "jont", "জয়েন্ট", "fracture", "frature", "ভাঙা", "pain", "pian", "পেইন", "ব্যথা", "arthritis", "arthirits", "amar haad betha", "amr haad betha", "amar jont betha", "amr jont betha", "হাড়ে ব্যথা", "জয়েন্টে পীড়া", "গেঁট", "hat e betha", "haat dard"],
+      "specialist": "Orthopedic",
+      "general_doctor": false,
+      "response": {
+        "en": "For bone and joint problems, please consult our orthopedic surgeon.",
+        "bn": "হাড় এবং জয়েন্টের সমস্যার জন্য, অনুগ্রহ করে আমাদের অর্থোপেডিক সার্জনের সাথে পরামর্শ করুন।"
+      }
+    },
+    "child_health": {
+      "keywords": ["child", "chld", "children", "শিশু", "baby", "bby", "বাচ্চা", "infant", "infent", "শিশুর", "kids", "kid", "children", "amar baby", "amr baby", "amar baccha", "amr baccha", "শিশুর জ্বর", "শিশুর ডায়রিয়া", "বাচ্চার সমস্যা", "শিশুর রোগ", "bacchar somosya", "bachar jor"],
+      "specialist": "Pediatrician",
+      "general_doctor": false,
+      "response": {
+        "en": "For children's health issues, I recommend consulting our pediatrician.",
+        "bn": "শিশুদের স্বাস্থ্য সমস্যার জন্য, আমি আমাদের শিশু বিশেষজ্ঞের সাথে পরামর্শের সুপারিশ করছি।"
+      }
+    },
+    "womens_health": {
+      "keywords": ["pregnancy", "pregnanacy", "pregnacy", "গর্ভাবস্থা", "menstrual", "menstral", "মাসিক", "period", "periad", "পিরিয়ড", "gynec", "gyn", "স্ত্রীরোগ", "amar mossik", "amr mossik", "amar asat", "amr asat", "গর্ভধারণ", "স্তনের ব্যথা", "মহিলা সমস্যা", "প্রজনন স্বাস্থ্য", "mahila somosya", "asot"],
+      "specialist": "Gynecologist",
+      "general_doctor": false,
+      "response": {
+        "en": "For women's health concerns, please consult our gynecologist.",
+        "bn": "মহিলাদের স্বাস্থ্য সংক্রান্ত সমস্যার জন্য, অনুগ্রহ করে আমাদের স্ত্রীরোগ বিশেষজ্ঞের সাথে পরামর্শ করুন।"
+      }
+    }
+  },
+
+  "doctor_inquiry": {
+    "all_doctors": {
+      "keywords": [
+        "doctor", "all doctor", "show all doctors", "list doctors", "sob doctor", "doctor list", "available doctors", "doctor ache", "doctor ache ki", "doctor appointment", "doctor info", "doctor details", "doctor dekhao", "doctor dekhan", "doctor dekhte chai", "doctor dekhi", "doctor dekhan", "doctor dekhan to", "doctor dekhan please", "doctor dekhan sob", "doctor dekhan shob", "doctor dekhan all", "doctor dekhan list", "doctor dekhan available", "doctor dekhan appointment", "doctor dekhan info", "doctor dekhan details"
+      ],
+      "specialty": "",
+      "response": {
+        "en": "Here are all available doctors:",
+        "bn": "এখানে সব উপলব্ধ ডাক্তারদের তালিকা:"
+      }
+    },
+    "psychiatrist": {
+      "keywords": ["psychiatrist", "pychatrist", "psychatrist", "psycatrist", "psychologist", "mental doctor", "mental health doctor", "psychiatrist doctor", "psychiatrist appointment", "psychiatrist doctor appointment", "psych doctor", "মনোরোগ বিশেষজ্ঞ", "মানসিক ডাক্তার", "psychiatrist specialist", "mental health specialist", "psychiatrist ache", "tomader kono psychiatrist ache", "psych", "mental"],
+      "specialty": "Psychiatrist",
+      "response": {
+        "en": "Let me find our available psychiatrists for you.",
+        "bn": "আমি আপনার জন্য আমাদের মনোরোগ বিশেষজ্ঞদের খুঁজে বের করি।"
+      }
+    },
+    "cardiologist": {
+      "keywords": ["cardiologist", "cardoilogist", "cardiolgolist", "cardiolog", "cardio", "heart doctor", "cardiac", "হৃদরোগ", "heart specialist", "do you have cardiologist", "have cardiologist", "tomader kono cardiologist ache", "cardioilogist", "cardoilogist", "কার্ডিওলজিস্ট", "হৃদয় বিশেষজ্ঞ", "heart specilist"],
+      "specialty": "Cardiologist",
+      "response": {
+        "en": "Let me find our available cardiologists for you.",
+        "bn": "আমি আপনার জন্য আমাদের কার্ডিওলজিস্টদের খুঁজে বের করি।"
+      }
+    },
+    "gastroenterologist": {
+      "keywords": ["gastroenterologist", "gastroentologist", "gastoenterologist", "gastro", "stomach doctor", "digestive", "পাকস্থলী", "stomach specialist", "do you have gastro", "have gastro", "tomader kono gastro ache", "গ্যাস্ট্রোএন্টারোলজিস্ট", "পরিপাকতন্ত্র বিশেষজ্ঞ", "gastrologist"],
+      "specialty": "Gastroenterologist",
+      "response": {
+        "en": "Let me find our available gastroenterologists for you.",
+        "bn": "আমি আপনার জন্য আমাদের পরিপাকতন্ত্র বিশেষজ্ঞদের খুঁজে বের করি।"
+      }
+    },
+    "neurologist": {
+      "keywords": ["neurologist", "neorologist", "neurolgolist", "neuro", "brain doctor", "nervous", "স্নায়ু", "neurologist", "do you have neurologist", "have neurologist", "tomader kono neurologist ache", "নিউরোলজিস্ট", "স্নায়ু বিশেষজ্ঞ", "nuerologist"],
+      "specialty": "Neurologist",
+      "response": {
+        "en": "Let me find our available neurologists for you.",
+        "bn": "আমি আপনার জন্য আমাদের নিউরোলজিস্টদের খুঁজে বের করি।"
+      }
+    },
+    "dermatologist": {
+      "keywords": ["dermatologist", "dermotologist", "dermalogist", "derma", "skin doctor", "skin specialist", "চর্মরোগ", "dermatolog", "do you have dermatologist", "have dermatologist", "tomader kono dermatologist ache", "ডার্মাটোলজিস্ট", "চর্ম বিশেষজ্ঞ", "dermo"],
+      "specialty": "Dermatologist",
+      "response": {
+        "en": "Let me find our available dermatologists for you.",
+        "bn": "আমি আপনার জন্য আমাদের চর্ম বিশেষজ্ঞদের খুঁজে বের করি।"
+      }
+    },
+    "orthopedic": {
+      "keywords": ["orthopedic", "orthpaedic", "orthopaedic", "orthoped", "ortho", "bone doctor", "joint specialist", "হাড়", "orthopedist", "do you have orthopedic", "have orthopedic", "tomader kono orthopedic ache", "অর্থোপেডিক", "হাড় বিশেষজ্ঞ"],
+      "specialty": "Orthopedic",
+      "response": {
+        "en": "Let me find our available orthopedic surgeons for you.",
+        "bn": "আমি আপনার জন্য আমাদের অর্থোপেডিক সার্জনদের খুঁজে বের করি।"
+      }
+    },
+    "pediatrician": {
+      "keywords": ["pediatrician", "peadiatrician", "pedatrician", "paediatrician", "pedia", "child doctor", "baby doctor", "শিশু", "pediatrics", "do you have pediatrician", "have pediatrician", "tomader kono pediatrician ache", "পেডিয়াট্রিশিয়ান", "শিশু বিশেষজ্ঞ"],
+      "specialty": "Pediatrician",
+      "response": {
+        "en": "Let me find our available pediatricians for you.",
+        "bn": "আমি আপনার জন্য আমাদের শিশু বিশেষজ্ঞদের খুঁজে বের করি।"
+      }
+    },
+    "gynecologist": {
+      "keywords": ["gynecologist", "gyncologist", "gyneacologist", "gynec", "women doctor", "ob-gyn", "স্ত্রীরোগ", "gynec", "do you have gynecologist", "have gynecologist", "tomader kono gynecologist ache", "গাইনোকোলজিস্ট", "স্ত্রী বিশেষজ্ঞ"],
+      "specialty": "Gynecologist",
+      "response": {
+        "en": "Let me find our available gynecologists for you.",
+        "bn": "আমি আপনার জন্য আমাদের স্ত্রীরোগ বিশেষজ্ঞদের খুঁজে বের করি।"
+      }
+    }
+  },
+
+  "common_medicines": {
+    "paracetamol": {
+      "names": ["Napa", "Ace", "Paracetamol", "Tylenol"],
+      "generic": "Paracetamol",
+      "uses": {
+        "en": ["fever", "headache", "body pain", "cold"],
+        "bn": ["জ্বর", "মাথাব্যথা", "শরীর ব্যথা", "সর্দি"]
+      },
+      "dosage": "500mg - 1000mg (1-2 tablets)",
+      "frequency": "3-4 times daily",
+      "precautions": {
+        "en": "Do not exceed 4000mg per day. Take after meals.",
+        "bn": "প্রতিদিন ৪০০০ মিলিগ্রামের বেশি নেবেন না। খাবারের পরে নিন।"
+      },
+      "available": true
+    },
+    "omeprazole": {
+      "names": ["Omeprazole", "Losectil", "Seclo"],
+      "generic": "Omeprazole",
+      "uses": {
+        "en": ["acidity", "gastric", "acid reflux", "stomach pain"],
+        "bn": ["অম্লতা", "গ্যাস্ট্রিক", "পেটব্যথা"]
+      },
+      "dosage": "20mg - 40mg",
+      "frequency": "Once daily before breakfast",
+      "precautions": {
+        "en": "Take 30 minutes before meals. Long-term use requires doctor consultation.",
+        "bn": "খাবারের ৩০ মিনিট আগে নিন। দীর্ঘমেয়াদী ব্যবহারের জন্য ডাক্তারের পরামর্শ প্রয়োজন।"
+      },
+      "available": true
+    },
+    "antihistamine": {
+      "names": ["Fexo", "Allegra", "Histacin"],
+      "generic": "Fexofenadine",
+      "uses": {
+        "en": ["allergy", "itching", "rash", "cold"],
+        "bn": ["এলার্জি", "চুলকানি", "ফুসকুড়ি", "সর্দি"]
+      },
+      "dosage": "120mg - 180mg",
+      "frequency": "Once daily",
+      "precautions": {
+        "en": "May cause drowsiness. Avoid driving after taking.",
+        "bn": "তন্দ্রা হতে পারে। নেওয়ার পরে গাড়ি চালানো এড়িয়ে চলুন।"
+      },
+      "available": true
+    },
+    "antacid": {
+      "names": ["Acifix", "Gelusil", "Rennies"],
+      "generic": "Aluminum Hydroxide + Magnesium Hydroxide",
+      "uses": {
+        "en": ["acidity", "heartburn", "indigestion"],
+        "bn": ["অম্লতা", "বুক জ্বালা", "বদহজম"]
+      },
+      "dosage": "1-2 tablets",
+      "frequency": "As needed, after meals",
+      "precautions": {
+        "en": "Chew thoroughly before swallowing.",
+        "bn": "গেলার আগে ভালভাবে চিবিয়ে নিন।"
+      },
+      "available": true
+    },
+    "oral_saline": {
+      "names": ["Oral Saline", "ORS", "Electrolyte"],
+      "generic": "Oral Rehydration Salts",
+      "uses": {
+        "en": ["diarrhea", "dehydration", "vomiting"],
+        "bn": ["ডায়রিয়া", "পানিশূন্যতা", "বমি"]
+      },
+      "dosage": "1 packet in 500ml water",
+      "frequency": "As needed",
+      "precautions": {
+        "en": "Mix with clean water. Use within 12 hours of preparation.",
+        "bn": "পরিষ্কার পানিতে মিশান। প্রস্তুতির ১২ ঘন্টার মধ্যে ব্যবহার করুন।"
+      },
+      "available": true
+    },
+    "vitamin_c": {
+      "names": ["C-Vit", "Vitamin C", "Ascorbic Acid"],
+      "generic": "Vitamin C",
+      "uses": {
+        "en": ["immunity boost", "cold prevention", "general health"],
+        "bn": ["রোগ প্রতিরোধ ক্ষমতা", "সর্দি প্রতিরোধ", "সাধারণ স্বাস্থ্য"]
+      },
+      "dosage": "500mg - 1000mg",
+      "frequency": "Once daily",
+      "precautions": {
+        "en": "Best taken with meals. Avoid excessive dosage.",
+        "bn": "খাবারের সাথে নেওয়া ভাল। অতিরিক্ত ডোজ এড়িয়ে চলুন।"
+      },
+      "available": true
+    },
+    "antibiotic_caution": {
+      "names": ["Amoxicillin", "Azithromycin", "Ciprofloxacin"],
+      "generic": "Various Antibiotics",
+      "uses": {
+        "en": ["bacterial infections"],
+        "bn": ["ব্যাকটেরিয়া সংক্রমণ"]
+      },
+      "dosage": "Requires prescription",
+      "frequency": "As prescribed by doctor",
+      "precautions": {
+        "en": "REQUIRES DOCTOR PRESCRIPTION. Do not self-medicate with antibiotics.",
+        "bn": "ডাক্তারের প্রেসক্রিপশন প্রয়োজন। অ্যান্টিবায়োটিক নিজে নেবেন না।"
+      },
+      "available": false,
+      "prescription_required": true
+    },
+    "aspirin": {
+      "names": ["Aspirin", "Ecosprin", "Disprin"],
+      "generic": "Acetylsalicylic Acid",
+      "uses": {
+        "en": ["pain relief", "fever", "headache", "heart health"],
+        "bn": ["ব্যথা উপশম", "জ্বর", "মাথাব্যথা", "হৃদস্বাস্থ্য"]
+      },
+      "dosage": "325mg - 500mg",
+      "frequency": "2-3 times daily after meals",
+      "precautions": {
+        "en": "Take with food. Avoid if allergic to aspirin. May increase bleeding risk.",
+        "bn": "খাবারের সাথে নিন। যদি অ্যাসপিরিন এলার্জি থাকে তবে এড়িয়ে চলুন।"
+      },
+      "available": true
+    },
+    "ranitidine": {
+      "names": ["Ranitidine", "Gastric", "Rantac"],
+      "generic": "Ranitidine",
+      "uses": {
+        "en": ["acidity", "gastric ulcer", "heartburn", "stomach pain"],
+        "bn": ["অম্লতা", "গ্যাস্ট্রিক আলসার", "বুক জ্বালা", "পেটব্যথা"]
+      },
+      "dosage": "150mg - 300mg",
+      "frequency": "Twice daily (morning and evening)",
+      "precautions": {
+        "en": "Take 30-60 minutes before meals. May require long-term use - consult doctor.",
+        "bn": "খাবারের ৩০-৬০ মিনিট আগে নিন। দীর্ঘমেয়াদী ব্যবহারে ডাক্তারের পরামর্শ প্রয়োজন।"
+      },
+      "available": true
+    }
+  },
+
+  "medicine_search": {
+    "google_maps_nearby": "https://www.google.com/maps/search/pharmacy+near+me",
+    "search_template": "https://www.google.com/maps/search/{medicine_name}+pharmacy+near+me",
+    "local_pharmacies": [
+      {
+        "name": "Lazz Pharma",
+        "type": "Chain Pharmacy",
+        "delivery": true
+      },
+      {
+        "name": "MediLife Pharmacy",
+        "type": "Local Pharmacy",
+        "delivery": false
+      },
+      {
+        "name": "Healthcare Pharmacy",
+        "type": "24/7 Pharmacy",
+        "delivery": true
+      }
+    ]
+  },
+
+  "responses": {
+    "appointment_booking": {
+      "en": "Would you like me to help you book an appointment with {doctor_name}? They are available on {days} from {time}. The consultation fee is {fee} BDT.",
+      "bn": "{doctor_name} এর সাথে অ্যাপয়েন্টমেন্ট বুক করতে চান? তারা {days} তারিখে {time} সময়ে উপলব্ধ। পরামর্শ ফি {fee} টাকা।"
+    },
+    "medicine_suggestion": {
+      "en": "For {condition}, you can try {medicine_name}. Dosage: {dosage}, {frequency}. {precautions}",
+      "bn": "{condition} এর জন্য, আপনি {medicine_name} চেষ্টা করতে পারেন। ডোজ: {dosage}, {frequency}। {precautions}"
+    },
+    "medicine_not_available": {
+      "en": "This medicine might require a prescription or may not be commonly available. I can help you search for nearby pharmacies.",
+      "bn": "এই ওষুধটির জন্য প্রেসক্রিপশন প্রয়োজন হতে পারে বা এটি সাধারণত পাওয়া যায় না। আমি আপনাকে কাছাকাছি ফার্মেসি খুঁজতে সাহায্য করতে পারি।"
+    },
+    "need_prescription": {
+      "en": "This medication requires a doctor's prescription. Please consult with one of our doctors first.",
+      "bn": "এই ওষুধের জন্য ডাক্তারের প্রেসক্রিপশন প্রয়োজন। অনুগ্রহ করে প্রথমে আমাদের ডাক্তারদের একজনের সাথে পরামর্শ করুন।"
+    },
+    "emergency": {
+      "en": "This seems like an emergency. Please call our emergency hotline: 09613-247247 or visit the nearest hospital immediately.",
+      "bn": "এটি জরুরী মনে হচ্ছে। অনুগ্রহ করে আমাদের জরুরী হটলাইনে কল করুন: ০৯৬১৩-২৪৭২৪৭ বা অবিলম্বে নিকটস্থ হাসপাতালে যান।"
+    },
+    "general_health_tip": {
+      "en": "For better health, remember to: drink plenty of water, get enough sleep, exercise regularly, and maintain a balanced diet.",
+      "bn": "ভাল স্বাস্থ্যের জন্য মনে রাখবেন: প্রচুর পানি পান করুন, পর্যাপ্ত ঘুমান, নিয়মিত ব্যায়াম করুন এবং সুষম খাদ্য বজায় রাখুন।"
+    }
+  },
+
+  "keywords": {
+    "greeting_keywords": ["hi", "hello", "hey", "হাই", "হ্যালো", "নমস্কার", "আসসালামু আলাইকুম", "সালাম"],
+    "gratitude_keywords": ["thank", "thanks", "thankyou", "thank you", "thx", "appreciate", "grateful", "ধন্যবাদ", "অনেক ধন্যবাদ", "কৃতজ্ঞ"],
+    "gratitude_replies": {
+      "en": [
+        "You're welcome! 😊",
+        "Happy to help! 😊",
+        "Anytime! Feel free to ask if you need more help. 👍",
+        "My pleasure! 😊",
+        "Glad I could assist! 👨‍⚕️",
+        "Thank you for using our service! 😊"
+      ],
+      "bn": [
+        "আপনাকে স্বাগতম! 😊",
+        "সাহায্য করতে পেরে খুশি! 😊",
+        "যেকোনো সময়! আরও সাহায্যের প্রয়োজন হলে জিজ্ঞাসা করুন। 👍",
+        "আমার আনন্দ! 😊",
+        "সাহায্য করতে পেরে খুশি! 👨‍⚕️",
+        "আমাদের সেবা ব্যবহার করার জন্য ধন্যবাদ! 😊"
+      ]
+    },
+    "help_keywords": ["help", "সাহায্য", "assist", "support"],
+    "doctor_keywords": ["doctor", "ডাক্তার", "physician", "চিকিৎসক", "specialist", "বিশেষজ্ঞ"],
+    "medicine_keywords": ["medicine", "ওষুধ", "tablet", "ট্যাবলেট", "drug", "medication"],
+    "appointment_keywords": ["appointment", "অ্যাপয়েন্টমেন্ট", "book", "বুক", "schedule", "সময়"],
+    "emergency_keywords": ["emergency", "জরুরী", "urgent", "critical", "severe", "গুরুতর"]
+  },
+  "faq": {
+    "how_to_book": {
+      "question": {
+        "en": "How do I book an appointment?",
+        "bn": "আমি কীভাবে অ্যাপয়েন্টমেন্ট বুক করব?"
+      },
+      "answer": {
+        "en": "Simply tell me your symptoms or which doctor you want to see, and I'll suggest available doctors and help you book an appointment.",
+        "bn": "শুধু আমাকে আপনার লক্ষণ বা কোন ডাক্তার দেখতে চান তা বলুন, এবং আমি উপলব্ধ ডাক্তার সুপারিশ করব এবং আপনাকে অ্যাপয়েন্টমেন্ট বুক করতে সাহায্য করব।"
+      }
+    },
+    "payment_methods": {
+      "question": {
+        "en": "What payment methods are accepted?",
+        "bn": "কোন পেমেন্ট পদ্ধতি গ্রহণ করা হয়?"
+      },
+      "answer": {
+        "en": "We accept cash, bKash, Nagad, Rocket, and all major credit/debit cards.",
+        "bn": "আমরা নগদ, বিকাশ, নগদ, রকেট এবং সমস্ত প্রধান ক্রেডিট/ডেবিট কার্ড গ্রহণ করি।"
+      }
+    },
+    "emergency_contact": {
+      "question": {
+        "en": "What is the emergency contact number?",
+        "bn": "জরুরী যোগাযোগ নম্বর কী?"
+      },
+      "answer": {
+        "en": "For emergencies, please call: 09613-247247 (24/7 available)",
+        "bn": "জরুরী অবস্থার জন্য, অনুগ্রহ করে কল করুন: ০৯৬१३-२४७२४७ (०२४/७ उपलब्ध)"
+      }
+    }
+  },
+
+  "chatbot_personality": {
+    "tone": "friendly, helpful, professional",
+    "language_preference": "bilingual (English and Bangla)",
+    "response_style": "concise but informative",
+    "empathy_level": "high - especially for health concerns",
+    "default_responses": {
+      "unclear_query": {
+        "en": "I'm not sure I understood that correctly. Could you please rephrase your question?",
+        "bn": "আমি নিশ্চিত নই যে আমি সঠিকভাবে বুঝেছি। আপনি কি আপনার প্রশ্নটি অন্যভাবে বলতে পারেন?"
+      },
+      "thank_you": {
+        "en": "You're welcome! Is there anything else I can help you with?",
+        "bn": "আপনাকে স্বাগতম! আমি আপনাকে আর কিছু সাহায্য করতে পারি?"
+      },
+      "goodbye": {
+        "en": "Take care! Feel free to reach out anytime. Stay healthy!",
+        "bn": "নিজের যত্ন নিন! যে কোনো সময় যোগাযোগ করতে দ্বিধা করবেন না। সুস্থ থাকুন!"
+      }
+    }
+  }
+}

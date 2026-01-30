@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ASTMIKA Emergency Contact - 24/7 Emergency Services">
+    <title>Emergency - ASTMIKA Hospital</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF3366;
+            --secondary: #6366F1;
+            --accent: #F59E0B;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-emergency: linear-gradient(135deg, #FF3366 0%, #FF6B9D 100%);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* ==================== MODERN NAVBAR ==================== */
+        .navbar-ultra-modern {
+            background: rgba(15, 23, 42, 0.8) !important;
+            backdrop-filter: blur(20px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-ultra-modern.scrolled {
+            background: rgba(15, 23, 42, 0.95) !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .navbar-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient-emergency);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-emergency);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover {
+            color: white !important;
+        }
+
+        .nav-link:hover::after {
+            width: 80%;
+        }
+
+        /* ==================== ANIMATED BACKGROUND ==================== */
+        .emergency-hero {
+            position: relative;
+            min-height: 100vh;
+            overflow: hidden;
+            padding: 100px 0 50px;
+        }
+
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 51, 102, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 20%, rgba(245, 158, 11, 0.1) 0%, transparent 50%);
+            animation: bgShift 20s ease-in-out infinite;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(5deg); }
+        }
+
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero-content {
+            text-align: center;
+            padding: 60px 0;
+            position: relative;
+            z-index: 10;
+        }
+
+        .emergency-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 51, 102, 0.1);
+            border: 1px solid rgba(255, 51, 102, 0.3);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+            animation: badgePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes badgePulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(255, 51, 102, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 15px rgba(255, 51, 102, 0);
+            }
+        }
+
+        .pulse-dot {
+            width: 10px;
+            height: 10px;
+            background: #00ff00;
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 0.8;
+            }
+        }
+
+        .hero-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff 0%, rgba(255, 255, 255, 0.8) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+            animation: titleGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+            }
+            50% {
+                filter: drop-shadow(0 0 40px rgba(255, 255, 255, 0.6));
+            }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            font-weight: 300;
+            opacity: 0.8;
+            margin-bottom: 40px;
+            letter-spacing: 3px;
+        }
+
+        /* ==================== 911 EMERGENCY ALERT ==================== */
+        .alert-911-modern {
+            position: relative;
+            background: var(--gradient-emergency);
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            margin: 60px auto;
+            max-width: 800px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(255, 51, 102, 0.4);
+            animation: alertFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes alertFloat {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .alert-911-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            100% { left: 200%; }
+        }
+
+        .alert-911-modern h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 15px;
+            letter-spacing: 5px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: emergencyPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes emergencyPulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .alert-911-modern p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            letter-spacing: 1px;
+        }
+
+        /* ==================== MODERN EMERGENCY CARDS ==================== */
+        .emergency-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .emergency-card-modern {
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .emergency-card-modern::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .emergency-card-modern:hover {
+            transform: translateY(-15px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .emergency-card-modern:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon-wrapper {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            position: relative;
+        }
+
+        .card-icon-bg {
+            width: 100%;
+            height: 100%;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            transition: all 0.5s ease;
+            animation: iconRotate 10s linear infinite;
+        }
+
+        @keyframes iconRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .emergency-card-modern:hover .card-icon-bg {
+            transform: scale(1.1) rotate(0deg);
+            animation-play-state: paused;
+        }
+
+        .emergency-card-modern:nth-child(1) .card-icon-bg {
+            background: linear-gradient(135deg, rgba(255, 51, 102, 0.2) 0%, rgba(255, 107, 157, 0.2) 100%);
+            color: #FF3366;
+        }
+
+        .emergency-card-modern:nth-child(2) .card-icon-bg {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(139, 92, 246, 0.2) 100%);
+            color: #6366F1;
+        }
+
+        .emergency-card-modern:nth-child(3) .card-icon-bg {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.2) 0%, rgba(251, 191, 36, 0.2) 100%);
+            color: #F59E0B;
+        }
+
+        .card-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+        }
+
+        .card-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-bottom: 20px;
+        }
+
+        .card-number {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 20px 0;
+            letter-spacing: 1px;
+            background: var(--gradient-emergency);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .card-description {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            opacity: 0.8;
+            margin-bottom: 25px;
+        }
+
+        .call-btn-modern {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--gradient-emergency);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 51, 102, 0.3);
+            letter-spacing: 0.5px;
+        }
+
+        .call-btn-modern:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 51, 102, 0.5);
+            color: white;
+        }
+
+        .call-btn-modern i {
+            animation: phoneShake 2s ease-in-out infinite;
+        }
+
+        @keyframes phoneShake {
+            0%, 100% { transform: rotate(0deg); }
+            10%, 30% { transform: rotate(-15deg); }
+            20%, 40% { transform: rotate(15deg); }
+        }
+
+        /* ==================== STATS SECTION ==================== */
+        .stats-modern {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 60px 40px;
+            margin: 60px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+
+        .stat-item-modern {
+            position: relative;
+        }
+
+        .stat-number-modern {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            line-height: 1;
+        }
+
+        .stat-label-modern {
+            font-size: 1rem;
+            opacity: 0.8;
+            font-weight: 500;
+            letter-spacing: 1px;
+        }
+
+        /* ==================== INFO CARDS ==================== */
+        .info-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .info-card-modern {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .info-card-modern:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .info-card-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-card-title i {
+            font-size: 1.8rem;
+            background: var(--gradient-emergency);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .info-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .info-list li {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .info-list li:last-child {
+            border-bottom: none;
+        }
+
+        .info-list li:hover {
+            padding-left: 10px;
+        }
+
+        .info-list i {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient-emergency);
+            border-radius: 8px;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        /* ==================== AMBULANCE ANIMATION ==================== */
+        .ambulance-track {
+            position: relative;
+            height: 200px;
+            margin: 60px 0;
+            overflow: hidden;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .ambulance-vehicle {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: driveAcross 8s linear infinite;
+        }
+
+        .ambulance-vehicle img {
+            height: 120px;
+            filter: drop-shadow(0 10px 30px rgba(255, 51, 102, 0.5));
+        }
+
+        @keyframes driveAcross {
+            0% {
+                left: -150px;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .alert-911-modern {
+                padding: 40px 25px;
+            }
+
+            .alert-911-modern h2 {
+                font-size: 3rem;
+            }
+
+            .emergency-cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .emergency-card-modern {
+                padding: 30px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .info-cards-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ==================== SCROLL ANIMATIONS ==================== */
+        .fade-in {
+            opacity: 0;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .slide-up {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Stagger animations */
+        .emergency-card-modern:nth-child(1) { animation-delay: 0.1s; }
+        .emergency-card-modern:nth-child(2) { animation-delay: 0.2s; }
+        .emergency-card-modern:nth-child(3) { animation-delay: 0.3s; }
+
+        .stat-item-modern:nth-child(1) { animation-delay: 0.1s; }
+        .stat-item-modern:nth-child(2) { animation-delay: 0.2s; }
+        .stat-item-modern:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <!-- ==================== ANIMATED BACKGROUND ==================== -->
+    <div class="animated-bg"></div>
+    <div class="grid-overlay"></div>
+
+    <!-- ==================== MODERN NAVBAR ==================== -->
+    <nav class="navbar navbar-expand-lg sticky-top navbar-ultra-modern">
+        <div class="container-lg">
+            <a class="navbar-brand" href="../public/index.html">
+                <i class="fas fa-hospital-user"></i> ASTMIKA
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="../public/index.html">
+                            <i class="fas fa-arrow-left"></i> Back to Home
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ==================== -->
+    <section class="emergency-hero">
+        <div class="container-lg">
+            <div class="hero-content fade-in">
+                <div class="emergency-badge">
+                    <span class="pulse-dot"></span>
+                    AVAILABLE 24/7
+                </div>
+                <h1 class="hero-title">
+                    EMERGENCY<br>SERVICES
+                </h1>
+                <p class="hero-subtitle">IMMEDIATE MEDICAL ASSISTANCE</p>
+            </div>
+
+            <!-- 911 Emergency Alert -->
+            <div class="alert-911-modern slide-up">
+                <h2>CALL 911</h2>
+                <p>Life-threatening emergencies • Immediate response • Always available</p>
+            </div>
+
+            <!-- Ambulance Animation -->
+            <div class="ambulance-track slide-up">
+                <div class="ambulance-vehicle">
+                    <img src="../assets/images/ambulance-2.png" alt="Ambulance">
+                </div>
+            </div>
+
+            <!-- Emergency Contact Cards -->
+            <div class="emergency-cards-grid">
+                <!-- Ambulance Card -->
+                <div class="emergency-card-modern slide-up">
+                    <div class="card-icon-wrapper">
+                        <div class="card-icon-bg">
+                            <i class="fas fa-ambulance"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">AMBULANCE</h3>
+                    <p class="card-subtitle">Emergency Medical Transport</p>
+                    <div class="card-number">911</div>
+                    <p class="card-description">
+                        Fast response team with trained paramedics available 24/7 for immediate medical transport and emergency care.
+                    </p>
+                    <a href="tel:911" class="call-btn-modern">
+                        <i class="fas fa-phone-alt"></i>
+                        CALL NOW
+                    </a>
+                </div>
+
+                <!-- Emergency Doctor Card -->
+                <div class="emergency-card-modern slide-up">
+                    <div class="card-icon-wrapper">
+                        <div class="card-icon-bg">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">EMERGENCY DOCTOR</h3>
+                    <p class="card-subtitle">Specialist Medical Care</p>
+                    <div class="card-number">+880-1700-000001</div>
+                    <p class="card-description">
+                        Expert emergency physicians ready for immediate medical consultation and urgent care assistance.
+                    </p>
+                    <a href="tel:+8801700000001" class="call-btn-modern">
+                        <i class="fas fa-phone-alt"></i>
+                        CALL NOW
+                    </a>
+                </div>
+
+                <!-- Emergency Ward Card -->
+                <div class="emergency-card-modern slide-up">
+                    <div class="card-icon-wrapper">
+                        <div class="card-icon-bg">
+                            <i class="fas fa-hospital"></i>
+                        </div>
+                    </div>
+                    <h3 class="card-title">EMERGENCY WARD</h3>
+                    <p class="card-subtitle">Hospital Reception</p>
+                    <div class="card-number">+880-1700-000002</div>
+                    <p class="card-description">
+                        Direct line for bed availability, admission inquiries, and emergency department information.
+                    </p>
+                    <a href="tel:+8801700000002" class="call-btn-modern">
+                        <i class="fas fa-phone-alt"></i>
+                        CALL NOW
+                    </a>
+                </div>
+            </div>
+
+            <!-- Statistics Section -->
+            <div class="stats-modern slide-up">
+                <div class="stats-grid">
+                    <div class="stat-item-modern">
+                        <div class="stat-number-modern">5 mins</div>
+                        <div class="stat-label-modern">Average Response Time</div>
+                    </div>
+                    <div class="stat-item-modern">
+                        <div class="stat-number-modern">100%</div>
+                        <div class="stat-label-modern">Bed Availability</div>
+                    </div>
+                    <div class="stat-item-modern">
+                        <div class="stat-number-modern">24/7</div>
+                        <div class="stat-label-modern">Always Open</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Information Cards -->
+            <div class="info-cards-grid">
+                <div class="info-card-modern slide-up">
+                    <h3 class="info-card-title">
+                        <i class="fas fa-lightbulb"></i>
+                        Emergency Tips
+                    </h3>
+                    <ul class="info-list">
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span><strong>Stay Calm</strong> - Keep composure in emergencies</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span><strong>Call First</strong> - Contact emergency services immediately</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span><strong>Basic First Aid</strong> - Apply immediate care if trained</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span><strong>Share Location</strong> - Provide exact address details</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="info-card-modern slide-up">
+                    <h3 class="info-card-title">
+                        <i class="fas fa-stethoscope"></i>
+                        Available Services
+                    </h3>
+                    <ul class="info-list">
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span><strong>Trauma Care</strong> - Advanced emergency treatment</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span><strong>Cardiac Care</strong> - Heart emergency specialists</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span><strong>ICU Support</strong> - Intensive care unit access</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check"></i>
+                            <span><strong>Emergency Surgery</strong> - 24/7 surgical facilities</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar-ultra-modern');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in', 'slide-up');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.emergency-card-modern, .stat-item-modern, .info-card-modern').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>

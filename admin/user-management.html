@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTMIKA Admin - User Management</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="css/admin-style.css">
+    <style>
+        .user-card { transition: transform 0.3s; }
+        .user-card:hover { transform: translateY(-5px); }
+        .role-badge { padding: 5px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; }
+        .role-admin { background: #dc3545; color: white; }
+        .role-doctor { background: #007bff; color: white; }
+        .role-staff { background: #28a745; color: white; }
+        .role-patient { background: #6c757d; color: white; }
+          .user-card .card-body p,h5{
+            color: #cbd5e1 !important;
+        }
+        .card-body .text-muted{
+            color: #cbd5e1 !important;
+
+        }
+    
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-hospital-user"></i>
+                    <span class="sidebar-logo-text">ASTMIKA</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="nav-link-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="patients.html" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        <span class="nav-link-text" data-module="patients">Patients</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="doctors.html" class="nav-link">
+                        <i class="fas fa-stethoscope"></i>
+                        <span class="nav-link-text" data-module="doctors">Doctors</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users-cog"></i>
+                        <span class="nav-link-text" data-module="staff">Staff</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu show">
+                        <li><a href="staff.html" class="nav-link">Manage Staff</a></li>
+                        <li><a href="user-management.html" class="nav-link">User Accounts</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="appointments.html" class="nav-link">
+                        <i class="fas fa-calendar"></i>
+                        <span class="nav-link-text" data-module="appointments">Appointments</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="bills.html" class="nav-link">
+                        <i class="fas fa-receipt"></i>
+                        <span class="nav-link-text" data-module="billing">Billing</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="reports.html" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span class="nav-link-text">Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logoutUser(); return false;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-link-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <!-- Navbar -->
+            <nav class="navbar-admin">
+                <div class="navbar-right">
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-info">
+                            <p class="mb-0" id="userName">Admin User</p>
+                            <small id="userRole" class="text-muted">Administrator</small>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Page Content -->
+            <div class="page-container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>User Management</h2>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#userModal">
+                        <i class="fas fa-plus"></i> Create User Account
+                    </button>
+                </div>
+
+                <!-- Search and Filter -->
+                <div class="row mb-4">
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" id="searchInput" placeholder="Search users...">
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="roleFilter">
+                            <option value="">All Roles</option>
+                            <option value="admin">Admin</option>
+                            <option value="doctor">Doctor</option>
+                            <option value="staff">Staff</option>
+                            <option value="patient">Patient</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-secondary w-100" onclick="resetFilters()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Users List -->
+                <div class="row" id="usersContainer">
+                    <div class="col-12 text-center text-muted py-5">
+                        <i class="fas fa-spinner fa-spin fa-2x"></i>
+                        <p>Loading users...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create User Modal -->
+    <div class="modal fade" id="userModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Create User Account</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="userForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Username *</label>
+                                <input type="text" class="form-control" id="username" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email *</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">First Name *</label>
+                                <input type="text" class="form-control" id="firstName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Last Name *</label>
+                                <input type="text" class="form-control" id="lastName" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Role *</label>
+                                <select class="form-control" id="role" required onchange="updateRoleFields()">
+                                    <option value="">Select Role</option>
+                                    <option value="admin">Admin</option>
+                                    <option value="doctor">Doctor</option>
+                                    <option value="staff">Staff</option>
+                                    <option value="patient">Patient</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Password *</label>
+                                <input type="password" class="form-control" id="password" required minlength="8">
+                                <small class="text-muted">Minimum 8 characters</small>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Phone</label>
+                                <input type="tel" class="form-control" id="phone" placeholder="+92XXXXXXXXXX">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Status</label>
+                                <select class="form-control" id="status">
+                                    <option value="active">Active</option>
+                                    <option value="inactive">Inactive</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info" role="alert">
+                            <i class="fas fa-info-circle"></i> 
+                            <strong>Note:</strong> Role-specific information (specialty for doctors, department for staff) 
+                            should be configured in the respective management sections.
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="createUser()">Create Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Auth JS -->
+    <script src="js/auth.js"></script>
+    
+    <!-- User Management JS -->
+    <script>
+        let allUsers = [];
+        const API_URL = '../backend/api';
+        let authToken = localStorage.getItem('authToken');
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is authenticated - try both keys
+            let userStr = localStorage.getItem('user') || localStorage.getItem('astamika_user') ||
+                          sessionStorage.getItem('user') || sessionStorage.getItem('astamika_user');
+            
+            let user = null;
+            try {
+                user = userStr ? JSON.parse(userStr) : null;
+            } catch (e) {
+                console.error('Error parsing user data:', e);
+                user = null;
+            }
+            
+            console.log('User Management Page - Auth Check:', {
+                userStr: userStr ? 'found' : 'not found',
+                user: user ? { role: user.role, name: user.fullName } : 'null'
+            });
+            
+            // Verify user is authenticated and has admin role for user management
+            if (!user) {
+                console.warn('No user found, redirecting to login');
+                setTimeout(() => {
+                    window.location.href = 'login.html';
+                }, 500);
+                return;
+            }
+            
+            if (!user.role || user.role !== 'admin') {
+                console.warn('User is not admin. Role:', user.role, 'Name:', user.fullName, 'redirecting to dashboard');
+                alert('Only administrators can access User Management. Your role: ' + (user.role || 'unknown'));
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 500);
+                return;
+            }
+            
+            // User is authenticated and is admin, proceed
+            updateUserInfo(user);
+            loadUsers();
+            setupFilters();
+
+            document.getElementById('userModal').addEventListener('hidden.bs.modal', function() {
+                document.getElementById('userForm').reset();
+            });
+        });
+
+        /**
+         * Load all users from API or localStorage
+         */
+        function loadUsers() {
+            if (!authToken) {
+                console.warn('No auth token, checking localStorage');
+                loadUsersFromLocalStorage();
+                return;
+            }
+            
+            // For now, load from localStorage since we don't have a users API endpoint yet
+            loadUsersFromLocalStorage();
+        }
+
+        /**
+         * Load users from localStorage
+         */
+        function loadUsersFromLocalStorage() {
+            try {
+                const usersStr = localStorage.getItem('users');
+                if (usersStr) {
+                    allUsers = JSON.parse(usersStr);
+                } else {
+                    // Initialize with demo admin user
+                    allUsers = [
+                        {
+                            id: 1,
+                            username: 'admin',
+                            email: 'admin@astmika.local',
+                            first_name: 'System',
+                            last_name: 'Admin',
+                            role: 'admin',
+                            phone: '',
+                            status: 'active',
+                            created_at: new Date().toISOString()
+                        }
+                    ];
+                    localStorage.setItem('users', JSON.stringify(allUsers));
+                }
+                displayUsers(allUsers);
+            } catch (e) {
+                console.error('Error loading users from localStorage:', e);
+                displayUsers([]);
+            }
+        }
+
+        /**
+         * Display users as cards
+         */
+        function displayUsers(users) {
+            const container = document.getElementById('usersContainer');
+            
+            if (!users || users.length === 0) {
+                container.innerHTML = '<div class="col-12 text-center text-muted py-5"><i class="fas fa-inbox fa-2x"></i><p>No users found</p></div>';
+                return;
+            }
+
+            container.innerHTML = users.map(user => {
+                const roleClass = `role-${user.role || 'patient'}`;
+                const statusBadgeClass = user.status === 'active' ? 'bg-success' : 'bg-danger';
+                const createdDate = user.created_at ? new Date(user.created_at).toLocaleDateString() : 'N/A';
+                
+                return `
+                    <div class="col-md-6 col-lg-4 mb-4">
+                        <div class="card user-card h-100 shadow-sm">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between align-items-start mb-3">
+                                    <div>
+                                        <h5 class="card-title mb-1">${user.first_name} ${user.last_name}</h5>
+                                        <p class="text-muted small mb-0">@${user.username}</p>
+                                    </div>
+                                    <div>
+                                        <span class="role-badge ${roleClass}">${(user.role || 'patient').toUpperCase()}</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <p class="small mb-2"><i class="fas fa-envelope"></i> ${user.email}</p>
+                                    <p class="small mb-2"><i class="fas fa-phone"></i> ${user.phone || 'N/A'}</p>
+                                    <p class="small mb-2">
+                                        <i class="fas fa-circle"></i> 
+                                        <span class="badge ${statusBadgeClass}">${(user.status || 'active').toUpperCase()}</span>
+                                    </p>
+                                    <p class="small mb-0"><i class="fas fa-calendar"></i> Created: ${createdDate}</p>
+                                </div>
+
+                                <div class="d-grid gap-2">
+                                    <button class="btn btn-sm btn-primary" onclick="editUser(${user.id})">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    ${user.username !== 'admin' ? `
+                                        <button class="btn btn-sm btn-danger" onclick="deleteUser(${user.id})">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /**
+         * Create new user
+         */
+        function createUser() {
+            const form = document.getElementById('userForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const userData = {
+                username: document.getElementById('username').value,
+                email: document.getElementById('email').value,
+                first_name: document.getElementById('firstName').value,
+                last_name: document.getElementById('lastName').value,
+                role: document.getElementById('role').value,
+                phone: document.getElementById('phone').value || '',
+                status: document.getElementById('status').value,
+                created_at: new Date().toISOString()
+            };
+
+            // Add to users list
+            userData.id = Math.max(...allUsers.map(u => u.id || 0), 0) + 1;
+            allUsers.push(userData);
+
+            // Save to localStorage
+            localStorage.setItem('users', JSON.stringify(allUsers));
+
+            // Show success message
+            alert(`✅ User account created!\n\nUsername: ${userData.username}\nPassword: (as entered)\n\nPlease share these credentials securely with the user.`);
+
+            // Reset form and reload
+            form.reset();
+            
+            // Ensure modal title and button are correct
+            document.querySelector('#userModal .modal-title').textContent = 'Create User Account';
+            document.querySelector('#userModal .btn-primary').textContent = 'Create User';
+            document.querySelector('#userModal .btn-primary').onclick = createUser;
+
+            bootstrap.Modal.getInstance(document.getElementById('userModal')).hide();
+            displayUsers(allUsers);
+        }
+
+        /**
+         * Edit user (placeholder)
+         */
+        /**
+         * Edit user
+         */
+        function editUser(userId) {
+            const user = allUsers.find(u => u.id === userId);
+            if (!user) {
+                alert('User not found');
+                return;
+            }
+
+            // Populate form with user data
+            document.getElementById('username').value = user.username;
+            document.getElementById('email').value = user.email;
+            document.getElementById('firstName').value = user.first_name;
+            document.getElementById('lastName').value = user.last_name;
+            document.getElementById('role').value = user.role;
+            document.getElementById('phone').value = user.phone || '';
+            document.getElementById('status').value = user.status;
+
+            // Change modal title and button
+            document.querySelector('#userModal .modal-title').textContent = 'Edit User Account';
+            document.querySelector('#userModal .btn-primary').textContent = 'Update User';
+            document.querySelector('#userModal .btn-primary').onclick = () => updateUser(userId);
+
+            // Show modal
+            new bootstrap.Modal(document.getElementById('userModal')).show();
+        }
+
+        /**
+         * Update user
+         */
+        function updateUser(userId) {
+            const form = document.getElementById('userForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const userData = {
+                username: document.getElementById('username').value,
+                email: document.getElementById('email').value,
+                first_name: document.getElementById('firstName').value,
+                last_name: document.getElementById('lastName').value,
+                role: document.getElementById('role').value,
+                phone: document.getElementById('phone').value || '',
+                status: document.getElementById('status').value
+            };
+
+            // Find and update user in array
+            const userIndex = allUsers.findIndex(u => u.id === userId);
+            if (userIndex === -1) {
+                alert('User not found');
+                return;
+            }
+
+            // Update user data
+            allUsers[userIndex] = {
+                ...allUsers[userIndex],
+                ...userData
+            };
+
+            // Save to localStorage
+            localStorage.setItem('users', JSON.stringify(allUsers));
+
+            // Show success
+            alert('✅ User account updated successfully!');
+
+            // Reset form and reload
+            form.reset();
+            
+            // Reset modal title and button
+            document.querySelector('#userModal .modal-title').textContent = 'Create User Account';
+            document.querySelector('#userModal .btn-primary').textContent = 'Create User';
+            document.querySelector('#userModal .btn-primary').onclick = createUser;
+
+            bootstrap.Modal.getInstance(document.getElementById('userModal')).hide();
+            displayUsers(allUsers);
+        }
+
+        /**
+         * Delete user
+         */
+        function deleteUser(userId) {
+            const user = allUsers.find(u => u.id === userId);
+            if (!user) return;
+            
+            if (!confirm(`Are you sure you want to delete ${user.first_name} ${user.last_name}?`)) {
+                return;
+            }
+
+            allUsers = allUsers.filter(u => u.id !== userId);
+            localStorage.setItem('users', JSON.stringify(allUsers));
+            
+            alert(`✅ User ${user.username} has been deleted.`);
+            displayUsers(allUsers);
+        }
+
+        /**
+         * Setup search and filter handlers
+         */
+        function setupFilters() {
+            document.getElementById('searchInput').addEventListener('input', applyFilters);
+            document.getElementById('roleFilter').addEventListener('change', applyFilters);
+            document.getElementById('statusFilter').addEventListener('change', applyFilters);
+        }
+
+        /**
+         * Apply filters and search
+         */
+        function applyFilters() {
+            const searchText = document.getElementById('searchInput').value.toLowerCase();
+            const role = document.getElementById('roleFilter').value;
+            const status = document.getElementById('statusFilter').value;
+
+            const filtered = allUsers.filter(user => {
+                const matchesSearch = user.username.toLowerCase().includes(searchText) ||
+                                    user.email.toLowerCase().includes(searchText) ||
+                                    user.first_name.toLowerCase().includes(searchText) ||
+                                    user.last_name.toLowerCase().includes(searchText);
+                const matchesRole = !role || user.role === role;
+                const matchesStatus = !status || user.status === status;
+
+                return matchesSearch && matchesRole && matchesStatus;
+            });
+
+            displayUsers(filtered);
+        }
+
+        /**
+         * Reset all filters
+         */
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('roleFilter').value = '';
+            document.getElementById('statusFilter').value = '';
+            displayUsers(allUsers);
+        }
+
+        /**
+         * Update role-specific fields
+         */
+        function updateRoleFields() {
+            const role = document.getElementById('role').value;
+            // This can be extended to show/hide role-specific fields
+            console.log('Selected role:', role);
+        }
+
+        /**
+         * Logout user
+         */
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout?')) {
+                logout();
+            }
+        }
+
+        /**
+         * Toggle sidebar submenu
+         */
+        function toggleSubmenu(element) {
+            element.parentElement.classList.toggle('expanded');
+            const submenu = element.parentElement.querySelector('.nav-submenu');
+            if (submenu) submenu.classList.toggle('show');
+        }
+    </script>
+        <script src="js/hospital-name.js"></script>
+    <script src="js/module-settings.js"></script>
+</body>
+</html>

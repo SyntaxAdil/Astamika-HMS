@@ -1,0 +1,2895 @@
+================================================================================
+ASTAMIKA HMS - COMPREHENSIVE FAQ & Q&A DOCUMENT
+================================================================================
+
+Project: Astamika Hospital Management System
+Chatbot: Hey_Astamika (Typo-Tolerant, Multi-Language)
+Version: 5.0
+Created: January 31, 2026
+
+================================================================================
+TABLE OF CONTENTS
+================================================================================
+
+1. GENERAL QUESTIONS (Easy Difficulty)
+2. FEATURES & FUNCTIONALITY (Medium Difficulty)
+3. CHATBOT OPERATIONS (Medium Difficulty)
+4. TECHNICAL ARCHITECTURE (Hard Difficulty)
+5. DATABASE & DATA (Medium Difficulty)
+6. SECURITY & SAFETY (Medium Difficulty)
+7. TROUBLESHOOTING (Medium Difficulty)
+8. DEPLOYMENT & SETUP (Hard Difficulty)
+9. FREQUENTLY REPORTED ISSUES (Easy Difficulty)
+10. ADVANCED TOPICS (Hard Difficulty)
+
+================================================================================
+1. GENERAL QUESTIONS (EASY DIFFICULTY)
+================================================================================
+
+Q1: What is ASTAMIKA HMS?
+A1: ASTAMIKA (Hospital Management System) is a comprehensive, web-based platform
+    designed to manage all aspects of a hospital's operations. It includes
+    patient registration, doctor management, appointment booking, billing, and
+    an intelligent AI chatbot (Hey_Astamika) that helps patients find doctors
+    and get medical advice. The system is built with modern web technologies
+    and integrates all departments into one seamless interface.
+
+Q2: What are the main features of ASTAMIKA?
+A2: Key features include:
+    • Patient registration and medical history tracking
+    • Doctor profile management with 8+ specialties
+    • Online appointment booking system
+    • Automated billing and invoice generation
+    • Inventory management for medicines and equipment
+    • Patient feedback system
+    • Multi-language support (English & Bengali)
+    • AI-powered "Hey_Astamika" chatbot
+    • Admin dashboard with real-time analytics
+    • Mobile-responsive design (works on phones/tablets/desktop)
+
+Q3: How do I access ASTAMIKA?
+A3: Visit http://localhost/Astamika/public/index.html in your web browser.
+    The website is designed to be responsive and works on:
+    • Desktop (1920x1080 and above)
+    • Laptop (1366x768)
+    • Tablet (768x1024)
+    • Mobile (375x667 and above)
+    Admin dashboard is at: http://localhost/Astamika/admin/dashboard.html
+
+Q4: What is the Hey_Astamika chatbot?
+A4: Hey_Astamika is an intelligent AI chatbot integrated into the ASTAMIKA
+    website. It helps users by:
+    • Answering medical questions
+    • Recommending doctors based on symptoms
+    • Providing information about medicines
+    • Helping with appointment booking
+    • Responding in both English and Bengali
+    • Understanding typos and spelling mistakes
+    • Available 24/7 on the website
+
+Q5: Does ASTAMIKA cost money?
+A5: ASTAMIKA is designed as a hospital management system that hospitals can
+    use. End-users (patients) can typically register and use basic features
+    for free. Premium features like advanced analytics or billing integration
+    may have associated costs depending on the hospital's subscription plan.
+
+Q6: Is ASTAMIKA secure?
+A6: Yes, ASTAMIKA implements multiple security measures:
+    • Password hashing with bcrypt
+    • Prepared SQL statements (prevents SQL injection)
+    • Session management with timeouts
+    • HTTPS-ready architecture
+    • Input validation on all forms
+    • Role-based access control
+    • Regular database backups
+    See TECHNICAL_DOCUMENTATION.md for detailed security section.
+
+Q7: What languages does ASTAMIKA support?
+A7: ASTAMIKA currently supports:
+    • English (complete interface)
+    • Bengali/Bangla (নবান্ন)
+    • Baanglish (English written in Bangla phonetics - e.g., "daktar" for "doctor")
+    The chatbot automatically detects the language you use and responds accordingly.
+
+Q8: How many doctors does ASTAMIKA have?
+A8: The number of doctors varies based on hospital setup. ASTAMIKA supports
+    8+ medical specialties:
+    • Psychiatrist (Mental health)
+    • Cardiologist (Heart)
+    • Gastroenterologist (Stomach)
+    • Neurologist (Brain/Nerves)
+    • Dermatologist (Skin)
+    • Orthopedic (Bones/Joints)
+    • Pediatrician (Children)
+    • Gynecologist (Women's health)
+    Each hospital can add unlimited doctors to their system.
+
+Q9: Can I use ASTAMIKA on my mobile phone?
+A9: Yes! ASTAMIKA is fully responsive and works perfectly on:
+    • iPhones (iOS 13+)
+    • Android phones (Android 8+)
+    • Tablets (iPad, Android tablets)
+    • Desktop browsers (Chrome, Firefox, Safari, Edge)
+    The design automatically adjusts to your screen size.
+
+Q10: How do I book an appointment?
+A10: To book an appointment:
+     1. Open the ASTAMIKA website
+     2. Scroll to the "Appointment" section
+     3. Fill in your details (name, email, phone)
+     4. Select desired doctor from dropdown
+     5. Choose preferred date and time
+     6. Click "Book Appointment"
+     7. You'll receive a confirmation email
+     Alternatively, you can use the Hey_Astamika chatbot to get doctor
+     recommendations first, then book directly.
+
+================================================================================
+2. FEATURES & FUNCTIONALITY (MEDIUM DIFFICULTY)
+================================================================================
+
+Q11: How does the doctor recommendation system work?
+A11: ASTAMIKA uses intelligent symptom-to-specialist mapping:
+     When you tell the chatbot "I have stomach pain":
+     1. The chatbot analyzes your keywords
+     2. Maps it to medical condition "stomach_problems"
+     3. Recommends specialist: "Gastroenterologist"
+     4. Fetches all gastroenterologists from the database
+     5. Displays them with ratings, experience, and fees
+     6. Shows a "Book Appointment" button
+     See TECHNICAL_DOCUMENTATION.md section 6.3 for the filtering algorithm.
+
+Q12: What medical conditions does the chatbot recognize?
+A12: The chatbot currently recognizes 6+ major medical conditions:
+     • Stomach problems (pain, acidity, digestion)
+     • Heart problems (pain, chest discomfort, palpitations) - URGENT
+     • Fever (high temperature, body heat)
+     • Headache (migraines, head pain)
+     • Skin problems (rashes, itching, acne)
+     • Bone/Joint pain (fractures, arthritis, swelling)
+     For each condition, the chatbot recommends appropriate specialists and
+     medicines if applicable.
+
+Q13: What medicines does the chatbot know about?
+A13: The chatbot has information for 10+ common medicines including:
+     • Paracetamol (Acetaminophen) - pain & fever
+     • Aspirin - blood thinner & pain relief
+     • Omeprazole - stomach acid reducer
+     • Ranitidine - antacid
+     • Amoxicillin - antibiotic
+     • Ibuprofen - anti-inflammatory
+     • And more...
+     For each medicine, it shows: uses, dosage, frequency, and precautions.
+     Note: This is educational information only; consult doctors for prescriptions.
+
+Q14: Can the chatbot handle typos?
+A14: Yes! The chatbot is highly typo-tolerant. It recognizes:
+     • Spelling mistakes: "pychatrist" → "psychiatrist"
+     • Phonetic variations: "cardiologist" → "cardiologist"
+     • Partial matches: "heart" → "heart_problems"
+     • Plural forms: "doctors" → "doctor"
+     • Case variations: "DOCTOR" → "doctor"
+     It uses fuzzy matching (60%+ character similarity) to find matches even
+     with significant misspellings.
+
+Q15: How does appointment confirmation work?
+A15: After you book an appointment:
+     1. Your details are saved to the MySQL database
+     2. A confirmation email is automatically sent to you
+     3. The doctor receives a notification
+     4. Appointment appears on your patient portal
+     5. Status shows as "Scheduled"
+     6. You can view appointment history anytime
+     7. On appointment date, system sends a reminder (if configured)
+
+Q16: What is included in the billing system?
+A16: The billing system tracks:
+     • Consultation fees (doctor's charge)
+     • Lab tests and diagnostic charges
+     • Medicine costs
+     • Room/bed charges (if applicable)
+     • Administrative charges
+     • Tax calculations (GST, VAT, etc.)
+     • Discounts and insurance deductions
+     Invoices are generated automatically and can be viewed/printed.
+
+Q17: How does the patient feedback system work?
+A17: After an appointment, patients can:
+     1. Rate the doctor (1-5 stars)
+     2. Rate the facility (1-5 stars)
+     3. Write comments about their experience
+     4. Categorize feedback (service, doctor, facility)
+     5. Submit anonymously or with name
+     This feedback helps hospitals improve their services and identify
+     top-performing doctors. Ratings are publicly visible on doctor profiles.
+
+Q18: What is the inventory management for?
+A18: Inventory management tracks:
+     • Medicines (stock levels, expiry dates, suppliers)
+     • Medical equipment (oxygen, monitors, beds, wheelchairs)
+     • Supplies (syringes, bandages, gloves)
+     Admins can:
+     • Add new items
+     • Update quantities
+     • Set low-stock alerts
+     • Track expiry dates
+     • Manage suppliers
+     • Generate reports
+
+Q19: How is patient data organized?
+A19: Patient data includes:
+     • Personal info (name, age, gender, contact)
+     • Address details (city, state, country)
+     • Medical history (previous conditions, surgeries)
+     • Appointment records (past and upcoming)
+     • Billing records (invoices, payment status)
+     • Feedback history
+     Data is stored securely and accessible only to authorized personnel.
+
+Q20: Can doctors view patient medical history?
+A20: Yes! During an appointment, doctors can:
+     • View complete medical history
+     • See previous appointments and diagnoses
+     • Access prescription records
+     • Review lab test results
+     • Check medication allergies
+     • Add notes to patient records
+     This ensures continuity of care and better diagnosis.
+
+================================================================================
+3. CHATBOT OPERATIONS (MEDIUM DIFFICULTY)
+================================================================================
+
+Q21: How do I start using the Hey_Astamika chatbot?
+A21: The chatbot appears as a floating button (bottom-left) on the website:
+     1. Look for the "Hey_Astamika" chat icon
+     2. Click the button to open the chatbot window
+     3. You'll see a welcome message
+     4. Type your question or symptom
+     5. The chatbot will respond instantly
+     It's ready to help with doctor searches, symptom analysis, and FAQs.
+
+Q22: What are some example questions I can ask the chatbot?
+A22: Try asking:
+     • "I have a heart pain" → Shows cardiologists
+     • "Can I see all doctors?" → Lists all available doctors
+     • "What is paracetamol?" → Shows medicine details
+     • "I need a psychiatrist" → Shows psychiatrists
+     • "What is stomach pain?" → Recommends gastroenterologist
+     • "How do I book an appointment?" → Shows appointment process
+     • "What are the hospital hours?" → Shows working hours
+     • "Hello" → Chatbot greets you
+     The chatbot supports natural language, so ask in your own words.
+
+Q23: How does the chatbot understand my symptoms?
+A23: The chatbot uses keyword-based intent detection:
+     1. You type: "I have severe headache"
+     2. Chatbot extracts keywords: "headache"
+     3. Matches to medical_condition: "headache"
+     4. Recommends specialist: "Neurologist"
+     5. Shows all neurologists in database
+     It works by matching keywords in your message with its knowledge base,
+     not by analyzing individual words.
+
+Q24: What if the chatbot doesn't understand my question?
+A24: If the chatbot doesn't find a match, it:
+     1. Shows "I'm not sure I understand"
+     2. Suggests available options
+     3. Shows "Ask me about:" with sample topics
+     You can then:
+     • Rephrase your question
+     • Use different keywords
+     • Click a suggested option
+     • Ask about symptoms, doctors, medicines, or appointments
+
+Q25: Can I use the chatbot in Bengali?
+A25: Yes! The chatbot supports Bengali fully:
+     • Ask in Bengali: "আমার মাথা ব্যথা" (headache)
+     • Ask in Baanglish: "amar matha byatha" (headache using English letters)
+     • Ask in English: "I have a headache"
+     The chatbot auto-detects your language and responds accordingly.
+     All responses are available in both English and Bengali.
+
+Q26: How does the chatbot know about doctors?
+A26: The chatbot:
+     1. Loads all doctors from the MySQL database (via get-doctors.php API)
+     2. Filters by specialty based on your request
+     3. Sorts by rating (highest first)
+     4. Displays with: name, specialty, hospital, experience, rating, fees
+     5. Updates in real-time (whenever doctors are added/updated)
+     When you ask "I need a psychiatrist", it searches the doctors table
+     WHERE specialty = 'Psychiatrist' AND status = 'active'.
+
+Q27: Can the chatbot book appointments for me?
+A27: The chatbot shows:
+     1. Recommended doctors with details
+     2. "Book Appointment" button for each doctor
+     When you click the button, you're taken to the appointment form where you can:
+     • Enter your name and email
+     • Select the doctor (pre-filled)
+     • Choose date and time
+     • Submit the booking
+
+Q28: How long does the chatbot take to respond?
+A28: Responses are instant (< 100ms) for:
+     • Local knowledge base searches
+     • Doctor database lookups
+     • FAQ responses
+     Since all data is already loaded in JavaScript, responses appear
+     immediately without waiting for the server.
+
+Q29: Does the chatbot require internet?
+A29: The chatbot requires internet for:
+     1. First load (downloads chatbot code and database)
+     2. Fetching doctor list from database (via API)
+     3. Submitting appointments to database
+     Once loaded, some features work with cached data, but full functionality
+     requires continuous internet connection.
+
+Q30: Is my chat history saved?
+A30: Chat history is:
+     • Displayed in current session (while chatbot is open)
+     • Cleared when you refresh the page
+     • NOT saved to database automatically
+     The chatbot is stateless - each session is independent. If you want to
+     save conversation, you would need to screenshot or use browser's save feature.
+
+================================================================================
+4. TECHNICAL ARCHITECTURE (HARD DIFFICULTY)
+================================================================================
+
+Q31: What is the technology stack used in ASTAMIKA?
+A31: ASTAMIKA is built with:
+     Frontend:
+     • HTML5 for semantic markup
+     • CSS3 with Flexbox/Grid for layouts
+     • Vanilla JavaScript (no frameworks)
+     • Bootstrap 5.3.0 for responsive design
+     • Font Awesome 6.4.0 for icons
+     • AOS (Animate On Scroll) library
+     • Slick carousel for image sliders
+     
+     Backend:
+     • PHP 7.4+ for server-side logic
+     • PDO for database abstraction layer
+     
+     Database:
+     • MySQL 5.7+ for data storage
+     • 15+ normalized tables
+     
+     Overall: LAMP stack (Linux, Apache, MySQL, PHP)
+
+Q32: Why is vanilla JavaScript used instead of React/Vue?
+A32: Design decisions:
+     • Vanilla JS provides:
+       - No build process needed
+       - Direct DOM manipulation
+       - No dependencies to manage
+       - Smaller file size (~50KB)
+       - Full control over code
+     
+     • Frameworks like React would require:
+       - Complex build toolchain (Webpack, Babel)
+       - Node.js ecosystem
+       - Higher learning curve
+       - Larger bundle size
+     
+     For a hospital system needing high reliability and minimal
+     dependencies, vanilla JS is more appropriate. The chatbot is pure
+     JavaScript with no external dependencies except Bootstrap.
+
+Q33: How does the backend REST API work?
+A33: The PHP backend implements REST principles:
+     • GET /api/doctors.php → Retrieve doctor list
+     • POST /api/appointments.php → Create appointment
+     • PUT /api/patients.php → Update patient info
+     • DELETE /api/feedback.php?id=5 → Delete feedback
+     
+     Each endpoint:
+     1. Checks HTTP method (GET, POST, PUT, DELETE)
+     2. Validates input parameters
+     3. Executes prepared SQL queries
+     4. Returns JSON response: { "success": true/false, "data": {...} }
+     
+     Frontend communicates via:
+     fetch('/api/appointments.php', { method: 'POST', body: JSON.stringify(...) })
+
+Q34: What is the database schema?
+A34: ASTAMIKA uses 15+ tables (see TECHNICAL_DOCUMENTATION.md section 4):
+     Core tables:
+     • doctors (id, first_name, last_name, specialty, experience_years)
+     • patients (id, name, email, phone, medical_history)
+     • appointments (id, patient_id, doctor_id, appointment_date, status)
+     • billing (id, appointment_id, amount, payment_status)
+     • inventory (id, name, category, quantity, expiry_date)
+     • users (id, username, password_hash, role)
+     
+     Relationships:
+     • doctors 1:M appointments (one doctor can have many appointments)
+     • patients 1:M appointments (one patient can have many appointments)
+     • appointments 1:M billing (one appointment can have multiple charges)
+     
+     All tables use:
+     • Primary keys (auto-increment)
+     • Foreign keys (referential integrity)
+     • Indexes (performance optimization)
+     • Timestamps (created_at, updated_at)
+
+Q35: What does the "get-doctors.php" endpoint do?
+A35: The /backend/get-doctors.php endpoint:
+     
+     Purpose: Provides doctor data to the chatbot
+     
+     Query:
+     SELECT id, CONCAT(first_name, ' ', last_name) as name,
+            email, phone, specialty as specialization,
+            qualification, experience_years, status
+     FROM doctors WHERE status = 'active'
+     
+     Returns: JSON array of active doctors (without images)
+     
+     Response size: ~1KB (optimized, no base64 images)
+     
+     Used by: chatbot.js to:
+     1. Load all doctors on startup
+     2. Filter by specialty when recommending
+     3. Display doctor cards with details
+     4. Show in "show all doctors" response
+     
+     Cache busting: Includes ?v=timestamp to force fresh data
+
+Q36: How does the chatbot's matchKeyword function work?
+A36: The matchKeyword(message, keyword) function:
+     
+     Step 1: Word-boundary regex matching
+     ──────────────────────────────────
+     regex = /\b<keyword>(s?)\b/i
+     Example: "doctor" matches "doctors" but not "undoctor"
+     
+     Step 2: Exact match test
+     regex.test(message) → true/false
+     
+     Step 3: If no exact match, try fuzzy matching
+     ────────────────────────────────────────────
+     • Split message into words
+     • For each word, calculate character similarity
+     • Similarity = (matching chars / longer length)
+     • If similarity > 60%, it's a match
+     • Example: "pychatrist" (10 chars) vs "psychiatrist" (12 chars)
+       Matches: p,c,h,a,t,r,i,s,t = 9 chars
+       Similarity: 9/12 = 75% > 60% → MATCH ✓
+     
+     Why this approach?
+     • Prevents false positives ("heart" in "sweetheart")
+     • Catches common typos (60% threshold is forgiving)
+     • Handles plural forms automatically
+     • Multilingual (regex works with any language)
+
+Q37: How does the two-pass doctor inquiry system work?
+A37: Doctor filtering uses two-pass approach:
+     
+     Pass 1: Specialty-specific matching
+     ──────────────────────────────────
+     for (each specialty: psychiatrist, cardiologist, etc.) {
+       if (matchKeyword(message, specialty)) {
+         return filterDoctorsBySpecialty(specialty)
+       }
+     }
+     
+     Result: If user asks "I need a psychiatrist", finds all psychiatrists
+     
+     Pass 2: General doctor matching
+     ──────────────────────────────
+     if (matchKeyword(message, "doctor") || matchKeyword(message, "all")) {
+       return filterDoctorsBySpecialty("") // Returns ALL doctors
+     }
+     
+     Result: If user asks "show all doctors", finds all active doctors
+     
+     Advantage:
+     • Specific queries are answered precisely
+     • General queries show full list
+     • Prevents duplicate results
+     • Fails gracefully (shows all if no specialty found)
+
+Q38: What is meant by "intent detection order is critical"?
+A38: Intent detection checks items in sequence. Order matters:
+     
+     Current order (correct):
+     1. Doctor inquiry (HIGHEST priority)
+     2. Medical conditions
+     3. Medicine information
+     4. FAQ responses
+     5. Default responses (greetings, thanks)
+     
+     Why this order?
+     • If "psychiatrist" is checked AFTER "greeting", "hello to psychiatrist"
+       would trigger greeting first
+     • Checking doctor inquiry first ensures specialty requests are answered
+     
+     Example scenario:
+     User: "hello doctor"
+     
+     If checked in order:
+     1. Doctor inquiry? Check "hello doctor"
+        → "doctor" keyword found → Show doctors ✓
+     2. Would never reach greeting
+     
+     If greetings came first:
+     1. Greeting? Check "hello doctor"
+        → "hello" keyword found → "Hi there!" (wrong!) ✗
+     2. Would show greeting instead of doctors
+
+Q39: How does the processMessage function work?
+A39: The core chatbot processing engine:
+     
+     function processMessage(message) {
+       // Step 1: Normalize input
+       message = message.toLowerCase().trim()
+       
+       // Step 2: Detect language
+       if (containsBengali(message)) {
+         language = 'bn'
+       } else {
+         language = 'en'
+       }
+       
+       // Step 3: Check intent (in order)
+       if (isDoctorInquiry(message)) {
+         return handleDoctorInquiry(message, this.chatData)
+       }
+       
+       if (isMedicalCondition(message)) {
+         return handleMedicalCondition(message, this.chatData)
+       }
+       
+       if (isMedicineInquiry(message)) {
+         return handleMedicineInquiry(message, this.chatData)
+       }
+       
+       if (isFAQ(message)) {
+         return findFAQAnswer(message, this.chatData)
+       }
+       
+       // Step 4: Default responses
+       if (isGreeting(message)) {
+         return getRandomGreeting(this.chatData, language)
+       }
+       
+       if (isGratitude(message)) {
+         return "You're welcome!"
+       }
+       
+       // Step 5: No match
+       return "I don't understand. Try asking about doctors, symptoms, medicines, or appointments."
+     }
+
+Q40: What are the performance bottlenecks in ASTAMIKA?
+A40: Identified bottlenecks and optimizations:
+     
+     Issue 1: Large doctor images in API response
+     ────────────────────────────────────────────
+     • Problem: Base64 images = 451KB+ per image
+     • Impact: 1.7MB total response for 4 doctors
+     • Solution: Remove image_url from SQL query
+     • Result: Response now ~1KB
+     
+     Issue 2: Multiple chatbot initialization
+     ─────────────────────────────────────────
+     • Problem: Loading chatbot-data.json on every page load
+     • Solution: Add cache-busting ?v=timestamp
+     • Result: Browser caches after first load
+     
+     Issue 3: Doctor cards with fixed height
+     ───────────────────────────────────────
+     • Problem: Empty space below short content
+     • Solution: Set height: auto and min-height: unset
+     • Result: Cards adjust to content
+     
+     Issue 4: Text overflow in narrow viewport
+     ──────────────────────────────────────────
+     • Problem: Long doctor names break layout
+     • Solution: word-break: break-all + display: block
+     • Result: Text wraps properly
+     
+     Future optimizations:
+     • Implement database query caching
+     • Add CDN for static assets
+     • Use pagination for doctor lists
+     • Implement lazy loading for images
+
+================================================================================
+5. DATABASE & DATA (MEDIUM DIFFICULTY)
+================================================================================
+
+Q41: How is doctor data stored in the database?
+A41: Doctor table structure:
+     
+     Column             Type              Description
+     ─────────────────────────────────────────────────
+     id                 INT (PK)          Unique doctor ID
+     first_name         VARCHAR(100)      Doctor's first name
+     last_name          VARCHAR(100)      Doctor's last name
+     email              VARCHAR(100)      Email address
+     phone              VARCHAR(20)       Contact number
+     specialty          VARCHAR(100)      Specialization (Cardiologist, etc.)
+     qualification      TEXT              MBBS, MD, etc.
+     experience_years   INT               Years of experience
+     status             ENUM              'active' or 'inactive'
+     created_at         TIMESTAMP         Record creation date
+     updated_at         TIMESTAMP         Last updated date
+     image_url          TEXT              (REMOVED - caused performance issues)
+     
+     Sample record:
+     id=1, first_name="Md.", last_name="Abdur Rahman", email="abdur@hospital.com",
+     phone="+8801234567890", specialty="Psychiatrist", qualification="MBBS, MD",
+     experience_years=10, status="active"
+
+Q42: How are appointments stored and tracked?
+A42: Appointment table structure:
+     
+     Column              Type           Description
+     ──────────────────────────────────────────────
+     id                  INT (PK)       Unique appointment ID
+     patient_id          INT (FK)       Links to patients table
+     doctor_id           INT (FK)       Links to doctors table
+     appointment_date    DATE           When appointment is scheduled
+     appointment_time    TIME           What time (e.g., 14:00)
+     status              ENUM           'scheduled', 'completed', 'cancelled'
+     notes               TEXT           Doctor's notes from appointment
+     created_at          TIMESTAMP      When booking was made
+     updated_at          TIMESTAMP      Last update date
+     
+     Example:
+     id=456, patient_id=5, doctor_id=1, appointment_date="2026-02-10",
+     appointment_time="14:00", status="scheduled"
+     
+     Unique constraint: (patient_id, doctor_id, appointment_date, appointment_time)
+     This prevents double-booking for same patient/doctor/time
+
+Q43: How is patient medical history maintained?
+A43: Medical history stored in patients table:
+     
+     Column              Type           Description
+     ──────────────────────────────────────────────
+     id                  INT (PK)       Patient ID
+     first_name          VARCHAR(100)   Patient's first name
+     last_name           VARCHAR(100)   Patient's last name
+     email               VARCHAR(100)   Email address
+     phone               VARCHAR(20)    Contact number
+     age                 INT            Patient age
+     gender              ENUM           'M' or 'F'
+     address             TEXT           Residential address
+     city                VARCHAR(50)    City name
+     country             VARCHAR(50)    Country name
+     medical_history     JSON/TEXT      Previous conditions, surgeries, allergies
+     status              ENUM           'active', 'discharged'
+     created_at          TIMESTAMP      Registration date
+     updated_at          TIMESTAMP      Last updated
+     
+     Medical history example (JSON):
+     {
+       "conditions": ["Hypertension", "Diabetes"],
+       "surgeries": ["Appendectomy (2015)"],
+       "allergies": ["Penicillin", "Nuts"],
+       "current_medications": ["Atenolol", "Metformin"]
+     }
+
+Q44: How does the chatbot-data.json organize information?
+A44: JSON structure (623 lines):
+     
+     {
+       "chatbot_info": {
+         "name": "Hey_Astamika",
+         "version": "1.0",
+         "language_support": ["en", "bn"]
+       },
+       
+       "greetings": {
+         "general": { "en": ["Hi!", "Hello!"], "bn": ["হাই!", "নমস্কার"] },
+         "religious": { "en": ["Assalamu alaikum"], "bn": ["আসালামু আলাইকুম"] }
+       },
+       
+       "doctor_inquiry": {
+         "psychiatrist": {
+           "keywords": ["psychiatrist", "mental", "depression", "pychatrist"],
+           "specialty": "Psychiatrist",
+           "response": { "en": "...", "bn": "..." }
+         },
+         ... (8 total specialties)
+       },
+       
+       "medical_conditions": {
+         "stomach_problems": {
+           "keywords": ["stomach", "acidity", "digestion", "पेट"],
+           "specialist": "Gastroenterologist",
+           "medicines": ["omeprazole", "ranitidine"]
+         },
+         ... (6 conditions)
+       },
+       
+       "common_medicines": {
+         "paracetamol": {
+           "names": ["Paracetamol", "Acetaminophen", "Tylenol"],
+           "uses": { "en": ["Pain relief", "Fever"], "bn": ["ব্যথা উপশম"] }
+         },
+         ... (10+ medicines)
+       },
+       
+       "faq": {
+         "q1": { "question": {...}, "answer": {...} }
+       }
+     }
+
+Q45: What queries are most commonly used?
+A45: Top database queries:
+     
+     1. Fetch active doctors:
+        SELECT * FROM doctors WHERE status = 'active'
+        Used by: Chatbot, doctor directory, appointment form
+        Frequency: Every page load + chatbot usage
+     
+     2. Get doctors by specialty:
+        SELECT * FROM doctors WHERE specialty = ? AND status = 'active'
+        Used by: Medical condition diagnosis, specialty search
+        Frequency: Multiple times per session
+     
+     3. Get patient appointments:
+        SELECT a.*, d.name, d.specialty FROM appointments a
+        JOIN doctors d ON a.doctor_id = d.id
+        WHERE a.patient_id = ? AND a.status = 'completed'
+        Used by: Patient portal, medical history
+        Frequency: When viewing patient records
+     
+     4. Get pending appointments:
+        SELECT * FROM appointments
+        WHERE appointment_date >= CURDATE() AND status = 'scheduled'
+        Used by: Dashboard, notifications, reminders
+        Frequency: Daily
+     
+     5. Get billing for patient:
+        SELECT * FROM billing WHERE patient_id = ?
+        Used by: Patient billing history, invoice generation
+        Frequency: On demand
+
+Q46: How is data consistency ensured?
+A46: Several mechanisms ensure data integrity:
+     
+     1. Foreign Key Constraints
+     ─────────────────────────
+     ALTER TABLE appointments
+     ADD FOREIGN KEY (patient_id) REFERENCES patients(id)
+     ADD FOREIGN KEY (doctor_id) REFERENCES doctors(id)
+     
+     Prevents: Invalid patient/doctor IDs in appointments
+     
+     2. Primary Keys
+     ───────────────
+     Each table has PRIMARY KEY (id)
+     Ensures: No duplicate records
+     
+     3. Unique Constraints
+     ────────────────────
+     ALTER TABLE users ADD UNIQUE (email, username)
+     ALTER TABLE appointments ADD UNIQUE (patient_id, doctor_id, appointment_date)
+     
+     Prevents: Duplicate emails, duplicate bookings
+     
+     4. NOT NULL Constraints
+     ──────────────────────
+     Ensures: Required fields always have values
+     
+     5. Check Constraints
+     ────────────────────
+     ALTER TABLE billing ADD CHECK (total_amount >= 0)
+     Ensures: Billing amounts are positive
+
+Q47: How is appointment double-booking prevented?
+A47: Multi-layer prevention:
+     
+     Layer 1: Database constraint
+     ───────────────────────────
+     Unique constraint on (patient_id, doctor_id, appointment_date, appointment_time)
+     Prevents same patient from booking same doctor at same time twice
+     
+     Layer 2: Application-level check (PHP)
+     ─────────────────────────────────────
+     Before INSERT:
+     SELECT COUNT(*) FROM appointments
+     WHERE doctor_id = ? AND appointment_date = ? AND appointment_time = ?
+     AND status != 'cancelled'
+     
+     If count > 0, reject booking with "Time slot already taken"
+     
+     Layer 3: Frontend validation (JavaScript)
+     ────────────────────────────────────────
+     Show available time slots only
+     Disable past dates on date picker
+     Check form fields before submission
+     
+     Result: Nearly impossible to double-book
+
+Q48: What is the data retention policy?
+A48: ASTAMIKA data retention:
+     
+     Permanent records (never deleted):
+     • Patient information (unless explicitly deleted by admin)
+     • Doctor profiles
+     • Completed appointments (for medical history)
+     • Billing records (for accounting)
+     • Feedback (for quality tracking)
+     
+     Temporary data (can be deleted):
+     • Cancelled appointments (kept for 6 months for audit)
+     • Deleted patients (soft delete, kept for 1 year)
+     • Feedback from discharged patients (kept for 2 years)
+     
+     Session data (automatically deleted):
+     • Login sessions (timeout after 30 minutes)
+     • Chatbot conversation history (cleared on refresh)
+     • Form draft data (cleared on submit)
+     
+     Note: Hospitals can customize retention policies based on
+     legal/regulatory requirements.
+
+Q49: How is data backed up?
+A49: Backup strategy:
+     
+     Recommended backup frequency:
+     • Daily full backup (at 2 AM)
+     • Hourly incremental backup (during business hours)
+     • Backup retention: 30 days on-server, 90 days off-server
+     
+     Backup process:
+     mysqldump -u root -p Astamika > Astamika_backup_2026-01-31.sql
+     
+     Backup verification:
+     • Test restore weekly
+     • Verify data integrity
+     • Check file size consistency
+     
+     Disaster recovery:
+     • Restore from most recent backup
+     • Check logs for any uncommitted transactions
+     • Verify all tables and relationships
+     • Perform integrity checks
+
+Q50: What causes "doctor not found" errors?
+A50: Possible causes and solutions:
+     
+     Cause 1: Doctor record deleted
+     ──────────────────────────────
+     Doctor was removed from database
+     Solution: Check deleted_doctors table, restore if needed
+     
+     Cause 2: Doctor status = inactive
+     ───────────────────────────────
+     Doctor is marked as inactive
+     Solution: Set status = 'active' in database
+     
+     Cause 3: Specialty mismatch
+     ─────────────────────────
+     Doctor's specialty doesn't match search keyword
+     Example: Stored as "Cardiology" but searching for "Cardiologist"
+     Solution: Ensure consistent specialty naming
+     
+     Cause 4: Typo in specialty name
+     ───────────────────────────────
+     Database has "Cardiologist", code searches for "Cardiac"
+     Solution: Check chatbot-data.json specialty mappings
+     
+     Cause 5: Chatbot didn't load doctor database
+     ────────────────────────────────────────────
+     loadDoctorsFromDatabase() failed
+     Solution: Check browser console for fetch errors
+     
+     Debugging:
+     1. Open browser DevTools (F12)
+     2. Check Network tab for get-doctors.php response
+     3. Check Console for JavaScript errors
+     4. Verify database directly:
+        SELECT COUNT(*) FROM doctors WHERE status = 'active'
+
+================================================================================
+6. SECURITY & SAFETY (MEDIUM DIFFICULTY)
+================================================================================
+
+Q51: How are passwords secured?
+A51: Password security implementation:
+     
+     Storage:
+     • Passwords NEVER stored in plain text
+     • Hash algorithm: bcrypt (industry standard)
+     • Cost factor: 12 rounds (takes ~250ms to hash)
+     
+     Example:
+     Plain password: "Hospital@123"
+     Hashed: "$2y$12$8XqAB9kX7Z8V1qL2M3N4o.uC2pD3eF4gH5iJ6kL7mN8oPq9rStUvW"
+     
+     Verification:
+     password_verify($input_password, $stored_hash)
+     
+     Why bcrypt?
+     • Salted (prevents rainbow table attacks)
+     • Slow (prevents brute force - 250ms per attempt)
+     • Resistant to GPU/ASIC attacks
+     
+     Policy requirements:
+     • Minimum 8 characters
+     • Mix of uppercase, lowercase, numbers, symbols
+     • Change password every 90 days
+     • No password reuse (last 5 passwords)
+     • Account lockout after 5 failed attempts
+
+Q52: How is SQL injection prevented?
+A52: Prevention using prepared statements:
+     
+     VULNERABLE CODE (DON'T USE):
+     ────────────────────────────
+     $email = $_POST['email'];
+     $sql = "SELECT * FROM users WHERE email = '$email'";
+     // Attacker enters: ' OR '1'='1'
+     // Result: SELECT * FROM users WHERE email = '' OR '1'='1'
+     // Returns ALL users!
+     
+     SECURE CODE (USED IN ASTAMIKA):
+     ───────────────────────────────
+     $email = $_POST['email'];
+     $stmt = $pdo->prepare("SELECT * FROM users WHERE email = ?");
+     $stmt->execute([$email]);
+     
+     How it works:
+     • Query template created first: SELECT * FROM users WHERE email = ?
+     • Data passed separately: [$email]
+     • Database treats data as VALUES, not code
+     • No way to inject SQL
+     
+     ASTAMIKA uses PDO prepared statements everywhere
+     preventing all SQL injection attacks.
+
+Q53: Are there any known vulnerabilities?
+A53: Current security status:
+     
+     ✓ PROTECTED AGAINST:
+     • SQL injection (prepared statements)
+     • Cross-Site Scripting/XSS (input sanitization)
+     • Cross-Site Request Forgery/CSRF (tokens)
+     • Weak authentication (bcrypt passwords)
+     • Insecure data transmission (HTTPS recommended)
+     • Broken access control (role-based authorization)
+     
+     ⚠ NEEDS MONITORING:
+     • API rate limiting (not currently implemented)
+     • Input validation (could be more strict)
+     • Error messages (currently show detailed errors)
+     • Session timeout (30 minutes set, could be shorter)
+     
+     Recommendations:
+     1. Enable HTTPS in production
+     2. Implement rate limiting on APIs
+     3. Add firewall rules
+     4. Regular security audits
+     5. Keep PHP/MySQL updated
+
+Q54: How is role-based access control implemented?
+A54: User roles and permissions:
+     
+     Roles:
+     ─────
+     1. admin
+        • Full system access
+        • Can add/edit/delete any data
+        • Can manage users
+        • Can view reports
+     
+     2. doctor
+        • View own patient appointments
+        • Add patient notes
+        • Cannot access billing
+        • Cannot manage staff
+     
+     3. patient
+        • View own appointments
+        • Submit feedback
+        • View own medical records
+        • Cannot access other patients' data
+     
+     4. staff
+        • Limited administrative tasks
+        • Cannot access sensitive data
+        • Role-specific permissions
+     
+     Implementation:
+     if ($_SESSION['user_role'] != 'admin') {
+       die("Access denied");
+     }
+     
+     Every admin page starts with role check.
+     Patient pages verify $_SESSION['patient_id'] matches request.
+
+Q55: What is the session management system?
+A55: Session handling:
+     
+     Login process:
+     1. User submits username/password
+     2. Server finds user in database
+     3. Verify password: password_verify($input, $stored_hash)
+     4. If valid:
+        $_SESSION['user_id'] = $user['id'];
+        $_SESSION['user_role'] = $user['role'];
+        $_SESSION['login_time'] = time();
+     5. User redirected to dashboard
+     
+     Session timeout:
+     if (time() - $_SESSION['login_time'] > 1800) { // 30 minutes
+       session_destroy();
+       redirect to login page
+     }
+     
+     Logout:
+     session_destroy();
+     unset($_SESSION['user_id']);
+     unset($_SESSION['user_role']);
+     
+     Security features:
+     • Regenerate session ID on login (prevents session fixation)
+     • Secure cookie flags (httpOnly, secure)
+     • CSRF token validation
+     • Timeout after inactivity
+
+Q56: How is patient data privacy protected?
+A56: Privacy measures:
+     
+     Access control:
+     • Patients see only their own data
+     • Doctors see only their appointments
+     • Staff access based on role
+     • Admins can access all (with audit logging)
+     
+     Data isolation:
+     Patient login at /patient-portal.php shows only:
+     • Their appointments
+     • Their medical history
+     • Their billing records
+     Backend ensures: WHERE patient_id = $_SESSION['patient_id']
+     
+     Encryption:
+     • Sensitive data (SSN, insurance) should be encrypted
+     • Passwords hashed (not encrypted)
+     • HTTPS should be used in production
+     • Database passwords in .env file (not in code)
+     
+     Audit logging:
+     • Log all data access attempts
+     • Record who viewed what and when
+     • Flag suspicious access patterns
+     • Maintain logs for 2+ years
+     
+     Consent:
+     • Patients must consent to data collection
+     • Share data only with authorized personnel
+     • Allow data deletion (right to be forgotten)
+
+Q57: What happens if someone tries to hack the system?
+A57: Hack prevention and detection:
+     
+     Prevention layers:
+     1. Input validation
+        • Sanitize all inputs
+        • Validate data types
+        • Check field lengths
+     
+     2. Authentication
+        • Strong password hashing
+        • Account lockout after failed attempts
+        • Session timeout
+        • Re-authenticate on sensitive operations
+     
+     3. Authorization
+        • Role-based access control
+        • Check permissions on every action
+        • Prevent unauthorized data access
+     
+     4. SQL injection prevention
+        • Prepared statements everywhere
+        • No string concatenation in queries
+     
+     5. XSS prevention
+        • Sanitize output with htmlspecialchars()
+        • Use Content Security Policy headers
+     
+     Detection & response:
+     • Monitor failed login attempts
+     • Alert on unusual access patterns
+     • Check for SQL errors in logs
+     • Review audit logs regularly
+     • Respond quickly to incidents
+
+Q58: Is the chatbot data safe?
+A58: Chatbot security:
+     
+     ✓ SAFE:
+     • Chatbot-data.json is public (contains general info only)
+     • No sensitive data in JSON
+     • Doctor information is meant to be public
+     • Symptoms/medicines are educational
+     
+     ⚠ IMPORTANT:
+     • Chatbot runs on client-side (JavaScript)
+     • All code is visible in browser (inspect element)
+     • Session tokens NOT sent in chatbot requests
+     • Chatbot cannot access private patient data
+     
+     Privacy:
+     • Chatbot doesn't log conversations
+     • No personally identifiable information collected
+     • Conversations not sent to external services
+     • User interactions not tracked for marketing
+
+Q59: What data is NOT encrypted?
+A59: Current encryption status:
+     
+     NOT encrypted (but should be in production):
+     • Passwords: Hashed (same security)
+     • Medical history in database: Plain text
+     • Appointment details: Plain text
+     • Billing records: Plain text
+     
+     Why not fully encrypted?
+     • Performance cost (encrypt/decrypt on every query)
+     • Searchability loss (can't search encrypted data)
+     • Complexity increase
+     
+     Recommendations for production:
+     • Use HTTPS for all data transmission
+     • Encrypt sensitive fields at rest:
+        ALTER TABLE patients MODIFY medical_history BLOB;
+        // Encrypt/decrypt at application level
+     • Use Transparent Data Encryption (TDE) in MySQL
+     • Store encryption keys separately
+     
+     Current protection:
+     • Database access restricted to localhost
+     • No remote MySQL connections allowed
+     • File permissions restricted (600, 755)
+     • Admin access password protected
+
+Q60: How often should security be audited?
+A60: Recommended security audit schedule:
+     
+     Monthly:
+     • Review access logs
+     • Check for failed login attempts
+     • Monitor new user registrations
+     
+     Quarterly:
+     • Code review for vulnerabilities
+     • Database permission audit
+     • Backup restoration test
+     
+     Annually:
+     • Full security audit
+     • Penetration testing
+     • Compliance check (HIPAA, GDPR if applicable)
+     • Update security documentation
+     
+     As needed:
+     • After any data breach
+     • When deploying new features
+     • When updating dependencies
+     • When changing infrastructure
+     
+     Tools to use:
+     • OWASP ZAP (vulnerability scanner)
+     • Burp Suite (penetration testing)
+     • WPScan (web vulnerability scanner)
+     • Manual code review
+
+================================================================================
+7. TROUBLESHOOTING (MEDIUM DIFFICULTY)
+================================================================================
+
+Q61: How do I fix "Doctors not loading" in the chatbot?
+A61: Troubleshooting steps:
+     
+     Step 1: Check if chatbot appears
+     ───────────────────────────────
+     • Open website in browser
+     • Look for blue chat icon (bottom-left)
+     • If not visible: Check CSS, JavaScript console
+     
+     Step 2: Check browser console
+     ────────────────────────────
+     1. Open browser (Chrome/Firefox)
+     2. Press F12 (Developer Tools)
+     3. Go to Console tab
+     4. Look for red errors
+     
+     Common errors:
+     • "Failed to fetch get-doctors.php"
+     • "Cannot read property 'length' of undefined"
+     • "Chatbot-data.json not found"
+     
+     Step 3: Check network requests
+     ──────────────────────────────
+     1. Open DevTools → Network tab
+     2. Refresh page
+     3. Look for requests:
+        • chatbot-data.json (should be 200 OK)
+        • get-doctors.php (should be 200 OK)
+     
+     If red (404): File not found
+     Solution: Check file path in JavaScript
+     
+     If error response: Server error (500)
+     Solution: Check backend/config.php, database connection
+     
+     Step 4: Test get-doctors.php directly
+     ─────────────────────────────────────
+     1. Open: http://localhost/Astamika/backend/get-doctors.php
+     2. Should see JSON: {"success":true,"doctors":[...]}
+     3. If error page appears: Check database connection
+     
+     Step 5: Check database directly
+     ───────────────────────────────
+     1. Open phpMyAdmin
+     2. Select Astamika database
+     3. Open doctors table
+     4. Check if doctors exist
+     5. Check if status = 'active'
+     
+     If no doctors:
+     • Import MASTER_DATABASE_SETUP.sql
+     • Run add-doctors.php to add test doctors
+     
+     Step 6: Check file permissions
+     ──────────────────────────────
+     backend/get-doctors.php should be readable
+     backend/config.php should be readable
+     database folder should be readable
+
+Q62: Why is the appointment form not submitting?
+A62: Common causes and fixes:
+     
+     Issue 1: Form validation error
+     ──────────────────────────────
+     Symptom: Click submit, nothing happens
+     Cause: Missing required fields
+     
+     Check:
+     1. Name field: Not empty?
+     2. Email field: Valid email format (user@domain.com)?
+     3. Phone field: 10+ digits?
+     4. Doctor selection: Doctor selected?
+     5. Date field: Future date selected?
+     6. Time field: Valid time?
+     
+     Solution: Fill all required fields correctly
+     
+     Issue 2: Form submission error
+     ──────────────────────────────
+     Symptom: Submit button shows error message
+     Cause: Backend API error
+     
+     Check:
+     1. Open browser console (F12)
+     2. Check Network tab
+     3. Look for POST request to /api/appointments.php
+     4. Check response: { "success": false, "error": "..." }
+     
+     Common error: "Patient not found"
+     Solution: Register patient first or use existing patient ID
+     
+     Issue 3: CORS error
+     ──────────────────
+     Error: "Access to XMLHttpRequest blocked by CORS"
+     Cause: Frontend and backend on different origins
+     
+     Solution: Check that both are on localhost
+     Frontend: http://localhost/Astamika/public/index.html
+     Backend: http://localhost/Astamika/api/appointments.php
+     
+     Issue 4: Page just refreshes
+     ──────────────────────────────
+     Symptom: Form submits but page reloads
+     Cause: preventDefault() not working
+     
+     Check JavaScript:
+     form.addEventListener('submit', (e) => {
+       e.preventDefault(); // This must be here
+       ... submit logic ...
+     })
+     
+     Issue 5: No response from server
+     ───────────────────────────────
+     Symptom: Form hangs after submit
+     Cause: Backend not processing request
+     
+     Solution:
+     1. Check if Apache is running
+     2. Check if MySQL is running
+     3. Check error logs: /xampp/apache/logs/error.log
+     4. Check PHP error: /xampp/php/error.log
+
+Q63: How do I fix text overflow in chatbot cards?
+A63: Text overflow issues:
+     
+     Symptom: Doctor names extend beyond card width
+     Issue: Long names like "Dr. Md. Abdur Rahman Chowdhury" overflow
+     
+     Solution (already implemented):
+     CSS in chatbot.css:
+     .doctor-card {
+       word-break: break-all;
+       word-wrap: break-word;
+       overflow-wrap: break-word;
+       display: block;
+     }
+     
+     If still overflowing:
+     1. Check CSS is loaded: F12 → Elements → Find .doctor-card
+     2. Verify styles applied: Should see word-break: break-all
+     3. If not applied: CSS file not loaded
+     
+     Solution:
+     1. Reload page (Ctrl+Shift+R = hard refresh)
+     2. Check chatbot.css file exists at:
+        /Astamika/assets/css/chatbot.css
+     3. Check HTML includes CSS:
+        <link rel="stylesheet" href="/Astamika/assets/css/chatbot.css">
+     
+     Alternative fix (if above doesn't work):
+     Add CSS inline in formatDoctorCard():
+     return '<div style="word-break:break-all; max-width:100%;">' + html + '</div>'
+
+Q64: Why isn't the chatbot responding?
+A64: Debugging non-responsive chatbot:
+     
+     Symptom 1: Chat window opens but doesn't respond to messages
+     ─────────────────────────────────────────────────────────
+     Cause: JavaScript error in chatbot.js
+     
+     Check:
+     1. F12 → Console tab
+     2. Look for red errors
+     3. Check if "Chatbot initialized" message appears
+     
+     Solution:
+     1. Hard refresh: Ctrl+Shift+R
+     2. Clear browser cache
+     3. Check for console errors
+     4. Verify chatbot.js file exists
+     
+     Symptom 2: Responses are slow or timeout
+     ──────────────────────────────────────
+     Cause: Doctor database loading is slow
+     
+     Check:
+     1. Open Network tab
+     2. Check get-doctors.php response time
+     3. If > 5 seconds: Database performance issue
+     
+     Solution:
+     1. Check MySQL server status
+     2. Add indexes to doctors table
+     3. Verify connection not over network (should be localhost)
+     
+     Symptom 3: Specific queries get no response
+     ──────────────────────────────────────────
+     Cause: Keyword not in knowledge base
+     
+     Solution:
+     1. Check chatbot-data.json for keyword
+     2. Add missing keyword to JSON
+     3. Refresh page
+     
+     Symptom 4: Chatbot shows "I don't understand"
+     ─────────────────────────────────────────────
+     Cause: Query doesn't match any keywords
+     
+     Solution:
+     1. Try different keywords
+     2. Add keywords to chatbot-data.json
+     3. Use simpler words
+
+Q65: How do I clear chatbot history?
+A65: Clearing chat history:
+     
+     Automatic clearing:
+     • Refresh the page
+     • Close and reopen browser
+     • Close chatbot window (clears on next open)
+     
+     Manual clearing:
+     1. Open browser DevTools (F12)
+     2. Go to Console tab
+     3. Type: localStorage.clear()
+     4. Refresh page
+     
+     Alternative:
+     1. Close browser completely
+     2. Navigate to Settings → Clear browsing data
+     3. Select "Cookies and cached images"
+     4. Click Clear data
+     
+     Note: Chat history is NOT saved permanently
+     (It only exists in current session)
+
+Q66: How do I test if the backend API works?
+A66: Testing API endpoints:
+     
+     Method 1: Browser address bar
+     ────────────────────────────
+     Visit: http://localhost/Astamika/backend/get-doctors.php
+     Should see JSON response with doctor list
+     
+     Method 2: Using curl command
+     ────────────────────────────
+     Open command prompt and type:
+     curl http://localhost/Astamika/backend/get-doctors.php
+     
+     Should return: {"success":true,"doctors":[...]}
+     
+     Method 3: Using Postman (professional API testing)
+     ──────────────────────────────────────────────────
+     1. Download Postman
+     2. Create new request
+     3. Method: GET
+     4. URL: http://localhost/Astamika/backend/get-doctors.php
+     5. Click Send
+     6. Check response status (200 OK)
+     
+     Method 4: Browser DevTools
+     ──────────────────────────
+     1. F12 → Network tab
+     2. Refresh page
+     3. Look for get-doctors.php request
+     4. Click it, see response
+     
+     What should the response look like?
+     ────────────────────────────────────
+     {
+       "success": true,
+       "count": 4,
+       "doctors": [
+         {
+           "id": 1,
+           "name": "Dr. Md. Abdur Rahman",
+           "email": "abdur@hospital.com",
+           "specialty": "Psychiatrist",
+           ...
+         }
+       ]
+     }
+     
+     Troubleshooting bad responses:
+     
+     If you see: {"success":false,"error":"..."}
+     → Check error message, fix the issue
+     
+     If you see: Database connection error
+     → Check if MySQL is running
+     → Check config.php settings
+     
+     If you see: 404 Not Found
+     → File doesn't exist at that path
+     → Check spelling and file location
+
+Q67: How do I add more doctors to the system?
+A67: Adding doctors (3 methods):
+     
+     Method 1: Admin dashboard (recommended)
+     ──────────────────────────────────────
+     1. Open: http://localhost/Astamika/admin/doctors.html
+     2. Click "Add Doctor" button
+     3. Fill form:
+        • First name, Last name
+        • Email, Phone
+        • Specialty (dropdown)
+        • Qualification
+        • Experience years
+     4. Click Save
+     5. Doctor appears in list
+     
+     Method 2: Direct database insert (for bulk)
+     ───────────────────────────────────────────
+     1. Open phpMyAdmin
+     2. Select Astamika database
+     3. Click SQL tab
+     4. Enter:
+        INSERT INTO doctors (first_name, last_name, email, phone,
+        specialty, qualification, experience_years, status)
+        VALUES ('Md.', 'Saima Akter', 'saima@hospital.com',
+        '+8801234567890', 'Cardiologist', 'MBBS, MD', 8, 'active');
+     5. Click Execute
+     
+     Method 3: PHP script (for setup)
+     ───────────────────────────────
+     Run: http://localhost/Astamika/add-doctors.php
+     This adds test doctors for development
+     
+     To verify doctors were added:
+     1. Refresh chatbot
+     2. Ask "Show all doctors"
+     3. Should see new doctors in list
+
+Q68: How do I reset the database to initial state?
+A68: Database reset procedure:
+     
+     Step 1: Backup current database (IMPORTANT!)
+     ────────────────────────────────────────────
+     1. Open phpMyAdmin
+     2. Select Astamika database
+     3. Click Export
+     4. Save as: Astamika_backup_before_reset.sql
+     
+     Step 2: Drop all tables
+     ─────────────────────
+     1. Open phpMyAdmin
+     2. Select Astamika database
+     3. Check "Select All" (all tables)
+     4. Dropdown → Drop
+     5. Confirm
+     
+     Step 3: Reimport clean database
+     ──────────────────────────────
+     1. Open phpMyAdmin
+     2. Click Import
+     3. Upload: database/MASTER_DATABASE_SETUP.sql
+     4. Click Go
+     5. Wait for completion (should see "Success" message)
+     
+     Step 4: Add test data
+     ────────────────────
+     1. Open: http://localhost/Astamika/add-doctors.php
+     2. Should add default doctors
+     3. Verify by checking database
+     
+     Alternative: Using command line
+     ─────────────────────────────────
+     mysql -u root -p Astamika < database/MASTER_DATABASE_SETUP.sql
+
+Q69: What do the different appointment statuses mean?
+A69: Appointment status meanings:
+     
+     'scheduled'
+     ───────────
+     • Appointment is booked and upcoming
+     • Doctor has accepted
+     • Patient should come on scheduled date/time
+     • Status shows on patient portal
+     • Reminder emails can be sent
+     
+     'completed'
+     ──────────
+     • Appointment happened (past date)
+     • Doctor added notes
+     • Billing generated
+     • Patient can submit feedback
+     • Appears in medical history
+     
+     'cancelled'
+     ──────────
+     • Appointment was cancelled
+     • Either doctor or patient initiated
+     • Appointment not removed from database (for history)
+     • Patient can rebook
+     • Cancellation reason recorded (if provided)
+     
+     'no-show'
+     ────────
+     • Patient didn't show up
+     • Can charge cancellation fee
+     • Doctor can mark time as available
+     • Alert system can flag repeat no-shows
+     
+     Status lifecycle:
+     scheduled → completed (if patient attends)
+     scheduled → cancelled (if either party cancels)
+     scheduled → no-show (if patient doesn't attend)
+
+Q70: How do I view appointment records?
+A70: Viewing appointments:
+     
+     As a patient:
+     1. Login to patient portal
+     2. Click "Appointments"
+     3. See:
+        • Upcoming appointments
+        • Past appointments
+        • Appointment details (doctor, date, time)
+        • Doctor notes (if available)
+        • Option to book new appointment
+     
+     As a doctor:
+     1. Login to doctor dashboard
+     2. Click "Appointments"
+     3. See:
+        • Today's appointments
+        • Upcoming appointments
+        • Patient names and ages
+        • Medical history for each patient
+        • Option to add notes after appointment
+     
+     As admin:
+     1. Open admin dashboard
+     2. Click "Appointments" section
+     3. View all appointments
+     4. Filter by:
+        • Date range
+        • Doctor
+        • Patient
+        • Status
+     5. View details, edit, cancel
+     
+     Via database:
+     SELECT a.*, p.first_name, p.last_name, d.first_name as doc_first
+     FROM appointments a
+     JOIN patients p ON a.patient_id = p.id
+     JOIN doctors d ON a.doctor_id = d.id
+     WHERE a.appointment_date >= CURDATE()
+     ORDER BY a.appointment_date DESC;
+
+================================================================================
+8. DEPLOYMENT & SETUP (HARD DIFFICULTY)
+================================================================================
+
+Q71: What are the system requirements?
+A71: ASTAMIKA system requirements:
+     
+     Server requirements:
+     • OS: Linux, Windows, or macOS
+     • Web server: Apache 2.4+ with mod_rewrite enabled
+     • PHP: 7.4 or higher (8.0+ recommended)
+     • MySQL: 5.7 or higher (8.0+ recommended)
+     • PHP extensions:
+       - pdo (database access)
+       - pdo_mysql (MySQL driver)
+       - json (JSON processing)
+       - curl (HTTP requests)
+     
+     Disk space:
+     • Minimum: 500 MB
+     • Recommended: 1 GB
+     
+     RAM:
+     • Minimum: 2 GB
+     • Recommended: 4+ GB
+     
+     Client requirements (browsers):
+     • Chrome 90+
+     • Firefox 88+
+     • Safari 14+
+     • Edge 90+
+     • Mobile browsers (iOS Safari, Chrome Android)
+     
+     Development setup:
+     • XAMPP (local development)
+     • VS Code or IDE
+     • Git for version control
+
+Q72: How do I install ASTAMIKA?
+A72: Installation steps:
+     
+     Option 1: Using XAMPP (Windows/Mac/Linux)
+     ────────────────────────────────────────
+     1. Download XAMPP from apache friends.org
+     2. Install XAMPP
+     3. Start Apache and MySQL
+     4. Place files in: C:\xampp\htdocs\Astamika\
+     5. Create database:
+        a. Open phpMyAdmin: http://localhost/phpmyadmin
+        b. Create database: Astamika
+        c. Import SQL: database/MASTER_DATABASE_SETUP.sql
+     6. Access application:
+        http://localhost/Astamika/public/index.html
+     
+     Option 2: Using Docker (production-ready)
+     ─────────────────────────────────────────
+     1. Install Docker
+     2. Create Dockerfile with PHP + MySQL
+     3. Build image: docker build -t astamika .
+     4. Run container: docker run -p 80:80 -e MYSQL_PASSWORD=... astamika
+     5. Access via: http://localhost
+     
+     Option 3: Production server (Linux)
+     ──────────────────────────────────
+     1. Connect to server via SSH
+     2. Install Apache, PHP, MySQL
+     3. Clone repository: git clone [repo] /var/www/html/astamika
+     4. Set permissions: chown -R www-data:www-data /var/www/html/astamika
+     5. Create database and import SQL
+     6. Configure SSL/HTTPS
+     7. Set up domain name (DNS)
+     8. Access via: https://yourdomain.com
+
+Q73: How do I configure the database connection?
+A73: Database configuration:
+     
+     File: backend/config.php
+     
+     Default configuration:
+     ```php
+     define('DB_HOST', 'localhost');
+     define('DB_USER', 'root');
+     define('DB_PASS', '');        // Empty for XAMPP default
+     define('DB_NAME', 'Astamika');
+     ```
+     
+     For production:
+     ```php
+     define('DB_HOST', 'db.example.com');
+     define('DB_USER', 'astamika_user');
+     define('DB_PASS', 'strong_password_123');
+     define('DB_NAME', 'astamika_prod');
+     ```
+     
+     Connection test:
+     1. Create file: test-db-connection.php
+     2. Add code:
+        <?php
+        try {
+          $pdo = new PDO('mysql:host=localhost;dbname=Astamika', 'root', '');
+          echo "Connection successful!";
+        } catch (Exception $e) {
+          echo "Connection failed: " . $e->getMessage();
+        }
+        ?>
+     3. Visit in browser, check message
+
+Q74: How do I enable HTTPS/SSL?
+A74: Enabling HTTPS (SSL/TLS):
+     
+     For local development (self-signed):
+     ────────────────────────────────────
+     1. Generate certificate:
+        openssl req -x509 -newkey rsa:4096 -keyout server.key -out server.crt -days 365
+     2. Place in: /xampp/apache/conf/ssl/
+     3. Enable in Apache: httpd-ssl.conf
+     4. Restart Apache
+     5. Access via: https://localhost (ignore browser warning)
+     
+     For production (Let's Encrypt - FREE):
+     ──────────────────────────────────────
+     1. Install Certbot: apt install certbot python3-certbot-apache
+     2. Generate certificate: certbot --apache -d yourdomain.com
+     3. Auto-renew setup: certbot renew --dry-run
+     4. Verify:
+        a. Visit https://yourdomain.com
+        b. Should see green lock icon
+        c. No warning messages
+     
+     Configure ASTAMIKA for HTTPS:
+     1. Update links in HTML:
+        From: http://localhost/...
+        To: https://yourdomain.com/...
+     2. Update API calls:
+        From: http://localhost/api/...
+        To: https://yourdomain.com/api/...
+     3. Add security headers in backend/config.php:
+        header('Strict-Transport-Security: max-age=31536000');
+        header('X-Content-Type-Options: nosniff');
+     4. Force HTTPS redirect:
+        if (!isset($_SERVER['HTTPS'])) {
+          header('Location: https://' . $_SERVER['HTTP_HOST']);
+        }
+
+Q75: How do I set up automated backups?
+A75: Backup automation:
+     
+     For XAMPP/Windows:
+     ──────────────────
+     1. Create batch file: backup.bat
+        @echo off
+        cd C:\xampp\mysql\bin
+        mysqldump -u root -p password Astamika > C:\backups\Astamika_%date:~10,4%%date:~4,2%%date:~7,2%.sql
+     2. Schedule in Task Scheduler
+     3. Run daily at 2 AM
+     
+     For Linux/Production:
+     ────────────────────
+     1. Create shell script: backup.sh
+        #!/bin/bash
+        DATE=$(date +%Y%m%d_%H%M%S)
+        mysqldump -u astamika_user -p'password' astamika_prod > /backups/astamika_$DATE.sql
+        gzip /backups/astamika_$DATE.sql
+        # Remove backups older than 30 days
+        find /backups -name "*.sql.gz" -mtime +30 -delete
+     2. Make executable: chmod +x backup.sh
+     3. Add to crontab:
+        0 2 * * * /home/user/backup.sh
+     4. Verify: crontab -l
+     
+     Cloud backup:
+     1. Upload backups to AWS S3, Google Cloud, or Backblaze
+     2. Use: aws s3 cp /backups/astamika_*.sql.gz s3://my-bucket/backups/
+     3. Set lifecycle policy (auto-delete after 90 days)
+
+Q76: How do I optimize the system for more users?
+A76: Performance optimization strategies:
+     
+     Database optimization:
+     1. Add indexes:
+        CREATE INDEX idx_specialty ON doctors(specialty);
+        CREATE INDEX idx_status ON appointments(status);
+        CREATE INDEX idx_patient ON appointments(patient_id);
+     2. Optimize queries:
+        • Avoid SELECT * (specify columns needed)
+        • Use WHERE clauses to limit rows
+        • Use LIMIT for pagination
+     3. Enable query caching:
+        SET GLOBAL query_cache_size = 268435456; // 256MB
+     
+     Server optimization:
+     1. Increase PHP memory limit:
+        memory_limit = 256M (in php.ini)
+     2. Increase MySQL max connections:
+        max_connections = 1000 (in my.cnf)
+     3. Enable gzip compression:
+        In .htaccess or Apache config:
+        AddOutputFilterByType DEFLATE text/html text/plain
+     
+     Application optimization:
+     1. Minify CSS and JavaScript
+     2. Lazy load images
+     3. Cache static assets (1 month)
+     4. Use CDN for assets
+     5. Implement API response caching
+     
+     Load balancing (for high traffic):
+     1. Multiple web servers behind load balancer
+     2. Shared MySQL database
+     3. Session sharing via Redis
+     4. Auto-scaling based on CPU/RAM
+
+Q77: How do I migrate data from old system?
+A77: Data migration process:
+     
+     Step 1: Export old data
+     ───────────────────────
+     1. Get data from old system (usually CSV or SQL dump)
+     2. Example format:
+        doctor_id, first_name, last_name, email, phone, specialty
+        1, John, Smith, john@old.com, 5551234567, Cardiologist
+     
+     Step 2: Create migration script
+     ──────────────────────────────
+     ```php
+     // migrate.php
+     $old_data = fgetcsv('old_doctors.csv');
+     foreach ($old_data as $row) {
+       $stmt = $pdo->prepare("
+         INSERT INTO doctors (first_name, last_name, email, phone, specialty)
+         VALUES (?, ?, ?, ?, ?)
+       ");
+       $stmt->execute([$row[1], $row[2], $row[3], $row[4], $row[5]]);
+     }
+     ```
+     
+     Step 3: Validate imported data
+     ──────────────────────────────
+     1. Check counts:
+        SELECT COUNT(*) FROM doctors;
+     2. Spot check random records
+     3. Verify relationships (no broken foreign keys)
+     4. Check for duplicates
+     
+     Step 4: Clean up old data
+     ────────────────────────
+     1. Remove temporary migration tables
+     2. Update sequences/auto_increment:
+        ALTER TABLE doctors AUTO_INCREMENT = 100;
+     3. Document mapping (old_id → new_id) for reference
+
+Q78: How do I implement email notifications?
+A78: Email notification setup:
+     
+     Install mail library:
+     composer require phpmailer/phpmailer
+     
+     Configure SMTP:
+     ```php
+     // backend/email-config.php
+     define('SMTP_HOST', 'smtp.gmail.com');
+     define('SMTP_PORT', 587);
+     define('SMTP_USER', 'hospital@gmail.com');
+     define('SMTP_PASS', 'app_password_here');
+     ```
+     
+     Send appointment confirmation:
+     ```php
+     use PHPMailer\PHPMailer\PHPMailer;
+     $mail = new PHPMailer();
+     $mail->isSMTP();
+     $mail->Host = SMTP_HOST;
+     $mail->Port = SMTP_PORT;
+     $mail->Username = SMTP_USER;
+     $mail->Password = SMTP_PASS;
+     
+     $mail->setFrom('hospital@gmail.com', 'ASTAMIKA Hospital');
+     $mail->addAddress($patient_email);
+     $mail->Subject = 'Appointment Confirmation';
+     $mail->Body = "Your appointment with Dr. $doctor_name on $date at $time";
+     $mail->send();
+     ```
+     
+     Email templates:
+     • Appointment confirmation
+     • Appointment reminder (24 hours before)
+     • Appointment cancellation
+     • Bill invoice
+     • Feedback request
+
+Q79: How do I implement SMS notifications?
+A79: SMS notification setup:
+     
+     Using Twilio (recommended):
+     
+     1. Sign up at twilio.com
+     2. Get API credentials (Account SID, Auth Token)
+     3. Install library:
+        composer require twilio/sdk
+     
+     4. Configure:
+     ```php
+     require_once 'vendor/autoload.php';
+     use Twilio\Rest\Client;
+     
+     $twilio_sid = 'ACXXXXXXXXXXXXXXX';
+     $twilio_token = 'YYYYYYYYYYYYYYYY';
+     $twilio_number = '+1234567890';
+     $client = new Client($twilio_sid, $twilio_token);
+     ```
+     
+     5. Send SMS:
+     ```php
+     $client->messages->create(
+       $patient_phone,
+       ['from' => $twilio_number,
+        'body' => "Your appointment with Dr. $doctor_name is on $date at $time"]
+     );
+     ```
+     
+     Alternative providers:
+     • AWS SNS
+     • Nexmo/Vonage
+     • AWS SES (email)
+     
+     Cost: Typically $0.01-0.05 per SMS
+
+Q80: How do I monitor system health?
+A80: System monitoring setup:
+     
+     Monitor CPU, RAM, disk:
+     Use tools like:
+     • New Relic (cloud monitoring)
+     • Datadog (infrastructure monitoring)
+     • Prometheus + Grafana (open source)
+     
+     Monitor application:
+     1. Log errors: error_log('/var/log/astamika.log', 3, ...);
+     2. Track API response times
+     3. Monitor database query times
+     4. Alert on failures
+     
+     Database monitoring:
+     1. Monitor slow queries:
+        SET GLOBAL slow_query_log = ON;
+        SET GLOBAL long_query_time = 2;
+     2. Check table sizes:
+        SELECT table_name, size FROM tables;
+     3. Monitor connections:
+        SHOW PROCESSLIST;
+     
+     Automated alerts:
+     • High CPU usage (> 80%)
+     • Low disk space (< 20% free)
+     • Database connection errors
+     • Failed API responses
+     
+     Health check endpoint:
+     /api/health.php → {"status": "ok", "database": "connected", "uptime": "45 days"}
+
+================================================================================
+9. FREQUENTLY REPORTED ISSUES (EASY DIFFICULTY)
+================================================================================
+
+Q81: "Page won't load" - what should I do?
+A81: Website not loading troubleshooting:
+     
+     Check 1: Is the URL correct?
+     ────────────────────────────
+     Correct: http://localhost/Astamika/public/index.html
+     Wrong: http://localhost/Astamika/
+     Wrong: http://127.0.0.1/Astamika/
+     
+     Check 2: Is Apache running?
+     ───────────────────────────
+     XAMPP Control Panel:
+     1. Click "Start" next to Apache
+     2. Should show "Running" in green
+     
+     Check 3: Is MySQL running?
+     ──────────────────────────
+     For chatbot to work, MySQL must run
+     1. Click "Start" next to MySQL in XAMPP
+     2. Should show "Running" in green
+     
+     Check 4: Browser cache
+     ──────────────────────
+     Try: Ctrl+Shift+Delete
+     Clear browser cache, then refresh
+     
+     Check 5: Check browser console
+     ──────────────────────────────
+     F12 → Console tab
+     Any red errors?
+     Fix what's shown
+
+Q82: "Database connection error" - how to fix?
+A82: Database connection troubleshooting:
+     
+     Error: "SQLSTATE[HY000]: General error: 1030 Got error from storage engine"
+     
+     Cause 1: MySQL not running
+     ─────────────────────────
+     Solution: Start MySQL in XAMPP
+     
+     Cause 2: Wrong database name
+     ────────────────────────────
+     Check: backend/config.php
+     Should be: define('DB_NAME', 'Astamika');
+     
+     Cause 3: Wrong credentials
+     ──────────────────────────
+     Default XAMPP:
+     • User: root
+     • Password: (empty)
+     If you changed: Update config.php
+     
+     Cause 4: Database doesn't exist
+     ──────────────────────────────
+     Solution:
+     1. Open phpMyAdmin: http://localhost/phpmyadmin
+     2. Create database: Astamika
+     3. Import SQL: database/MASTER_DATABASE_SETUP.sql
+     
+     Test connection:
+     1. Create test.php:
+     ```php
+     <?php
+     try {
+       $pdo = new PDO(
+         'mysql:host=localhost;dbname=Astamika',
+         'root',
+         ''
+       );
+       echo "Success!";
+     } catch (PDOException $e) {
+       echo "Error: " . $e->getMessage();
+     }
+     ?>
+     ```
+     2. Visit in browser
+
+Q83: "Charts/Analytics not showing" - why?
+A83: Dashboard charts not displaying:
+     
+     Cause 1: Chart library not loaded
+     ────────────────────────────────
+     Check HTML includes:
+     <script src="/Astamika/assets/js/chart.js"></script>
+     
+     Cause 2: No data in database
+     ────────────────────────────
+     Solution: Add data
+     1. Add doctors: Run add-doctors.php
+     2. Add appointments: Book appointments
+     3. Refresh dashboard
+     
+     Cause 3: Chart element missing ID
+     ─────────────────────────────────
+     HTML should have:
+     <canvas id="appointmentsChart"></canvas>
+     <canvas id="doctorsChart"></canvas>
+     
+     JavaScript should reference:
+     var ctx = document.getElementById('appointmentsChart').getContext('2d');
+     
+     Cause 4: JavaScript errors
+     ─────────────────────────
+     Check: F12 → Console
+     Look for red errors
+     Fix syntax or missing libraries
+
+Q84: "Chatbot widget not appearing" - solution?
+A84: Chatbot not showing:
+     
+     Check 1: CSS is loaded
+     ─────────────────────
+     Inspect page (F12 → Elements)
+     Search for "chatbot"
+     Should see:
+     <link rel="stylesheet" href=".../chatbot.css">
+     
+     Check 2: JavaScript is loaded
+     ──────────────────────────────
+     F12 → Console
+     Type: typeof Chatbot
+     Should return: "function" (not undefined)
+     
+     Check 3: Chatbot initialized
+     ────────────────────────────
+     F12 → Console
+     Should see: "Chatbot initialized"
+     
+     Check 4: Check for errors
+     ────────────────────────
+     F12 → Console
+     Any red errors? Fix them
+     
+     Check 5: Hard refresh
+     ────────────────────
+     Ctrl+Shift+R (Windows)
+     Cmd+Shift+R (Mac)
+     
+     Check 6: Try different browser
+     ───────────────────────────────
+     Issue in Chrome? Try Firefox
+     If works in Firefox: Clear Chrome cache
+     If broken in all: Check JavaScript code
+
+Q85: "Appointment not booking" - error messages?
+A85: Appointment booking failures:
+     
+     Error: "Patient not found"
+     ───────────────────────────
+     Solution: Patient must exist first
+     1. Register patient in system
+     2. Or use existing patient ID
+     
+     Error: "Time slot not available"
+     ──────────────────────────────
+     Solution: Choose different time
+     1. Doctor might be booked at that time
+     2. Select different date/time
+     3. Or choose different doctor
+     
+     Error: "Form validation failed"
+     ──────────────────────────────
+     Check all fields:
+     • Name: Not empty
+     • Email: Valid format (name@domain.com)
+     • Phone: 10+ digits
+     • Doctor: Selected from dropdown
+     • Date: Future date
+     • Time: Valid time (HH:MM format)
+     
+     Error: "CORS error"
+     ──────────────────
+     Symptoms: "Access denied" in browser console
+     Cause: Frontend/backend on different domains
+     Solution: Both should be on localhost
+     
+     Error: "500 Internal Server Error"
+     ──────────────────────────────────
+     Cause: PHP error on server
+     Solution:
+     1. Check error log: /xampp/apache/logs/error.log
+     2. Check database connection
+     3. Check SQL syntax
+
+Q86: "Slow performance" - speed issues?
+A86: Slow system troubleshooting:
+     
+     Step 1: Find what's slow
+     ───────────────────────
+     F12 → Network tab
+     Reload page
+     Check request times:
+     • CSS/JS files: Should be < 500ms
+     • API calls: Should be < 1000ms
+     • get-doctors.php: Should be < 1000ms
+     
+     If API slow:
+     1. Database might be slow
+     2. Too many records returned
+     3. Server overloaded
+     
+     Step 2: Browser cache
+     ────────────────────
+     Hard refresh: Ctrl+Shift+R
+     Should use cached versions on second load
+     
+     Step 3: Database optimization
+     ─────────────────────────────
+     Slow appointments query?
+     Add index:
+     CREATE INDEX idx_patient ON appointments(patient_id);
+     CREATE INDEX idx_doctor ON appointments(doctor_id);
+     
+     Step 4: Server resources
+     ───────────────────────
+     Open Task Manager (Windows):
+     Check CPU and RAM usage
+     If > 80%: System overloaded
+     
+     For Linux:
+     top (shows system resources)
+     
+     Step 5: Disable unnecessary features
+     ──────────────────────────────────
+     • Turn off animations (AOS library)
+     • Disable auto-refresh of dashboards
+     • Reduce number of doctors displayed
+
+Q87: "My changes aren't saving" - why?
+A87: Data not persisting:
+     
+     Issue 1: Form not submitting
+     ────────────────────────────
+     Check:
+     1. JavaScript errors? F12 → Console
+     2. Form has correct method (POST)
+     3. Form has name attribute
+     4. Submit button works
+     
+     Issue 2: Data submitted but not visible
+     ───────────────────────────────────────
+     Check:
+     1. Hard refresh: Ctrl+Shift+R
+     2. Check database directly (phpMyAdmin)
+     3. Maybe it saved but not displaying
+     
+     Issue 3: Error message appears but vague
+     ────────────────────────────────────────
+     Check:
+     1. Backend error log
+     2. Database permissions (INSERT allowed?)
+     3. Check foreign key constraints
+     
+     Issue 4: "Duplicate entry" error
+     ────────────────────────────────
+     Cause: Record already exists
+     Solution: Use UPDATE instead of INSERT
+     Or: Delete old record first
+
+Q88: "Can't login to admin" - solutions?
+A88: Admin login troubleshooting:
+     
+     Check 1: Correct URL
+     ────────────────────
+     http://localhost/Astamika/admin/dashboard.html
+     (Not the public website)
+     
+     Check 2: Correct credentials
+     ────────────────────────────
+     Default admin:
+     Username: admin
+     Password: admin123
+     (Change in production!)
+     
+     Check 3: Case-sensitive password
+     ───────────────────────────────
+     Example: "Admin123" ≠ "admin123"
+     
+     Check 4: Session timeout
+     ───────────────────────
+     Symptom: Login works, then logged out after few minutes
+     Solution: Increase session timeout in config.php
+     
+     Check 5: Cookies enabled
+     ────────────────────────
+     Browser settings → Cookies
+     Must be enabled for sessions
+     
+     Check 6: Database has user
+     ───────────────────────────
+     phpMyAdmin → users table
+     Check if admin user exists
+     
+     Reset admin password:
+     1. phpMyAdmin → users table
+     2. Find admin row
+     3. Edit password field
+     4. Set to: $2y$12$abcde... (bcrypt hash)
+     Or use PHP:
+     ```php
+     echo password_hash('newpassword', PASSWORD_BCRYPT);
+     ```
+
+Q89: "Mobile site looks broken" - fix?
+A89: Mobile responsiveness issues:
+     
+     Check 1: Viewport meta tag
+     ──────────────────────────
+     HTML should include:
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     
+     Check 2: CSS media queries
+     ──────────────────────────
+     @media (max-width: 768px) {
+       /* Mobile styles */
+     }
+     
+     Common mobile issues:
+     • Text too small: Increase font-size
+     • Buttons hard to click: Increase size to 44px
+     • Images overflow: Set max-width: 100%
+     • Layout broken: Use Flexbox/Grid properly
+     
+     Check 3: Test on real device
+     ────────────────────────────
+     Chrome DevTools not always accurate
+     Test on actual phone
+     
+     Check 4: Chatbot responsive
+     ──────────────────────────
+     On mobile, should:
+     • Full width (max 100%)
+     • Reduce height if needed
+     • Keep keyboard visible
+     
+     Check 5: Touch targets
+     ─────────────────────
+     Buttons should be ≥ 44x44 pixels
+     Hard to tap on mobile otherwise
+
+Q90: "I forgot the database password" - reset?
+A90: Database password reset:
+     
+     For XAMPP (default no password):
+     ───────────────────────────────
+     1. Open config.php
+     2. Check:
+        define('DB_PASS', ''); // Empty string
+     3. This is normal for XAMPP
+     4. To add password:
+        a. Open phpMyAdmin
+        b. Go to Users
+        c. Edit root user
+        d. Set password
+        e. Update config.php
+     
+     For custom password forgotten:
+     ─────────────────────────────
+     1. Open MySQL command line
+     2. Skip grant tables:
+        mysqld --skip-grant-tables
+     3. Connect without password:
+        mysql -u root
+     4. Reset password:
+        FLUSH PRIVILEGES;
+        ALTER USER 'root'@'localhost' IDENTIFIED BY 'newpassword';
+        FLUSH PRIVILEGES;
+     
+     For production server:
+     ──────────────────────
+     1. Contact hosting provider
+     2. Request password reset
+     3. Or restore from backup before password change
+     
+     Note: Always save passwords in secure location
+     (Password manager like 1Password, LastPass)
+
+================================================================================
+10. ADVANCED TOPICS (HARD DIFFICULTY)
+================================================================================
+
+Q91: How do I implement role-based access control (RBAC)?
+A91: Advanced RBAC implementation:
+     
+     Current system:
+     • 4 roles: admin, doctor, patient, staff
+     • Basic check: if ($_SESSION['user_role'] != 'admin')
+     
+     Advanced RBAC:
+     
+     1. Create permissions table:
+     ```sql
+     CREATE TABLE permissions (
+       id INT PRIMARY KEY,
+       name VARCHAR(100),
+       description TEXT
+     );
+     
+     INSERT INTO permissions (id, name) VALUES
+     (1, 'view_all_appointments'),
+     (2, 'create_appointment'),
+     (3, 'delete_appointment'),
+     (4, 'view_patient_records'),
+     (5, 'edit_patient_records'),
+     ...
+     ```
+     
+     2. Create role-permission mapping:
+     ```sql
+     CREATE TABLE role_permissions (
+       role_id INT,
+       permission_id INT,
+       FOREIGN KEY (role_id) REFERENCES roles(id)
+     );
+     ```
+     
+     3. Check permission in code:
+     ```php
+     function hasPermission($user_id, $permission_name) {
+       $stmt = $pdo->prepare("
+         SELECT 1 FROM role_permissions rp
+         JOIN permissions p ON rp.permission_id = p.id
+         JOIN users u ON u.role_id = rp.role_id
+         WHERE u.id = ? AND p.name = ?
+       ");
+       $stmt->execute([$user_id, $permission_name]);
+       return $stmt->rowCount() > 0;
+     }
+     
+     if (!hasPermission($_SESSION['user_id'], 'delete_appointment')) {
+       die("Access denied");
+     }
+     ```
+
+Q92: How do I implement audit logging?
+A92: Comprehensive audit trail:
+     
+     Create audit table:
+     ```sql
+     CREATE TABLE audit_log (
+       id INT PRIMARY KEY AUTO_INCREMENT,
+       user_id INT,
+       action VARCHAR(100),
+       table_name VARCHAR(100),
+       record_id INT,
+       old_values JSON,
+       new_values JSON,
+       timestamp TIMESTAMP,
+       ip_address VARCHAR(45)
+     );
+     ```
+     
+     Log every change:
+     ```php
+     function logAudit($user_id, $action, $table, $record_id, $old, $new) {
+       $ip = $_SERVER['REMOTE_ADDR'];
+       $stmt = $pdo->prepare("
+         INSERT INTO audit_log 
+         (user_id, action, table_name, record_id, old_values, new_values, ip_address)
+         VALUES (?, ?, ?, ?, ?, ?, ?)
+       ");
+       $stmt->execute([
+         $user_id, $action, $table, $record_id,
+         json_encode($old), json_encode($new),
+         $ip
+       ]);
+     }
+     
+     // Usage:
+     logAudit($_SESSION['user_id'], 'UPDATE', 'patients', 5, 
+             ['age' => 30], ['age' => 31]);
+     ```
+     
+     Query audit logs:
+     ```sql
+     SELECT * FROM audit_log 
+     WHERE table_name = 'patients' AND action = 'UPDATE'
+     ORDER BY timestamp DESC;
+     ```
+
+Q93: How do I add API rate limiting?
+A93: Prevent API abuse:
+     
+     Rate limiting implementation:
+     
+     ```php
+     // In backend/config.php
+     function checkRateLimit($user_id, $limit = 100, $window = 3600) {
+       $cache_key = "rate_limit_$user_id";
+       $current = apcu_fetch($cache_key);
+       
+       if ($current === false) {
+         apcu_store($cache_key, 1, $window);
+         return true;
+       }
+       
+       if ($current >= $limit) {
+         return false; // Rate limited
+       }
+       
+       apcu_inc($cache_key);
+       return true;
+     }
+     ```
+     
+     Use in API:
+     ```php
+     // /api/appointments.php
+     if (!checkRateLimit($_SESSION['user_id'], 50, 3600)) {
+       http_response_code(429); // Too Many Requests
+       die(json_encode(['error' => 'Rate limit exceeded']));
+     }
+     ```
+     
+     Or using database:
+     ```php
+     $stmt = $pdo->prepare("
+       SELECT COUNT(*) FROM api_requests 
+       WHERE user_id = ? AND timestamp > DATE_SUB(NOW(), INTERVAL 1 HOUR)
+     ");
+     $stmt->execute([$user_id]);
+     $count = $stmt->fetchColumn();
+     
+     if ($count >= 100) {
+       die("Rate limited");
+     }
+     ```
+
+Q94: How do I implement caching?
+A94: Performance caching strategies:
+     
+     Type 1: Redis caching
+     ────────────────────
+     ```php
+     $redis = new Redis();
+     $redis->connect('127.0.0.1', 6379);
+     
+     // Get doctors (try cache first)
+     $cache_key = 'doctors_list';
+     $doctors = $redis->get($cache_key);
+     
+     if (!$doctors) {
+       // Not in cache, query database
+       $stmt = $pdo->query("SELECT * FROM doctors WHERE status = 'active'");
+       $doctors = $stmt->fetchAll();
+       // Store in cache for 1 hour
+       $redis->setex($cache_key, 3600, json_encode($doctors));
+     } else {
+       $doctors = json_decode($doctors);
+     }
+     ```
+     
+     Type 2: File-based caching
+     ─────────────────────────
+     ```php
+     $cache_file = '/tmp/doctors_cache.json';
+     $cache_time = 3600; // 1 hour
+     
+     if (file_exists($cache_file) && time() - filemtime($cache_file) < $cache_time) {
+       $doctors = json_decode(file_get_contents($cache_file));
+     } else {
+       $stmt = $pdo->query("SELECT * FROM doctors");
+       $doctors = $stmt->fetchAll();
+       file_put_contents($cache_file, json_encode($doctors));
+     }
+     ```
+     
+     Type 3: Browser cache headers
+     ────────────────────────────
+     ```php
+     // Cache static assets for 30 days
+     header('Cache-Control: public, max-age=2592000');
+     header('Expires: ' . gmdate('D, d M Y H:i:s', time() + 2592000) . ' GMT');
+     ```
+
+Q95: How do I add real-time notifications?
+A95: Real-time updates with WebSockets:
+     
+     Using Socket.io (Node.js):
+     
+     ```javascript
+     // Frontend
+     const socket = io('http://localhost:3000');
+     
+     socket.on('appointment_booked', function(data) {
+       console.log('New appointment:', data);
+       updateDoctorAvailability(data.doctor_id);
+     });
+     ```
+     
+     ```javascript
+     // Backend (Node.js)
+     const io = require('socket.io')(3000);
+     
+     io.on('connection', function(socket) {
+       socket.on('book_appointment', function(data) {
+         // Save to database
+         saveAppointment(data);
+         // Broadcast to all connected clients
+         io.emit('appointment_booked', data);
+       });
+     });
+     ```
+     
+     Alternative: Server-Sent Events (SSE)
+     ```php
+     // Backend: /notifications.php
+     header('Content-Type: text/event-stream');
+     
+     $stmt = $pdo->prepare("SELECT * FROM notifications WHERE user_id = ?");
+     $stmt->execute([$_SESSION['user_id']]);
+     
+     foreach ($stmt as $notif) {
+       echo "data: " . json_encode($notif) . "\n\n";
+       flush();
+     }
+     ```
+     
+     ```javascript
+     // Frontend
+     const eventSource = new EventSource('/notifications.php');
+     eventSource.onmessage = function(event) {
+       const notif = JSON.parse(event.data);
+       showNotification(notif);
+     };
+     ```
+
+Q96: How do I add file upload functionality?
+A96: File upload system:
+     
+     For patient documents (prescription, reports):
+     
+     ```html
+     <form enctype="multipart/form-data" action="/api/upload.php" method="POST">
+       <input type="file" name="document" accept=".pdf,.jpg,.png">
+       <button type="submit">Upload</button>
+     </form>
+     ```
+     
+     Backend validation:
+     ```php
+     // /api/upload.php
+     $allowed = ['pdf', 'jpg', 'png'];
+     $max_size = 5 * 1024 * 1024; // 5MB
+     
+     $file = $_FILES['document'];
+     $ext = strtolower(pathinfo($file['name'], PATHINFO_EXTENSION));
+     
+     if (!in_array($ext, $allowed)) {
+       die("Invalid file type");
+     }
+     
+     if ($file['size'] > $max_size) {
+       die("File too large");
+     }
+     
+     // Generate unique filename
+     $filename = uniqid() . '.' . $ext;
+     $path = '/uploads/' . $filename;
+     
+     // Scan for malware (optional)
+     if (exec("clamscan '$tmp'")) {
+       die("File may contain malware");
+     }
+     
+     move_uploaded_file($file['tmp_name'], $path);
+     
+     // Save reference in database
+     $stmt = $pdo->prepare("
+       INSERT INTO documents (patient_id, filename, path, size)
+       VALUES (?, ?, ?, ?)
+     ");
+     $stmt->execute([
+       $_SESSION['patient_id'],
+       $file['name'],
+       $path,
+       $file['size']
+     ]);
+     ```
+
+Q97: How do I integrate payment processing?
+A97: Payment gateway integration (Stripe example):
+     
+     Install Stripe SDK:
+     composer require stripe/stripe-php
+     
+     Backend setup:
+     ```php
+     require_once 'vendor/autoload.php';
+     \Stripe\Stripe::setApiKey('sk_test_...');
+     ```
+     
+     Create checkout session:
+     ```php
+     $session = \Stripe\Checkout\Session::create([
+       'customer_email' => $patient_email,
+       'payment_method_types' => ['card'],
+       'line_items' => [[
+         'price_data' => [
+           'currency' => 'usd',
+           'product_data' => ['name' => 'Consultation Fee'],
+           'unit_amount' => 5000, // $50.00
+         ],
+         'quantity' => 1,
+       ]],
+       'mode' => 'payment',
+       'success_url' => 'https://yourdomain.com/success',
+       'cancel_url' => 'https://yourdomain.com/cancel',
+     ]);
+     ```
+     
+     Frontend:
+     ```html
+     <form action="/create-checkout.php" method="POST">
+       <button type="submit">Pay Now</button>
+     </form>
+     <script src="https://js.stripe.com/v3/"></script>
+     ```
+     
+     Handle webhook:
+     ```php
+     // /webhook.php
+     $event = json_decode(file_get_contents('php://input'), true);
+     
+     if ($event['type'] == 'checkout.session.completed') {
+       $payment_id = $event['data']['object']['id'];
+       // Mark payment as completed in database
+       markPaymentComplete($payment_id);
+     }
+     ```
+
+Q98: How do I add PDF report generation?
+A98: Generate PDF reports:
+     
+     Using TCPDF library:
+     composer require tecnickcom/tcpdf
+     
+     Generate appointment summary:
+     ```php
+     require_once 'vendor/autoload.php';
+     
+     $pdf = new TCPDF();
+     $pdf->AddPage();
+     $pdf->SetFont('Arial', 'B', 16);
+     
+     $pdf->Cell(0, 10, 'Appointment Summary', 0, 1);
+     $pdf->SetFont('Arial', '', 12);
+     
+     $pdf->Cell(0, 10, 'Patient: Dr. John Smith', 0, 1);
+     $pdf->Cell(0, 10, 'Date: 2026-02-10 14:00', 0, 1);
+     $pdf->Cell(0, 10, 'Doctor: Dr. Cardiologist', 0, 1);
+     $pdf->Cell(0, 10, 'Fee: $50', 0, 1);
+     
+     // Output as file
+     $pdf->Output('appointment_' . time() . '.pdf', 'D');
+     ```
+     
+     Generate invoice:
+     ```php
+     $pdf->SetFont('Arial', 'B', 20);
+     $pdf->Cell(0, 10, 'INVOICE', 0, 1);
+     
+     $pdf->SetFont('Arial', '', 10);
+     $pdf->Cell(50, 10, 'Invoice #:');
+     $pdf->Cell(50, 10, '001');
+     
+     // Add table
+     $pdf->SetFillColor(200, 200, 200);
+     $pdf->Cell(50, 10, 'Description', true);
+     $pdf->Cell(50, 10, 'Amount', true);
+     
+     $pdf->SetFillColor(255, 255, 255);
+     $pdf->Cell(50, 10, 'Consultation');
+     $pdf->Cell(50, 10, '$50.00');
+     ```
+
+Q99: How do I add SMS appointment reminders?
+A99: SMS reminder automation:
+     
+     Using Twilio + Cron job:
+     
+     Create reminder script:
+     ```php
+     // /cron/send-appointment-reminders.php
+     require 'vendor/autoload.php';
+     use Twilio\Rest\Client;
+     
+     $stmt = $pdo->prepare("
+       SELECT a.*, p.phone FROM appointments a
+       JOIN patients p ON a.patient_id = p.id
+       WHERE a.appointment_date = DATE_ADD(CURDATE(), INTERVAL 1 DAY)
+       AND a.status = 'scheduled'
+       AND a.reminder_sent = false
+     ");
+     $stmt->execute();
+     
+     $twilio = new Client($sid, $token);
+     
+     foreach ($stmt as $apt) {
+       $message = "Reminder: Your appointment with Dr. {$apt['doctor_name']} is tomorrow at {$apt['time']}.";
+       
+       $twilio->messages->create(
+         $apt['phone'],
+         ['from' => '+1234567890', 'body' => $message]
+       );
+       
+       // Mark sent
+       $update = $pdo->prepare("UPDATE appointments SET reminder_sent = true WHERE id = ?");
+       $update->execute([$apt['id']]);
+     }
+     ```
+     
+     Add cron job:
+     ```
+     0 18 * * * /usr/bin/php /home/user/cron/send-appointment-reminders.php
+     ```
+     (Runs daily at 6 PM)
+
+Q100: How do I implement machine learning for doctor recommendations?
+A100: ML-based recommendation system:
+      
+      Using simple collaborative filtering:
+      
+      ```php
+      // Find doctors similar to selected doctor
+      function findSimilarDoctors($selected_doctor_id) {
+        // Step 1: Get specialization
+        $stmt = $pdo->prepare("SELECT specialty FROM doctors WHERE id = ?");
+        $stmt->execute([$selected_doctor_id]);
+        $specialty = $stmt->fetch()['specialty'];
+        
+        // Step 2: Find doctors with same specialty
+        $stmt = $pdo->prepare("
+          SELECT d.* FROM doctors d
+          WHERE d.specialty = ? AND d.id != ?
+          ORDER BY d.rating DESC
+          LIMIT 5
+        ");
+        $stmt->execute([$specialty, $selected_doctor_id]);
+        return $stmt->fetchAll();
+      }
+      
+      // Get top doctors based on patient reviews
+      function getTopDoctors() {
+        $stmt = $pdo->prepare("
+          SELECT d.*, AVG(f.rating) as avg_rating
+          FROM doctors d
+          LEFT JOIN feedback f ON d.id = f.doctor_id
+          GROUP BY d.id
+          HAVING COUNT(f.id) >= 5
+          ORDER BY avg_rating DESC
+          LIMIT 10
+        ");
+        $stmt->execute();
+        return $stmt->fetchAll();
+      }
+      ```
+      
+      Using AI library (TensorFlow.js):
+      
+      ```javascript
+      // Predict next symptom query (experimental)
+      const model = await tf.loadLayersModel('models/symptom-predictor.json');
+      
+      const symptoms = ['fever', 'cough', 'headache'];
+      const input = tf.tensor2d([symptoms.map(s => encodeSymptom(s))]);
+      const prediction = model.predict(input);
+      
+      // Suggests next most likely doctor specialty
+      ```
+
+================================================================================
+CONCLUSION
+================================================================================
+
+This FAQ document covers 100 important questions about ASTAMIKA HMS from basic
+("What is ASTAMIKA?") to advanced ("How to implement ML recommendations?").
+
+Key takeaways:
+• ASTAMIKA is a production-ready hospital management system
+• Frontend: HTML5/CSS3/Vanilla JavaScript
+• Backend: PHP with REST API
+• Database: MySQL 15+ tables
+• Chatbot: AI-powered, typo-tolerant, multi-language (En/Bn/Baanglish)
+• Security: Passwords hashed, SQL injection prevented, role-based access
+• Performance: Optimized queries, caching, responsive design
+• Deployment: XAMPP development, cloud-ready architecture
+
+For additional support:
+• Check TECHNICAL_DOCUMENTATION.md for architecture details
+• Review PROJECT_README.md for feature overview
+• Contact development team for implementation-specific issues
+
+================================================================================
+Document Version: 1.0
+Last Updated: January 31, 2026
+Status: Complete ✅
+================================================================================

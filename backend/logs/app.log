@@ -1,0 +1,15 @@
+[2026-01-30 22:14:44] [error] Patient create error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'adil@gmail.com' for key 'email'
+[2026-01-30 22:18:35] [error] Patient create error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'adil@gmail.com' for key 'email'
+[2026-01-30 22:20:23] [error] Patient create error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'maha@gmail.com' for key 'email'
+[2026-01-30 22:45:30] [error] Patient create error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'maha@gmail.com' for key 'email'
+[2026-01-30 22:49:56] [error] Patient create error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'al@gmail.com' for key 'email'
+[2026-01-30 22:53:06] [error] Patient create error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'a@gmail.com' for key 'email'
+[2026-01-30 22:53:46] [error] Patient create error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'al@gmail.com' for key 'email'
+[2026-01-30 22:54:15] [error] Patient create error: SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'a@gmail.com' for key 'email'
+[2026-01-30 23:01:42] [error] Exception: Unknown column 'patient_name' in 'field list'
+[2026-01-31 02:11:45] [error] PHP Error: file_get_contents(backend/get-doctors.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\Astamika\debug-psychiatrist.php on line 18
+[2026-01-31 02:14:41] [error] PHP Error: file_get_contents(backend/get-doctors.php): Failed to open stream: No such file or directory in C:\xampp\htdocs\Astamika\test-specialty-match.php on line 21
+[2026-01-31 02:14:41] [error] PHP Error: Trying to access array offset on value of type null in C:\xampp\htdocs\Astamika\test-specialty-match.php on line 23
+[2026-01-31 02:14:41] [error] PHP Error: foreach() argument must be of type array|object, null given in C:\xampp\htdocs\Astamika\test-specialty-match.php on line 23
+[2026-01-31 02:15:06] [error] PHP Error: Undefined array key "REQUEST_METHOD" in C:\xampp\htdocs\Astamika\backend\get-doctors.php on line 26
+[2026-01-31 02:16:03] [error] PHP Error: Undefined array key "REQUEST_METHOD" in C:\xampp\htdocs\Astamika\backend\get-doctors.php on line 26

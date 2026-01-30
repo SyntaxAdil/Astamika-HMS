@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ASTMIKA Admin - Billing History</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="css/admin-style.css" />
+  </head>
+  <body>
+    <div class="admin-wrapper">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <div class="sidebar-logo">
+            <i class="fas fa-hospital-user"></i>
+            <span class="sidebar-logo-text">ASTMIKA</span>
+          </div>
+        </div>
+
+        <ul class="sidebar-nav">
+          <li class="nav-item">
+            <a href="dashboard.html" class="nav-link">
+              <i class="fas fa-chart-line"></i>
+              <span class="nav-link-text">Dashboard</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+              <i class="fas fa-users"></i>
+              <span class="nav-link-text" data-module="patients">Patients</span>
+              <i class="fas fa-chevron-down collapse-icon"></i>
+            </a>
+            <ul class="nav-submenu">
+              <li><a href="patients.html" class="nav-link">View All</a></li>
+              <li>
+                <a href="patient-add.html" class="nav-link">Add Patient</a>
+              </li>
+              <li>
+                <a href="patient-discharge.html" class="nav-link">Discharge</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+              <i class="fas fa-stethoscope"></i>
+              <span class="nav-link-text" data-module="doctors">Doctors</span>
+              <i class="fas fa-chevron-down collapse-icon"></i>
+            </a>
+            <ul class="nav-submenu">
+              <li><a href="doctors.html" class="nav-link">View All</a></li>
+              <li>
+                <a href="doctor-schedule.html" class="nav-link">Schedule</a>
+              </li>
+              <li>
+                <a href="doctor-availability.html" class="nav-link"
+                  >Availability</a
+                >
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+              <i class="fas fa-calendar"></i>
+              <span class="nav-link-text" data-module="appointments">Appointments</span>
+              <i class="fas fa-chevron-down collapse-icon"></i>
+            </a>
+            <ul class="nav-submenu">
+              <li><a href="appointments.html" class="nav-link">View All</a></li>
+              <li>
+                <a href="appointment-calendar.html" class="nav-link"
+                  >Calendar</a
+                >
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link active" onclick="toggleSubmenu(this)">
+              <i class="fas fa-receipt"></i>
+              <span class="nav-link-text" data-module="billing">Billing</span>
+              <i class="fas fa-chevron-down collapse-icon"></i>
+            </a>
+            <ul class="nav-submenu show">
+              <li><a href="bills.html" class="nav-link">View Bills</a></li>
+              <li>
+                <a href="billing-create.html" class="nav-link">Create Bill</a>
+              </li>
+              <li>
+                <a href="billing-history.html" class="nav-link">History</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+              <i class="fas fa-box"></i>
+              <span class="nav-link-text" data-module="inventory">Inventory</span>
+              <i class="fas fa-chevron-down collapse-icon"></i>
+            </a>
+            <ul class="nav-submenu">
+              <li><a href="inventory-list.html" class="nav-link">Items</a></li>
+              <li>
+                <a href="inventory-add.html" class="nav-link">Add Item</a>
+              </li>
+              <li>
+                <a href="inventory-transfer.html" class="nav-link">Transfer</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a href="reports.html" class="nav-link">
+              <i class="fas fa-file-alt"></i>
+              <span class="nav-link-text">Reports</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="settings.html" class="nav-link">
+              <i class="fas fa-cog"></i>
+              <span class="nav-link-text">Settings</span>
+            </a>
+          </li>
+          <li class="nav-item">
+            <a href="#" class="nav-link" onclick="logoutUser(); return false;">
+              <i class="fas fa-sign-out-alt"></i>
+              <span class="nav-link-text">Logout</span>
+            </a>
+          </li>
+        </ul>
+      </aside>
+
+      <div class="main-content">
+        <nav class="navbar-admin">
+          <div class="navbar-right">
+            <div class="user-menu" id="userMenu">
+              <div class="user-avatar" id="userAvatar">A</div>
+              <div class="user-info">
+                <p class="mb-0" id="userName">Admin User</p>
+                <small id="userRole" class="text-muted">Administrator</small>
+              </div>
+            </div>
+          </div>
+        </nav>
+
+        <div class="page-container">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>Billing History</h2>
+            <a href="bills.html" class="btn btn-secondary">
+              <i class="fas fa-arrow-left"></i> Back to Current Bills
+            </a>
+          </div>
+
+          <div class="row mb-4">
+            <div class="col-md-4">
+              <input
+                type="text"
+                class="form-control"
+                id="searchInput"
+                placeholder="Search by patient name..."
+                onkeyup="filterHistory()"
+              />
+            </div>
+            <div class="col-md-3">
+              <select
+                class="form-select"
+                id="filterStatus"
+                onchange="filterHistory()"
+              >
+                <option value="">All Status</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Partial">Partial</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <select
+                class="form-select"
+                id="sortBy"
+                onchange="filterHistory()"
+              >
+                <option value="recent">Most Recent</option>
+                <option value="oldest">Oldest</option>
+                <option value="amount">Highest Amount</option>
+              </select>
+            </div>
+            <div class="col-md-2">
+              <button
+                class="btn btn-danger w-100"
+                onclick="clearHistory()"
+                title="Clear all history"
+              >
+                <i class="fas fa-trash"></i> Clear All
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="table-responsive">
+              <table class="table table-hover mb-0">
+                <thead style="background: #0f766e; color: white">
+                  <tr>
+                    <th>Bill #</th>
+                    <th>Patient Name</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Method</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody">
+                  <tr>
+                    <td colspan="7" class="text-center text-muted py-4">
+                      <i class="fas fa-inbox"></i> No billing history available
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Pagination -->
+          <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center" id="pagination">
+              <!-- Generated by JS -->
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bill Details Modal -->
+    <div class="modal fade" id="billDetailsModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <div class="modal-header" style="background: #0f766e; color: white">
+            <h5 class="modal-title">Bill Details</h5>
+            <button
+              type="button"
+              class="btn-close btn-close-white"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div id="billDetailsContent"></div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Close
+            </button>
+            <button type="button" class="btn btn-primary" onclick="printBill()">
+              <i class="fas fa-print"></i> Print
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/billing-hsitory.js"></script>
+          <script src="js/hospital-name.js"></script>
+    <script src="js/module-settings.js"></script>
+</body>
+</html>

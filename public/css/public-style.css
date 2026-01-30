@@ -1,0 +1,378 @@
+/* ASTAMIKA Public Page - Custom Styles */
+
+/* Emergency Button */
+.emergency-btn {
+    background: #e74c3c !important;
+    box-shadow: 0 4px 10px rgba(231, 76, 60, 0.15) !important;
+    transition: all 0.3s ease;
+}
+
+.emergency-btn:hover {
+    background: #c0392b !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(231, 76, 60, 0.25) !important;
+}
+
+/* Navbar Modern Styling */
+.navbar-modern {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafb 100%) !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.nav-link-modern {
+    font-weight: 500;
+    color: #2c3e50 !important;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link-modern::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #0f766e, #17a2b8);
+    transition: width 0.3s ease;
+}
+
+.nav-link-modern:hover::after {
+    width: 100%;
+}
+
+/* Hero Section */
+.hero-section {
+    background: linear-gradient(135deg, #0f766e 0%, #17a2b8 100%);
+    color: white;
+    position: relative;
+}
+
+.hero-title {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    opacity: 0.95;
+}
+
+.hero-image {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* Sections */
+.section-title {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: #2c3e50;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #0f766e, #17a2b8);
+    border-radius: 2px;
+}
+
+/* Cards */
+.waypointer-card,
+.doctor-card-carousel,
+.feedback-card,
+.contact-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+    border-radius: 15px;
+}
+
+.waypointer-card:hover,
+.doctor-card-carousel:hover,
+.feedback-card:hover,
+.contact-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Doctor Cards */
+.doctor-card-carousel {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.doctor-image {
+    aspect-ratio: 1;
+    overflow: hidden;
+    background: linear-gradient(135deg, #0f766e, #17a2b8);
+}
+
+.doctor-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.doctor-card-carousel:hover .doctor-image img {
+    transform: scale(1.05);
+}
+
+.doctor-info-carousel {
+    background: white;
+}
+
+.doctor-info-carousel h4 {
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.doctor-info-carousel p {
+    margin: 0.5rem 0;
+    font-size: 0.95rem;
+}
+
+/* Badge */
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-weight: 500;
+    font-size: 0.85rem;
+}
+
+.bg-success {
+    background: #27ae60 !important;
+}
+
+/* Form Styling */
+.form-control,
+.form-select {
+    border: 2px solid #ecf0f1;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #0f766e;
+    box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+}
+
+.form-label {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.5rem;
+}
+
+/* Button Styling */
+.btn {
+    border-radius: 8px;
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0f766e, #17a2b8);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #0d5a56, #1590a4);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(15, 118, 110, 0.3);
+}
+
+.btn-outline-secondary {
+    border: 2px solid #95a5a6;
+    color: #2c3e50;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+    background: transparent;
+    border-color: #0f766e;
+    color: #0f766e;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Utilities */
+.text-gradient {
+    background: linear-gradient(135deg, #0f766e, #17a2b8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2rem;
+    }
+    
+    .hero-subtitle {
+        font-size: 1rem;
+    }
+    
+    .section-title {
+        font-size: 1.75rem;
+    }
+    
+    .btn {
+        padding: 0.65rem 1.25rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* Loading states */
+.spinner-border {
+    color: #0f766e !important;
+}
+
+.spinner-border-sm {
+    width: 1rem;
+    height: 1rem;
+    border-width: 0.15em;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #0f766e;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #0d5a56;
+}
+
+/* ==================== SLICK CAROUSEL CUSTOMIZATION ==================== */
+
+.slick-slide {
+    padding: 0 15px;
+}
+
+.slick-list {
+    margin: 0 -15px;
+}
+
+.slick-dots {
+    bottom: -50px !important;
+    margin-top: 40px;
+}
+
+.slick-dots li button:before {
+    font-size: 12px;
+    color: #bbb;
+    opacity: 1;
+    width: 12px;
+    height: 12px;
+}
+
+.slick-dots li.slick-active button:before {
+    color: #0f766e;
+    opacity: 1;
+}
+
+.slick-prev,
+.slick-next {
+    width: 50px !important;
+    height: 50px !important;
+    background-color: rgba(15, 118, 110, 0.8) !important;
+    border-radius: 50% !important;
+    border: none !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.3s ease;
+}
+
+.slick-prev:hover,
+.slick-next:hover {
+    background-color: rgba(15, 118, 110, 1) !important;
+}
+
+.slick-prev::before,
+.slick-next::before {
+    display: none;
+}
+
+.doctor-card-carousel {
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.doctor-card-carousel:hover {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+    transform: translateY(-5px);
+}
+
+.doctor-card-carousel:hover .doctor-image img {
+    transform: scale(1.05);
+}
+

@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTMIKA Admin - Patient Management</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="css/admin-style.css">
+    <style>
+        .table-responsive { border-radius: 10px; overflow: hidden; }
+        .btn-sm { padding: 0.35rem 0.65rem; font-size: 0.85rem; }
+        .status-active { color: #28a745; font-weight: 600; }
+        .status-inactive { color: #dc3545; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar & Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-hospital-user"></i>
+                    <span class="sidebar-logo-text">ASTMIKA</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="nav-link-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users"></i>
+                        <span class="nav-link-text" data-module="patients">Patients</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu show">
+                        <li><a href="patients.html" class="nav-link">View All</a></li>
+                        <li><a href="patient-add.html" class="nav-link">Add Patient</a></li>
+                        <li><a href="patient-discharge.html" class="nav-link">Discharge</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-stethoscope"></i>
+                        <span class="nav-link-text" data-module="doctors">Doctors</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="doctors.html" class="nav-link">View All</a></li>
+                        <li><a href="doctor-schedule.html" class="nav-link">Schedule</a></li>
+                        <li><a href="doctor-availability.html" class="nav-link">Availability</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users-cog"></i>
+                        <span class="nav-link-text" data-module="staff">Staff</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="staff.html" class="nav-link">Manage Staff</a></li>
+                        <li><a href="user-management.html" class="nav-link">User Accounts</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-calendar"></i>
+                        <span class="nav-link-text" data-module="appointments">Appointments</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="appointments.html" class="nav-link">View All</a></li>
+                        <li><a href="appointment-calendar.html" class="nav-link">Calendar</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-receipt"></i>
+                        <span class="nav-link-text" data-module="billing">Billing</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="bills.html" class="nav-link">View Bills</a></li>
+                        <li><a href="billing-create.html" class="nav-link">Create Bill</a></li>
+                        <li><a href="billing-history.html" class="nav-link">History</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-box"></i>
+                        <span class="nav-link-text" data-module="inventory">Inventory</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="inventory-list.html" class="nav-link">Items</a></li>
+                        <li><a href="inventory-add.html" class="nav-link">Add Item</a></li>
+                        <li><a href="inventory-transfer.html" class="nav-link">Transfer</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="reports.html" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span class="nav-link-text">Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings.html" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span class="nav-link-text">Settings</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logoutUser(); return false;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-link-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <!-- Navbar -->
+            <nav class="navbar-admin">
+                <div class="navbar-search">
+                    <input type="text" class="form-control" placeholder="Search patients...">
+                </div>
+                <div class="navbar-right">
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-info">
+                            <p class="mb-0" id="userName">Admin User</p>
+                            <small id="userRole" class="text-muted">Administrator</small>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Page Content -->
+            <div class="page-container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Patient Management</h2>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#patientModal">
+                        <i class="fas fa-plus"></i> Add Patient
+                    </button>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">All Patients</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="patientTable">
+                            <thead>
+                                <tr>
+                                    <th>Patient ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Age</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="patientTableBody">
+                                <!-- Loaded from JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add/Edit Patient Modal -->
+    <div class="modal fade" id="patientModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="patientModalTitle">Add Patient</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="patientForm">
+                        <div class="mb-3">
+                            <label for="patientName" class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="patientName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="patientEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="patientEmail" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="patientPhone" class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="patientPhone" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <label for="patientAge" class="form-label">Age</label>
+                                <input type="number" class="form-control" id="patientAge" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="patientGender" class="form-label">Gender</label>
+                                <select class="form-control" id="patientGender" required>
+                                    <option value="">Select Gender</option>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="patientBloodGroup" class="form-label">Blood Group</label>
+                            <select class="form-control" id="patientBloodGroup">
+                                <option value="">Select Blood Group</option>
+                                <option value="A+">A+</option>
+                                <option value="A-">A-</option>
+                                <option value="B+">B+</option>
+                                <option value="B-">B-</option>
+                                <option value="AB+">AB+</option>
+                                <option value="AB-">AB-</option>
+                                <option value="O+">O+</option>
+                                <option value="O-">O-</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="patientAddress" class="form-label">Address</label>
+                            <textarea class="form-control" id="patientAddress" rows="2"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label for="patientDisease" class="form-label">Illness/Disease</label>
+                            <input type="text" class="form-control" id="patientDisease">
+                        </div>
+                        <div class="mb-3">
+                            <label for="patientAllergies" class="form-label">Allergies</label>
+                            <input type="text" class="form-control" id="patientAllergies">
+                        </div>
+                        <div class="mb-3">
+                            <label for="patientEmergencyContact" class="form-label">Emergency Contact</label>
+                            <input type="text" class="form-control" id="patientEmergencyContact">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="savePatient()">Save Patient</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Auth JS -->
+    <script src="js/auth.js"></script>
+    
+    <!-- Patients Page JS -->
+    <script>
+        let patients = [];
+        let editingPatientId = null;
+
+        // Toggle submenu function for sidebar navigation
+        function toggleSubmenu(element) {
+            event.preventDefault();
+            const submenu = element.nextElementSibling;
+            if (submenu && submenu.classList.contains('nav-submenu')) {
+                submenu.classList.toggle('show');
+                const icon = element.querySelector('.collapse-icon');
+                if (icon) {
+                    icon.style.transform = submenu.classList.contains('show') ? 'rotate(180deg)' : 'rotate(0deg)';
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = requireAuth();
+            if (!user) return;
+            updateUserInfo(user);
+            loadPatients();
+            setupPatientSearch();
+        });
+
+        function setupPatientSearch() {
+            const searchInput = document.querySelector('.navbar-search input');
+            if (searchInput) {
+                searchInput.addEventListener('input', function(e) {
+                    const query = e.target.value.toLowerCase().trim();
+                    const rows = document.querySelectorAll('#patientTableBody tr');
+                    
+                    if (query === '') {
+                        // Show all rows if search is empty
+                        rows.forEach(row => row.style.display = '');
+                        return;
+                    }
+                    
+                    rows.forEach(row => {
+                        // Skip "No patients found" message
+                        if (row.cells.length === 1 && row.cells[0].getAttribute('colspan')) {
+                            row.style.display = '';
+                            return;
+                        }
+                        
+                        // Get patient data from the row
+                        const patientID = row.cells[0]?.textContent.toLowerCase() || '';
+                        const name = row.cells[1]?.textContent.toLowerCase() || '';
+                        const email = row.cells[2]?.textContent.toLowerCase() || '';
+                        const phone = row.cells[3]?.textContent.toLowerCase() || '';
+                        
+                        // Show row if any field matches the search query
+                        const isMatch = patientID.includes(query) || 
+                                      name.includes(query) || 
+                                      email.includes(query) || 
+                                      phone.includes(query);
+                        
+                        row.style.display = isMatch ? '' : 'none';
+                    });
+                });
+            }
+        }
+
+        function loadPatients() {
+            // ALWAYS load from API (database is single source of truth)
+            const authToken = localStorage.getItem('authToken');
+            
+            console.log('🔄 Loading patients from DATABASE (not localStorage)...');
+            
+            fetch('http://localhost/Astamika/backend/api/patients.php?action=list', {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${authToken}`,
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('API Error: ' + response.status);
+                return response.json();
+            })
+            .then(data => {
+                if (data.success && Array.isArray(data.data)) {
+                    console.log('✅ Loaded ' + data.data.length + ' patients from DATABASE (all browsers see same data)');
+                    
+                    // Format data from API to match app structure
+                    patients = data.data.map(p => ({
+                        id: p.id,
+                        name: `${p.first_name} ${p.last_name}`.trim(),
+                        first_name: p.first_name,
+                        last_name: p.last_name,
+                        email: p.email || '',
+                        phone: p.phone || '',
+                        age: p.age || null,  // Keep null if no age, so "N/A" displays correctly
+                        gender: p.gender || '',
+                        blood_group: p.blood_group || '',
+                        address: p.address || '',
+                        medical_history: p.medical_history || '',
+                        allergies: p.allergies || '',
+                        emergency_contact_phone: p.emergency_contact_phone || '',
+                        status: p.status || 'active'
+                    }));
+                    
+                    console.log('📊 Patients displayed:', patients.length);
+                    renderPatients();
+                } else {
+                    console.error('❌ Invalid API response:', data);
+                    patients = [];
+                    renderPatients();
+                }
+            })
+            .catch(error => {
+                console.error('❌ FAILED to load from DATABASE:', error.message);
+                console.error('❌ ERROR Details:', error);
+                console.warn('⚠️ Showing empty list - please check connection and try again');
+                patients = [];
+                renderPatients();
+            });
+        }
+
+        function renderPatients() {
+            const tbody = document.getElementById('patientTableBody');
+            tbody.innerHTML = patients.length === 0 ? '<tr><td colspan="7" class="text-center">No patients found.</td></tr>' :
+                patients.map(p => `
+                <tr>
+                    <td><strong>${p.id}</strong></td>
+                    <td>${p.name}</td>
+                    <td>${p.email}</td>
+                    <td>${p.phone}</td>
+                    <td>${p.age !== null && p.age !== undefined && p.age !== '' ? p.age : 'N/A'}</td>
+                    <td><span class="status-${p.status.toLowerCase()}">${p.status}</span></td>
+                    <td>
+                        <button class="btn btn-sm btn-info" onclick="editPatient('${p.id}')">
+                            <i class="fas fa-edit"></i>
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="deletePatient('${p.id}')">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function editPatient(id) {
+            editingPatientId = parseInt(id) || id; // Convert to number if possible, otherwise use as string
+            const numericId = parseInt(id) || id;
+            console.log('🔍 Looking for patient ID:', id, 'Numeric ID:', numericId);
+            console.log('🔍 Available patients:', patients.map(p => ({ id: p.id, type: typeof p.id })));
+            
+            const patient = patients.find(p => p.id == numericId || p.id === numericId);
+            console.log('🔍 Editing patient:', patient);
+            if (patient) {
+                document.getElementById('patientName').value = patient.name || '';
+                document.getElementById('patientEmail').value = patient.email || '';
+                document.getElementById('patientPhone').value = patient.phone || '';
+                document.getElementById('patientAge').value = patient.age || '';
+                document.getElementById('patientGender').value = patient.gender || '';
+                document.getElementById('patientBloodGroup').value = patient.blood_group || '';
+                document.getElementById('patientAddress').value = patient.address || '';
+                document.getElementById('patientDisease').value = patient.medical_history || '';
+                document.getElementById('patientAllergies').value = patient.allergies || '';
+                document.getElementById('patientEmergencyContact').value = patient.emergency_contact_phone || '';
+                document.getElementById('patientModalTitle').textContent = 'Edit Patient';
+                console.log('✏️ Modal opening for edit...');
+                new bootstrap.Modal(document.getElementById('patientModal')).show();
+            } else {
+                console.error('❌ Patient not found with ID:', id, 'Numeric:', numericId);
+                console.error('❌ Patients array:', patients);
+                alert('Patient not found! ID: ' + id);
+            }
+        }
+
+        function savePatient() {
+            const form = document.getElementById('patientForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            const authToken = localStorage.getItem('authToken');
+            const patientName = document.getElementById('patientName').value.trim();
+            const nameParts = patientName.split(' ');
+            const firstName = nameParts[0];
+            const lastName = nameParts.slice(1).join(' ') || '';
+
+            const patientData = {
+                patient_id: editingPatientId,
+                first_name: firstName,
+                last_name: lastName,
+                email: document.getElementById('patientEmail').value.trim(),
+                phone: document.getElementById('patientPhone').value.trim(),
+                age: parseInt(document.getElementById('patientAge').value) || 0,
+                gender: document.getElementById('patientGender').value,
+                blood_group: document.getElementById('patientBloodGroup').value,
+                address: document.getElementById('patientAddress').value.trim(),
+                medical_history: document.getElementById('patientDisease').value.trim(),
+                allergies: document.getElementById('patientAllergies').value.trim(),
+                emergency_contact_phone: document.getElementById('patientEmergencyContact').value.trim()
+            };
+
+            console.log('📤 Saving patient data:', patientData);
+
+            // Save to database via API
+            const method = editingPatientId ? 'PUT' : 'POST';
+            const action = editingPatientId ? 'update' : 'create';
+            
+            fetch(`http://localhost/Astamika/backend/api/patients.php?action=${action}`, {
+                method: method,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${authToken}`
+                },
+                body: JSON.stringify(patientData)
+            })
+            .then(response => {
+                console.log('📨 API Response Status:', response.status);
+                if (!response.ok) {
+                    throw new Error(`HTTP Error: ${response.status}`);
+                }
+                return response.text().then(text => {
+                    if (!text) throw new Error('Empty response from API');
+                    try {
+                        return JSON.parse(text);
+                    } catch (e) {
+                        console.error('❌ JSON Parse Error:', e.message);
+                        throw new Error('Invalid JSON response');
+                    }
+                });
+            })
+            .then(data => {
+                console.log('📥 API Response Data:', data);
+                
+                if (data.success) {
+                    console.log('✅ Patient saved to database successfully!');
+                    alert('✅ Patient saved successfully!');
+                    loadPatients();
+                    form.reset();
+                    document.getElementById('patientModalTitle').textContent = 'Add Patient';
+                    bootstrap.Modal.getInstance(document.getElementById('patientModal')).hide();
+                    editingPatientId = null;
+                } else {
+                    console.error('❌ API Error:', data.message);
+                    alert('❌ Error: ' + (data.message || 'Failed to save patient'));
+                }
+            })
+            .catch(error => {
+                console.error('❌ Fetch Error:', error);
+                alert('❌ Error saving patient: ' + error.message);
+            });
+        }
+
+        function deletePatient(id) {
+            if (!confirm('Are you sure you want to delete this patient?')) return;
+            
+            const authToken = localStorage.getItem('authToken');
+            console.log('🗑️ Deleting patient ID:', id);
+            
+            fetch(`http://localhost/Astamika/backend/api/patients.php?action=delete&id=${id}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${authToken}`,
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('API Error: ' + response.status);
+                return response.json();
+            })
+            .then(data => {
+                if (data.success) {
+                    console.log('✅ Patient deleted from DATABASE successfully!');
+                    alert('✅ Patient deleted successfully!');
+                    loadPatients(); // Reload from database
+                } else {
+                    console.error('❌ Delete failed:', data.message);
+                    alert('❌ Error: ' + (data.message || 'Failed to delete patient'));
+                }
+            })
+            .catch(error => {
+                console.error('❌ Delete error:', error.message);
+                alert('❌ Error deleting patient: ' + error.message);
+            });
+        }
+    </script>
+        <script src="js/hospital-name.js"></script>
+    <script src="js/module-settings.js"></script>
+</body>
+</html>

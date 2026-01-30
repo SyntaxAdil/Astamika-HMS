@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTMIKA Admin - Doctor Availability</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin-style.css">
+    <style>
+        .card-body{
+            p{
+                color: #cbd5e1 !important;
+            }
+            .text-muted{
+                color: #cbd5e1 !important;
+            
+                
+            }
+            
+        }
+        small{
+            color: #cbd5e1 !important;
+
+        }
+        .form-check-input {
+            color: red !important;
+
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-hospital-user"></i>
+                    <span class="sidebar-logo-text">ASTMIKA</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="nav-link-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users"></i>
+                        <span class="nav-link-text" data-module="patients">Patients</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="patients.html" class="nav-link">View All</a></li>
+                        <li><a href="patient-add.html" class="nav-link">Add Patient</a></li>
+                        <li><a href="patient-discharge.html" class="nav-link">Discharge</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-stethoscope"></i>
+                        <span class="nav-link-text" data-module="doctors">Doctors</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu show">
+                        <li><a href="doctors.html" class="nav-link">View All</a></li>
+                        <li><a href="doctor-schedule.html" class="nav-link">Schedule</a></li>
+                        <li><a href="doctor-availability.html" class="nav-link">Availability</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users-cog"></i>
+                        <span class="nav-link-text" data-module="staff">Staff</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="staff.html" class="nav-link">Manage Staff</a></li>
+                        <li><a href="user-management.html" class="nav-link">User Accounts</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-calendar"></i>
+                        <span class="nav-link-text" data-module="appointments">Appointments</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="appointments.html" class="nav-link">View All</a></li>
+                        <li><a href="appointment-calendar.html" class="nav-link">Calendar</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-receipt"></i>
+                        <span class="nav-link-text" data-module="billing">Billing</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="bills.html" class="nav-link">View Bills</a></li>
+                        <li><a href="billing-create.html" class="nav-link">Create Bill</a></li>
+                        <li><a href="billing-history.html" class="nav-link">History</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logoutUser(); return false;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-link-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <nav class="navbar-admin">
+                <div class="navbar-right">
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-info">
+                            <p class="mb-0" id="userName">Admin User</p>
+                            <small id="userRole" class="text-muted">Administrator</small>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="page-container">
+                <h2 class="mb-4">Doctor Availability Status</h2>
+
+                <div class="row g-4" id="availabilityCards">
+                    <!-- Loaded from JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        let allDoctors = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = requireAuth();
+            if (!user) return;
+            updateUserInfo(user);
+            
+            // Load doctors from API
+            loadDoctorsFromAPI();
+        });
+
+        function loadDoctorsFromAPI() {
+            // Fetch doctors from database API
+            fetch('../backend/api/doctor-availability.php?action=list')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && Array.isArray(data.data)) {
+                        allDoctors = data.data;
+                        renderDoctorCards();
+                    } else {
+                        console.error('Failed to load doctors:', data.message);
+                        loadDoctorsFromLocalStorage();
+                    }
+                })
+                .catch(error => {
+                    console.error('Error loading doctors:', error);
+                    loadDoctorsFromLocalStorage();
+                });
+        }
+
+        function loadDoctorsFromLocalStorage() {
+            // Fallback to localStorage
+            allDoctors = JSON.parse(localStorage.getItem('doctors')) || [];
+            renderDoctorCards();
+        }
+
+        function renderDoctorCards() {
+            const container = document.getElementById('availabilityCards');
+            
+            if (!allDoctors || allDoctors.length === 0) {
+                container.innerHTML = '<div class="col-12"><p class="text-center text-muted">No doctors found. Please add doctors first.</p></div>';
+                return;
+            }
+            
+            let html = '';
+            allDoctors.forEach(doctor => {
+                // Determine if available based on status
+                let isAvailable = (doctor.status && doctor.status.toLowerCase() === 'active') || doctor.available === true;
+                
+                html += `
+                    <div class="col-lg-4 col-md-6">
+                        <div class="card" style="border-left: 4px solid ${isAvailable ? '#28a745' : '#dc3545'}">
+                            <div class="card-body">
+                                <h5 class="card-title">${doctor.name || (doctor.first_name + ' ' + doctor.last_name)}</h5>
+                                <p class="text-muted">${doctor.specialty || 'General'}</p>
+                                <p><strong>Phone:</strong> ${doctor.phone || 'N/A'}</p>
+                                
+                                <div class="form-check form-switch mt-3">
+                                    <input 
+                                        class="form-check-input doctor-toggle" 
+                                        type="checkbox" 
+                                        id="doc_${doctor.id}"
+                                        data-doctor-id="${doctor.id}"
+                                        ${isAvailable ? 'checked' : ''}>
+                                    <label class="form-check-label" for="doc_${doctor.id}">
+                                        <span class="badge ${isAvailable ? 'bg-success' : 'bg-danger'}" id="status_${doctor.id}">
+                                            ${isAvailable ? '✓ Available' : '✗ Not Available'}
+                                        </span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            container.innerHTML = html;
+            
+            // Add event listeners using event delegation
+            container.addEventListener('change', handleToggleEvent, true);
+        }
+
+        function handleToggleEvent(event) {
+            if (event.target.classList.contains('doctor-toggle')) {
+                handleToggle(event.target);
+            }
+        }
+
+        function handleToggle(checkbox) {
+            // Get doctor ID from data attribute
+            const doctorIdStr = checkbox.getAttribute('data-doctor-id');
+            let doctorId = parseInt(doctorIdStr, 10);
+            if (isNaN(doctorId)) {
+                doctorId = doctorIdStr;
+            }
+            
+            const isNowAvailable = checkbox.checked;
+            const newStatus = isNowAvailable ? 'active' : 'inactive';
+            
+            // Find doctor
+            const doctor = allDoctors.find(d => d.id === doctorId || String(d.id) === String(doctorId));
+            if (!doctor) {
+                return;
+            }
+            
+            // Update to database via API
+            updateDoctorAvailability(doctorId, newStatus, isNowAvailable);
+            
+            // Update local data
+            doctor.status = newStatus;
+            doctor.available = isNowAvailable;
+            
+            // Update UI
+            const statusBadge = document.getElementById('status_' + doctorId);
+            if (statusBadge) {
+                statusBadge.className = isNowAvailable ? 'badge bg-success' : 'badge bg-danger';
+                statusBadge.textContent = isNowAvailable ? '✓ Available' : '✗ Not Available';
+            }
+            
+            const cardElement = checkbox.closest('.card');
+            if (cardElement) {
+                cardElement.style.borderLeftColor = isNowAvailable ? '#28a745' : '#dc3545';
+            }
+            
+            // Show alert
+            showAlert(
+                `${doctor.name || (doctor.first_name + ' ' + doctor.last_name)} is now ${isNowAvailable ? 'Available' : 'Not Available'}`,
+                isNowAvailable ? 'success' : 'danger'
+            );
+        }
+
+        function updateDoctorAvailability(doctorId, status, isAvailable) {
+            // Send update to database
+            fetch('../backend/api/doctor-availability.php?action=update', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    doctor_id: doctorId,
+                    status: status
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (!data.success) {
+                    console.error('Failed to update availability:', data.message);
+                    showAlert('Failed to update doctor status', 'danger');
+                }
+            })
+            .catch(error => {
+                console.error('Error updating availability:', error);
+                showAlert('Error updating doctor status', 'danger');
+            });
+        }
+
+        function showAlert(message, type = 'info') {
+            // Create alert element
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+            alertDiv.role = 'alert';
+            alertDiv.innerHTML = `
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            `;
+            
+            // Insert at top of container
+            const container = document.querySelector('.page-container');
+            if (container) {
+                container.insertBefore(alertDiv, container.firstChild);
+                
+                // Auto-dismiss after 3 seconds
+                setTimeout(() => {
+                    alertDiv.remove();
+                }, 3000);
+            }
+        }
+
+        function toggleSubmenu(element) {
+            element.parentElement.classList.toggle('expanded');
+            const submenu = element.parentElement.querySelector('.nav-submenu');
+            if (submenu) submenu.classList.toggle('show');
+        }
+
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout?')) {
+                logout();
+            }
+        }
+    </script>
+        <script src="js/hospital-name.js"></script>
+    <script src="js/module-settings.js"></script>
+</body>
+</html>

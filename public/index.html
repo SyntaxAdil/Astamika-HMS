@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Astamika - Modern Hospital Management System. Book appointments, access medical records, and manage your health.">
+    <title>Astamika - Hospital Management System</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Library (Animate on Scroll) -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- AOS JavaScript Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Slick Carousel CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick-theme.css">
+    
+    <!-- Shared API Script - Load async -->
+    <script src="../assets/js/api.js" async></script>
+
+    <style>
+        /* ==================== ROOT VARIABLES ==================== */
+        :root {
+            --dark-bg: #0f1419;
+            --card-bg: #1a1f2e;
+            --card-hover: #222838;
+            --primary-purple: #6366f1;
+            --primary-purple-dark: #4f46e5;
+            --accent-cyan: #22d3ee;
+            --accent-pink: #ec4899;
+            --text-primary: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --border-color: #2d3548;
+            --success-green: #10b981;
+            --warning-yellow: #f59e0b;
+            --danger-red: #ef4444;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.6);
+            --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        /* ==================== GLOBAL STYLES ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ==================== SCROLLBAR ==================== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary-purple);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-purple-dark);
+        }
+
+        /* ==================== NAVIGATION ==================== */
+        .navbar-modern {
+            background: rgba(26, 31, 46, 0.95) !important;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 0;
+            box-shadow: var(--shadow-md);
+        }
+
+        .navbar-brand {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary) !important;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand i {
+            color: var(--primary-purple);
+            font-size: 1.8rem;
+        }
+
+        .nav-link-modern {
+            color: var(--text-secondary) !important;
+            font-weight: 500;
+            padding: 0.5rem 1rem !important;
+            margin: 0 0.25rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link-modern:hover,
+        .nav-link-modern.active {
+            color: var(--text-primary) !important;
+            background: var(--card-hover);
+        }
+
+        .emergency-btn {
+            background: var(--danger-red) !important;
+            color: white !important;
+            padding: 0.5rem 1.5rem !important;
+            border-radius: 8px !important;
+            font-weight: 600 !important;
+            transition: all 0.3s ease;
+        }
+
+        .emergency-btn:hover {
+            background: #dc2626 !important;
+            transform: scale(1.05);
+            box-shadow: var(--shadow-glow);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        .hero-section {
+            background: linear-gradient(135deg, #0f1419 0%, #1a1f2e 50%, #0f1419 100%);
+            padding: 100px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .particles-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .btn-primary {
+            background: var(--primary-purple) !important;
+            border: none !important;
+            padding: 0.875rem 2rem !important;
+            font-weight: 600 !important;
+            border-radius: 10px !important;
+            transition: all 0.3s ease !important;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-purple-dark) !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(99, 102, 241, 0.6);
+        }
+
+        .btn-outline-secondary {
+            border: 2px solid var(--border-color) !important;
+            color: var(--text-primary) !important;
+            padding: 0.875rem 2rem !important;
+            font-weight: 600 !important;
+            border-radius: 10px !important;
+            transition: all 0.3s ease !important;
+            background: transparent !important;
+        }
+
+        .btn-outline-secondary:hover {
+            background: var(--card-bg) !important;
+            border-color: var(--primary-purple) !important;
+            color: var(--primary-purple) !important;
+            transform: translateY(-2px);
+        }
+
+        .hero-img {
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        /* ==================== WAYPOINTER SECTION ==================== */
+        .waypointer-section {
+            background: var(--dark-bg);
+            padding: 80px 0;
+        }
+
+        .waypointer-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            height: 100%;
+        }
+
+        .waypointer-card:hover {
+            background: var(--card-hover);
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-purple);
+        }
+
+        .waypointer-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .waypointer-card:nth-child(2) .waypointer-icon {
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .waypointer-card:nth-child(3) .waypointer-icon {
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .waypointer-card:nth-child(4) .waypointer-icon {
+            background: var(--gradient-4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .waypointer-text h5 {
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .waypointer-counter {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-purple);
+        }
+
+        /* ==================== SECTION STYLES ==================== */
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 3rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+        }
+
+        .bg-light {
+            background: var(--dark-bg) !important;
+        }
+
+        /* ==================== ABOUT SECTION ==================== */
+        .about-section {
+            padding: 100px 0;
+        }
+
+        .about-section img {
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-section h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .about-section p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .feature-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .feature-box:hover {
+            background: var(--card-hover);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--primary-purple);
+        }
+
+        .feature-box h5 {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-box p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        /* ==================== DOCTORS SECTION ==================== */
+        .doctors-section {
+            padding: 100px 0;
+            background: var(--dark-bg);
+        }
+
+        #doctorCarouselContainer {
+            position: relative;
+        }
+
+        .doctor-carousel {
+            padding: 20px 0;
+        }
+
+        .doctor-card {
+            background: rgb(28, 32, 55);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            margin: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .doctor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(99, 102, 241, 0.3);
+            border-color: var(--primary-purple);
+        }
+
+        .doctor-image {
+            max-height: 250px;
+            height: 250px;
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            flex-shrink: 0;
+        }
+
+        .doctor-card:nth-child(2n) .doctor-image {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .doctor-card:nth-child(3n) .doctor-image {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .doctor-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 0%, rgba(26, 31, 46, 0.6) 100%);
+            z-index: 1;
+        }
+
+        .doctor-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position:center center;
+            transition: transform 0.3s ease;
+            opacity: 0.9;
+        }
+
+        .doctor-card:hover .doctor-image img {
+            transform: scale(1.05);
+            opacity: 1;
+        }
+
+        .doctor-badge-overlay {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 2;
+        }
+
+        .doctor-badge-overlay .badge {
+            background: rgba(16, 185, 129, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+        }
+
+        .doctor-badge-overlay .badge.bg-secondary {
+            background: rgba(100, 116, 139, 0.95);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .doctor-info {
+            padding: 20px;
+            background: var(--card-bg);
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .doctor-info h4 {
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            
+            line-height: 1.3;
+        }
+
+        .doctor-specialty {
+            color: var(--primary-purple);
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .doctor-info .text-muted {
+            color: var(--text-muted) !important;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+        }
+
+        .doctor-stats {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .doctor-stat-item {
+            flex: 1;
+            text-align: center;
+            padding: 10px 6px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 10px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .doctor-stat-item:hover {
+            background: rgba(99, 102, 241, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .doctor-stat-item i {
+            color: var(--primary-purple);
+            font-size: 1rem;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .doctor-stat-item .stat-value {
+            color: var(--text-primary);
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: block;
+        }
+
+        .doctor-stat-item .stat-label {
+            display: none;
+        }
+
+        .doctor-info .small {
+            display: none;
+        }
+
+        /* Slick Carousel Custom Styles */
+        .slick-slider {
+            position: relative;
+            padding: 0 80px;
+        }
+
+        .slick-list {
+            overflow: hidden;
+            margin: 0 -10px;
+            padding: 20px 0 !important;
+        }
+
+        .slick-slide {
+            padding: 0 10px;
+        }
+
+        .slick-track {
+            display: flex;
+            align-items: stretch;
+        }
+
+        .slick-slide > div {
+            height: 100%;
+        }
+
+        /* Beautiful Navigation Buttons */
+        .slick-prev,
+        .slick-next {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-purple) 0%, var(--primary-purple-dark) 100%) !important;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            z-index: 100;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+            backdrop-filter: blur(10px);
+            cursor: pointer;
+        }
+
+        .slick-prev::after,
+        .slick-next::after {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-purple), var(--accent-cyan), var(--accent-pink));
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .slick-prev:hover,
+        .slick-next:hover {
+            background: linear-gradient(135deg, var(--accent-cyan) 0%, var(--primary-purple) 100%) !important;
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: scale(1.15) rotate(5deg);
+            box-shadow: 0 8px 30px rgba(99, 102, 241, 0.6), 0 0 30px rgba(34, 211, 238, 0.4);
+        }
+
+        .slick-prev:hover::after,
+        .slick-next:hover::after {
+            opacity: 1;
+            animation: rotate 3s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .slick-prev:active,
+        .slick-next:active {
+            transform: scale(1.05);
+        }
+
+        .slick-prev {
+            left: 0;
+        }
+
+        .slick-next {
+            right: 0;
+        }
+
+        .slick-prev:before,
+        .slick-next:before {
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 22px;
+            color: #ffffff;
+            opacity: 1;
+            transition: all 0.3s ease;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        .slick-prev:before {
+            content: "\f053";
+        }
+
+        .slick-next:before {
+            content: "\f054";
+        }
+
+        .slick-prev:hover:before,
+        .slick-next:hover:before {
+            transform: scale(1.1);
+            text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+        }
+
+        .slick-disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .slick-disabled:hover {
+            transform: none;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Modern Dots Indicator */
+        .slick-dots {
+            bottom: -50px;
+            display: flex !important;
+            justify-content: center;
+            align-items: center;
+            list-style: none;
+            padding: 0;
+        }
+
+        .slick-dots li {
+            margin: 0 6px;
+            width: 12px;
+            height: 12px;
+        }
+
+        .slick-dots li button {
+            width: 12px;
+            height: 12px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: var(--border-color);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .slick-dots li button:before {
+            display: none;
+        }
+
+        .slick-dots li button::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: var(--primary-purple);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .slick-dots li.slick-active button {
+            background: var(--primary-purple);
+            width: 36px;
+            border-radius: 6px;
+            box-shadow: 0 2px 12px rgba(99, 102, 241, 0.5);
+        }
+
+        .slick-dots li.slick-active button::after {
+            width: 100%;
+            height: 100%;
+            opacity: 0.3;
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+            50% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+        }
+
+        .slick-dots li:hover button {
+            background: var(--primary-purple);
+            transform: scale(1.3);
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+        }
+
+        /* ==================== DEVELOPERS SECTION ==================== */
+        .developers-section {
+            padding: 100px 0;
+            background: var(--dark-bg);
+        }
+
+        .developers-carousel-wrapper {
+            position: relative;
+        }
+
+        .developer-card-carousel {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
+            margin: 0 10px;
+        }
+
+        .developer-card-carousel:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .developer-info-carousel h4 {
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+
+        .developer-carousel .slick-prev,
+        .developer-carousel .slick-next {
+            width: 55px;
+            height: 55px;
+            background: var(--card-bg) !important;
+            border: 2px solid var(--border-color);
+            border-radius: 50%;
+            z-index: 100;
+            transition: all 0.3s ease;
+            display: flex !important;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .developer-carousel .slick-prev:hover,
+        .developer-carousel .slick-next:hover {
+            background: var(--primary-purple) !important;
+            border-color: var(--primary-purple);
+            transform: scale(1.1);
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .developer-carousel .slick-prev {
+            left: 0;
+        }
+
+        .developer-carousel .slick-next {
+            right: 0;
+        }
+
+        .developer-carousel .slick-prev:before,
+        .developer-carousel .slick-next:before {
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 20px;
+            color: var(--text-primary);
+            opacity: 1;
+            transition: all 0.3s ease;
+        }
+
+        .developer-carousel .slick-prev:before {
+            content: "\f053";
+        }
+
+        .developer-carousel .slick-next:before {
+            content: "\f054";
+        }
+
+        .developer-carousel .slick-prev:hover:before,
+        .developer-carousel .slick-next:hover:before {
+            color: #ffffff;
+        }
+
+        /* ==================== APPOINTMENT SECTION ==================== */
+        .appointment-section {
+            padding: 100px 0;
+            background: var(--dark-bg);
+        }
+
+        .card {
+            background: var(--card-bg) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 20px !important;
+        }
+
+        .form-label {
+            color: var(--text-primary);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-control,
+        .form-select {
+            background: var(--dark-bg) !important;
+            border: 1px solid var(--border-color) !important;
+            color: var(--text-primary) !important;
+            padding: 0.75rem 1rem !important;
+            border-radius: 10px !important;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            background: var(--card-hover) !important;
+            border-color: var(--primary-purple) !important;
+            box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25) !important;
+            color: var(--text-primary) !important;
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        .form-check-input {
+            background-color: var(--dark-bg);
+            border-color: var(--border-color);
+        }
+
+        .form-check-input:checked {
+            background-color: var(--primary-purple);
+            border-color: var(--primary-purple);
+        }
+
+        .form-check-label {
+            color: var(--text-secondary);
+        }
+
+        .form-text {
+            color: var(--text-muted);
+        }
+
+        /* ==================== FEEDBACK SECTION ==================== */
+        .feedback-section {
+            padding: 100px 0;
+            background: var(--dark-bg);
+        }
+
+        .rating-stars {
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: center;
+            gap: 0.5rem;
+            font-size: 2rem;
+        }
+
+        .rating-stars input {
+            display: none;
+        }
+
+        .rating-stars label {
+            color: var(--border-color);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .rating-stars label:hover,
+        .rating-stars label:hover ~ label,
+        .rating-stars input:checked ~ label {
+            color: var(--warning-yellow);
+        }
+
+        /* ==================== CONTACT SECTION ==================== */
+        .contact-section {
+            padding: 100px 0;
+            background: var(--dark-bg);
+        }
+
+        .contact-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .contact-card:hover {
+            background: var(--card-hover);
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-purple);
+        }
+
+        .contact-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-card:nth-child(2) .contact-icon {
+            background: var(--gradient-2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-card:nth-child(3) .contact-icon {
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .contact-card h4 {
+            color: var(--text-primary);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .contact-card p {
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: var(--card-bg) !important;
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 0 2rem;
+        }
+
+        .footer h5 {
+            color: var(--text-primary);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer p,
+        .footer a {
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+        }
+
+        .footer a:hover {
+            color: var(--primary-purple);
+            padding-left: 5px;
+        }
+
+        .footer ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        .footer ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--dark-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background: var(--primary-purple);
+            border-color: var(--primary-purple);
+            transform: translateY(-3px);
+        }
+
+        .footer hr {
+            border-color: var(--border-color);
+            margin: 2rem 0;
+        }
+
+        /* ==================== FLOATING BUTTONS ==================== */
+        .back-to-top,
+        .contact-button {
+            position: fixed;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-purple);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: var(--shadow-md);
+        }
+
+        .back-to-top {
+            bottom: 30px;
+            right: 30px;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover,
+        .contact-button:hover {
+            background: var(--primary-purple-dark);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .contact-button {
+            bottom: 100px;
+            right: 30px;
+            background: var(--success-green);
+        }
+
+        .contact-button:hover {
+            background: #059669;
+        }
+
+        /* ==================== SPINNER ==================== */
+        .spinner-border {
+            width: 3rem;
+            height: 3rem;
+            border-width: 0.3rem;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 1199px) {
+            .slick-slider {
+                padding: 0 70px;
+            }
+
+            .developer-carousel {
+                padding: 0 70px;
+            }
+        }
+
+        @media (max-width: 991px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .slick-slider {
+                padding: 0 65px;
+            }
+
+            .developer-carousel {
+                padding: 0 65px;
+            }
+
+            .slick-prev,
+            .slick-next,
+            .developer-carousel .slick-prev,
+            .developer-carousel .slick-next {
+                width: 55px;
+                height: 55px;
+            }
+
+            .slick-prev:before,
+            .slick-next:before,
+            .developer-carousel .slick-prev:before,
+            .developer-carousel .slick-next:before {
+                font-size: 20px;
+            }
+
+            .doctor-stat-item .stat-value {
+                font-size: 1rem;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.75rem;
+            }
+
+            .waypointer-counter {
+                font-size: 2rem;
+            }
+
+            .slick-slider {
+                padding: 0 55px;
+            }
+
+            .developer-carousel {
+                padding: 0 55px;
+            }
+
+            .slick-prev,
+            .slick-next,
+            .developer-carousel .slick-prev,
+            .developer-carousel .slick-next {
+                width: 50px;
+                height: 50px;
+            }
+
+            .slick-prev {
+                left: 5px;
+            }
+
+            .slick-next {
+                right: 5px;
+            }
+
+            .developer-carousel .slick-prev {
+                left: 5px;
+            }
+
+            .developer-carousel .slick-next {
+                right: 5px;
+            }
+
+            .slick-prev:before,
+            .slick-next:before,
+            .developer-carousel .slick-prev:before,
+            .developer-carousel .slick-next:before {
+                font-size: 18px;
+            }
+
+            .back-to-top,
+            .contact-button {
+                width: 45px;
+                height: 45px;
+                right: 20px;
+            }
+
+            .contact-button {
+                bottom: 85px;
+            }
+
+            .doctor-stats {
+                gap: 10px;
+            }
+
+            .doctor-stat-item {
+                padding: 8px;
+            }
+
+            .doctor-stat-item .stat-value {
+                font-size: 0.95rem;
+            }
+
+            .doctor-stat-item .stat-label {
+                font-size: 0.7rem;
+            }
+
+            .doctor-info h4 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slick-prev,
+            .slick-next {
+                width: 45px;
+                height: 45px;
+            }
+
+            .slick-prev:before,
+            .slick-next:before {
+                font-size: 16px;
+            }
+        }
+
+        /* ==================== UTILITIES ==================== */
+        .text-primary {
+            color: var(--text-primary) !important;
+        }
+
+        .text-secondary {
+            color: var(--text-secondary) !important;
+        }
+
+        .text-muted {
+            color: var(--text-muted) !important;
+        }
+
+        .bg-success {
+            background-color: var(--success-green) !important;
+        }
+
+        .bg-warning {
+            background-color: var(--warning-yellow) !important;
+        }
+
+        .bg-danger {
+            background-color: var(--danger-red) !important;
+        }
+
+        .bg-info {
+            background-color: var(--accent-cyan) !important;
+        }
+
+        .text-danger {
+            color: var(--danger-red) !important;
+        }
+
+        .text-success {
+            color: var(--success-green) !important;
+        }
+
+        .text-warning {
+            color: var(--warning-yellow) !important;
+        }
+
+        .text-info {
+            color: var(--accent-cyan) !important;
+        }
+    </style>
+
+    <!-- Chatbot CSS -->
+    <link rel="stylesheet" href="css/chatbot.css">
+</head>
+<body>
+    <!-- ==================== NAVIGATION ====================  -->
+    <nav class="navbar navbar-expand-lg sticky-top navbar-modern" data-bs-theme="dark">
+        <div class="container-lg">
+            <a class="navbar-brand fw-bold" href="#home">
+                <i class="fas fa-hospital-user"></i> Astamika
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link nav-link-modern active" href="#home" data-section="home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-modern" href="#about" data-section="about">About</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-modern" href="#doctors" data-section="doctors">Doctors</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-modern" href="#appointment" data-section="appointment">Appointment</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-modern" href="#feedback" data-section="feedback">Feedback</a></li>
+                    <li class="nav-item"><a class="nav-link nav-link-modern" href="#contact" data-section="contact">Contact</a></li>
+                    <li class="nav-item ms-2"><a class="nav-link emergency-btn text-white fw-bold btn rounded-2" href="emergency-modern.html" style="animation: pulse 2s ease-in-out infinite;"><i class="fas fa-exclamation-triangle"></i> Emergency</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== HERO SECTION ====================  -->
+    <section id="home" class="hero-section d-flex align-items-center min-vh-100 position-relative overflow-hidden">
+        <div class="particles-container" id="particles"></div>
+        <div class="container-lg position-relative z-3">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0">
+                    <h1 class="display-2 fw-bold mb-3 hero-title" data-aos="fade-up">Advanced Healthcare<br>For Your Wellbeing</h1>
+                    <p class="lead mb-4 hero-subtitle" data-aos="fade-up" data-aos-delay="100">
+                        Experience world-class medical care with our team of expert doctors and state-of-the-art facilities. Your health is our priority.
+                    </p>
+                    <div class="d-flex gap-3 flex-wrap" data-aos="fade-up" data-aos-delay="200">
+                        <a href="#appointment" class="btn btn-primary btn-lg">Book Appointment</a>
+                        <a href="#contact" class="btn btn-outline-secondary btn-lg">Learn More</a>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-in" data-aos-delay="300">
+                    <div class="hero-image">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80" alt="Modern Hospital Building" class="img-fluid rounded-3 shadow-lg hero-img" loading="lazy" srcset="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=400&q=80 400w, https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80 800w">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== WAYPOINTER SECTION ====================  -->
+    <section class="waypointer-section py-5" id="waypointer">
+        <div class="container-lg">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in">
+                    <div class="waypointer-card">
+                        <div class="waypointer-icon">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                        <div class="waypointer-text">
+                            <h5>Expert Doctors</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="waypointer-card">
+                        <div class="waypointer-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="waypointer-text">
+                            <h5><span class="waypointer-counter" data-target="18000">0</span>+<br>Patients</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="waypointer-card">
+                        <div class="waypointer-icon">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div class="waypointer-text">
+                            <h5><span class="waypointer-counter" data-target="15">0</span>+ Years<br>Experience</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="waypointer-card">
+                        <div class="waypointer-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="waypointer-text">
+                            <h5><span class="waypointer-counter" data-target="24">0</span>/7<br>Support</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ABOUT SECTION ====================  -->
+    <section id="about" class="about-section py-5 bg-light">
+        <div class="container-lg py-5">
+            <h2 class="section-title text-center mb-5" data-aos="fade-up">About Astamika</h2>
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6" data-aos="fade-right">
+                    <img src="../assets/images/about.jpeg" alt="About Astamika" class="img-fluid rounded-3 shadow-lg" loading="lazy" >
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <h3 class="mb-3">Excellence in Patient Care</h3>
+                    <p class="mb-3">
+                        Astamika is a state-of-the-art Hospital Management System designed to provide comprehensive healthcare solutions. With a team of experienced doctors and advanced medical infrastructure, we are committed to delivering world-class medical services.
+                    </p>
+                    <p class="mb-3">
+                        Our integrated system ensures seamless patient registration, appointment scheduling, and billing management, making healthcare accessible and efficient.
+                    </p>
+                    
+                    <div class="row g-3 mt-4">
+                        <div class="col-md-6">
+                            <div class="feature-box">
+                                <i class="fas fa-heartbeat fa-2x text-danger mb-3"></i>
+                                <h5>Patient Focused</h5>
+                                <p>Your health is our priority</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-box">
+                                <i class="fas fa-stethoscope fa-2x text-primary mb-3"></i>
+                                <h5>Expert Doctors</h5>
+                                <p>Highly qualified medical professionals</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-box">
+                                <i class="fas fa-shield-alt fa-2x text-success mb-3"></i>
+                                <h5>Secure System</h5>
+                                <p>Protected patient data and records</p>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="feature-box">
+                                <i class="fas fa-clock fa-2x text-info mb-3"></i>
+                                <h5>24/7 Available</h5>
+                                <p>Round-the-clock medical services</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DOCTORS SECTION ====================  -->
+    <section id="doctors" class="doctors-section py-5 bg-light">
+        <div class="container-lg py-5">
+            <h2 class="section-title text-center mb-5" data-aos="fade-up">Our Expert Doctors</h2>
+            <div data-aos="fade-up" id="doctorCarouselContainer">
+                <!-- Doctors carousel loaded dynamically from database -->
+                <div class="text-center p-5">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== DEVELOPER SECTION ====================  -->
+    <section id="developers" class="developers-section py-5 bg-light">
+        <div class="container-lg py-5">
+            <h2 class="section-title text-center mb-5" data-aos="fade-up">Meet Our Developers</h2>
+            <div class="developers-carousel-wrapper" data-aos="fade-up">
+                <div class="developer-carousel">
+                    <!-- Developer 1 -->
+                    <div>
+                        <div class="developer-card-carousel">
+                            <div class="developer-image" style="height: 220px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                                <img src="../assets/images/dev_adil.jpeg" alt="Abdur Rahman Adil" class="img-fluid rounded-circle" style="width:120px; height:120px; object-fit:cover; border: 4px solid white;">
+                            </div>
+                            <div class="developer-info-carousel p-4" style="background: var(--card-bg) !important;">
+                                <h4 class="mb-2">Abdur Rahman Adil</h4>
+                                <p class="text-success fw-bold mb-2">Lead Developer</p>
+                                <p class="text-muted small mb-3">Full Stack Engineer</p>
+                                <p class="small mb-2"><i class="fas fa-star text-warning"></i> 4.0/5 (5 reviews)</p>
+                                <p class="small mb-2"><i class="fas fa-briefcase"></i> 1 years experience</p>
+                                <span class="badge bg-success">Available</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Developer 2 -->
+                    <div>
+                        <div class="developer-card-carousel">
+                            <div class="developer-image" style="height: 220px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                                <img src="../assets/images/dev_tamanna.jpeg" alt="Tamanna " class="img-fluid rounded-circle" style="width:120px; height:120px; object-fit:cover; border: 4px solid white;">
+                            </div>
+                            <div class="developer-info-carousel p-4" style="background: var(--card-bg) !important;">
+                                <h4 class="mb-2">Tamanna Naznin</h4>
+                                <p class="text-info fw-bold mb-2">Project Coordinator</p>
+                                <p class="text-muted small mb-3">Writting Specialist</p>
+                                <p class="small mb-2"><i class="fas fa-star text-warning"></i> 4.9/5 (9+ reviews)</p>
+                                <p class="small mb-2"><i class="fas fa-briefcase"></i> 3 years experience</p>
+                                <span class="badge bg-success">Available</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Developer 3 -->
+                    <div>
+                        <div class="developer-card-carousel">
+                            <div class="developer-image" style="height: 220px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                                <img src="../assets/images/dev_maha.jpeg" alt="Mahamudur" class="img-fluid rounded-circle" style="width:120px; height:120px; object-fit:cover; border: 4px solid white;">
+                            </div>
+                            <div class="developer-info-carousel p-4" style="background: var(--card-bg) !important;">
+                                <h4 class="mb-2">Mahamudur Rahman</h4>
+                                <p class="text-primary fw-bold mb-2">UI/UX Designer</p>
+                                <p class="text-muted small mb-3">Fontend Expert</p>
+                                <p class="small mb-2"><i class="fas fa-star text-warning"></i> 4.8/5 (10+ reviews)</p>
+                                <p class="small mb-2"><i class="fas fa-briefcase"></i> 1 years experience</p>
+                                <span class="badge bg-success">Available</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Developer 4 -->
+                    <div>
+                        <div class="developer-card-carousel">
+                            <div class="developer-image" style="height: 220px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                                <img src="../assets/images/dev_muntasir.jpeg" alt="Muntasir" class="img-fluid rounded-circle" style="width:120px; height:120px; object-fit:cover; border: 4px solid white;">
+                            </div>
+                            <div class="developer-info-carousel p-4" style="background: var(--card-bg) !important;">
+                                <h4 class="mb-2">Kazi Muntasir Hossain</h4>
+                                <p class="text-primary fw-bold mb-2">UI/UX Designer</p>
+                                <p class="text-muted small mb-3">Fontend Expert</p>
+                                <p class="small mb-2"><i class="fas fa-star text-warning"></i> 3.0/5 (8+ reviews)</p>
+                                <p class="small mb-2"><i class="fas fa-briefcase"></i> 1 years experience</p>
+                                <span class="badge bg-success">Available</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Developer 5 -->
+                    <div>
+                        <div class="developer-card-carousel">
+                            <div class="developer-image" style="height: 220px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                                <img src="../assets/images/dev_mong.jpeg" alt="Mong" class="img-fluid rounded-circle" style="width:120px; height:120px; object-fit:cover; border: 4px solid white;">
+                            </div>
+                            <div class="developer-info-carousel p-4" style="background: var(--card-bg) !important;">
+                                <h4 class="mb-2">Mong Chaing Sing Marma</h4>
+                                <p class="text-primary fw-bold mb-2">Utilities Tester</p>
+                                <p class="text-muted small mb-3">Fontend Expert</p>
+                                <p class="small mb-2"><i class="fas fa-star text-warning"></i> 2.8/5 (4+ reviews)</p>
+                                <p class="small mb-2"><i class="fas fa-briefcase"></i> 0 years experience</p>
+                                <span class="badge bg-success">Available</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== APPOINTMENT SECTION ====================  -->
+    <section id="appointment" class="appointment-section py-5">
+        <div class="container-lg py-5">
+            <h2 class="section-title text-center mb-5" data-aos="fade-up">Book an Appointment</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card shadow-lg border-0" data-aos="zoom-in" data-aos-duration="800">
+                        <div class="card-body p-5" data-aos="fade-in" data-aos-delay="200">
+                            <form id="appointmentForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="patientName" class="form-label">Full Name *</label>
+                                        <input type="text" class="form-control" id="patientName" placeholder="Enter your name" required>
+                                        <small class="form-text text-danger d-none" id="nameError">Please enter a valid name</small>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="patientAge" class="form-label">Age *</label>
+                                        <input type="number" class="form-control" id="patientAge" placeholder="Enter your age" min="1" max="150" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="patientEmail" class="form-label">Email Address *</label>
+                                        <input type="email" class="form-control" id="patientEmail" placeholder="your@email.com" required>
+                                        <small class="form-text text-danger d-none" id="emailError">Please enter a valid email</small>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="patientPhone" class="form-label">Phone Number *</label>
+                                        <input type="tel" class="form-control" id="patientPhone" placeholder="880XXXXXXXXX" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="doctorSelect" class="form-label">Select Doctor *</label>
+                                        <select class="form-control" id="doctorSelect" required>
+                                            <option value="">-- Loading Doctors --</option>
+                                        </select>
+                                        <small class="form-text text-danger d-none" id="doctorError">Please select a doctor</small>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="appointmentDate" class="form-label">Appointment Date *</label>
+                                        <input type="date" class="form-control" id="appointmentDate" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="appointmentTime" class="form-label">Appointment Time *</label>
+                                        <input type="time" class="form-control" id="appointmentTime" required>
+                                        <small class="form-text text-muted">Available: 09:00 AM - 05:00 PM</small>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="reasonVisit" class="form-label">Reason for Visit</label>
+                                        <textarea class="form-control" id="reasonVisit" rows="3" placeholder="Describe your symptoms or reason for visit"></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="termsCheck" required>
+                                            <label class="form-check-label" for="termsCheck">
+                                                I agree to the terms and conditions
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary btn-lg w-100">Book Appointment</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FEEDBACK SECTION ====================  -->
+    <section id="feedback" class="feedback-section py-5 bg-light">
+        <div class="container-lg py-5">
+            <h2 class="section-title text-center mb-5" data-aos="fade-up">Patient Feedback</h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card shadow-lg border-0" data-aos="zoom-in" data-aos-duration="800">
+                        <div class="card-body p-5" data-aos="fade-in" data-aos-delay="200">
+                            <form id="feedbackForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <label for="feedbackName" class="form-label">Name *</label>
+                                        <input type="text" class="form-control" id="feedbackName" placeholder="Your name" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="feedbackEmail" class="form-label">Email *</label>
+                                        <input type="email" class="form-control" id="feedbackEmail" placeholder="your@email.com" required>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="feedbackRating" class="form-label">Rating *</label>
+                                        <div class="rating-stars">
+                                            <input type="radio" name="rating" value="5" id="star5">
+                                            <label for="star5"><i class="fas fa-star"></i></label>
+                                            <input type="radio" name="rating" value="4" id="star4">
+                                            <label for="star4"><i class="fas fa-star"></i></label>
+                                            <input type="radio" name="rating" value="3" id="star3">
+                                            <label for="star3"><i class="fas fa-star"></i></label>
+                                            <input type="radio" name="rating" value="2" id="star2">
+                                            <label for="star2"><i class="fas fa-star"></i></label>
+                                            <input type="radio" name="rating" value="1" id="star1">
+                                            <label for="star1"><i class="fas fa-star"></i></label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="feedbackMessage" class="form-label">Your Feedback *</label>
+                                        <textarea class="form-control" id="feedbackMessage" rows="4" placeholder="Share your experience with us" required></textarea>
+                                    </div>
+                                    <div class="col-12">
+                                        <button type="submit" class="btn btn-primary btn-lg w-100">Submit Feedback</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== CONTACT SECTION ====================  -->
+    <section id="contact" class="contact-section py-5">
+        <div class="container-lg py-5">
+            <h2 class="section-title text-center mb-5" data-aos="fade-up">Contact Us</h2>
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-up">
+                    <div class="contact-card text-center">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h4>Location</h4>
+                        <p>123 Hospital Lane<br>Dhaka 1212<br>Bangladesh</p>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="contact-card text-center">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h4>Phone</h4>
+                        <p>+880 1700 000 000<br>+880 1800 000 000<br>Emergency: 999</p>
+                    </div>
+                </div>
+                <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="contact-card text-center">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h4>Email</h4>
+                        <p><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="046d6a626b4465777065696d6f652a676b69">[email&#160;protected]</a><br><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="71020401011e030531100205101c181a105f121e1c">[email&#160;protected]</a><br><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="60050d051207050e031920011314010d090b014e030f0d">[email&#160;protected]</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ====================  -->
+    <footer class="footer bg-dark text-white py-5">
+        <div class="container-lg">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-3">
+                    <h5>About Astamika</h5>
+                    <p>Leading Hospital Management System for modern healthcare delivery.</p>
+                    <div class="social-links">
+                        <a href="#" class="me-2"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="me-2"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="me-2"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#home" class="text-decoration-none">Home</a></li>
+                        <li><a href="#about" class="text-decoration-none">About</a></li>
+                        <li><a href="#doctors" class="text-decoration-none">Doctors</a></li>
+                        <li><a href="#appointment" class="text-decoration-none">Appointments</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Services</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none">General Consultation</a></li>
+                        <li><a href="#" class="text-decoration-none">Lab Tests</a></li>
+                        <li><a href="#" class="text-decoration-none">Imaging</a></li>
+                        <li><a href="#" class="text-decoration-none">Surgery</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5>Support</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#" class="text-decoration-none">Privacy Policy</a></li>
+                        <li><a href="#" class="text-decoration-none">Terms & Conditions</a></li>
+                        <li><a href="#" class="text-decoration-none">FAQ</a></li>
+                        <li><a href="#contact" class="text-decoration-none">Contact Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            <hr>
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p>&copy; 2025 Astamika Hospital Management System. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <p>Developed with <i class="fas fa-heart text-danger"></i> for better healthcare</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" title="Back to Top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Contact Button -->
+    <a href="#contact" class="contact-button" title="Quick Contact">
+        <i class="fas fa-headset"></i>
+    </a>
+
+    <!-- Bootstrap JS Bundle -->
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- jQuery (required for Slick Carousel) -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- AOS Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Slick Carousel JS -->
+    <script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="../assets/js/main.js"></script>
+
+    <!-- Modular JavaScript Modules - Deferred for better performance -->
+    
+    <script src="./js/doctors.js" defer></script>
+    <script src="./js/appointments.js" defer></script>
+    <script src="./js/feedback.js" defer></script>
+
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Initialize Doctor Carousel when content is loaded
+        // This function will be called from doctors.js after loading doctor data
+        window.initializeDoctorCarousel = function() {
+            const carouselContainer = document.getElementById('doctorCarouselContainer');
+            const carousel = carouselContainer.querySelector('.doctor-carousel');
+            
+            if (carousel && typeof $.fn.slick !== 'undefined') {
+                $(carousel).slick({
+                    dots: true,
+                    infinite: true,
+                    speed: 600,
+                    slidesToShow: 3,
+                    slidesToScroll: 1,
+                    autoplay: true,
+                    autoplaySpeed: 3000,
+                    pauseOnHover: true,
+                    arrows: true,
+                    prevArrow: '<button type="button" class="slick-prev"></button>',
+                    nextArrow: '<button type="button" class="slick-next"></button>',
+                    responsive: [
+                        {
+                            breakpoint: 1024,
+                            settings: {
+                                slidesToShow: 2,
+                                slidesToScroll: 1
+                            }
+                        },
+                        {
+                            breakpoint: 768,
+                            settings: {
+                                slidesToShow: 1,
+                                slidesToScroll: 1
+                            }
+                        }
+                    ]
+                });
+            }
+        };
+
+        // Waypointer Counter Animation
+        const counters = document.querySelectorAll('.waypointer-counter');
+        const speed = 200;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const count = +counter.innerText;
+                const increment = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(() => animateCounters(), 1);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        };
+
+        // Trigger counter animation when in viewport
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const waypointSection = document.getElementById('waypointer');
+        if (waypointSection) {
+            observer.observe(waypointSection);
+        }
+
+        // Back to Top Button
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+        });
+
+        backToTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Active Navigation Link
+        const navLinks = document.querySelectorAll('.nav-link-modern');
+        
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-section') === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Smooth Scroll for Navigation Links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                
+                if (targetSection) {
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize Developer Carousel
+       
+        // Initialize Developer Carousel
+        $(document).ready(function() {
+            $('.developer-carousel').slick({
+                dots: true,
+                infinite: true,
+                speed: 600,
+                slidesToShow: 3,
+                slidesToScroll: 1,
+                autoplay: true,
+                autoplaySpeed: 3500,
+                pauseOnHover: true,
+                arrows: true,
+                prevArrow: '<button type="button" class="slick-prev"></button>',
+                nextArrow: '<button type="button" class="slick-next"></button>',
+                responsive: [
+                    {
+                        breakpoint: 1024,
+                        settings: {
+                            slidesToShow: 2,
+                            slidesToScroll: 1
+                        }
+                    },
+                    {
+                        breakpoint: 768,
+                        settings: {
+                            slidesToShow: 1,
+                            slidesToScroll: 1
+                        }
+                    }
+                ]
+            });
+        });
+    </script>
+
+    <!-- Chatbot JavaScript -->
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTMIKA Admin - Add Patient</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin-style.css">
+</head>
+<body>
+    <div class="admin-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-hospital-user"></i>
+                    <span class="sidebar-logo-text">ASTMIKA</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="nav-link-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users"></i>
+                        <span class="nav-link-text" data-module="patients">Patients</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu show">
+                        <li><a href="patients.html" class="nav-link">View All</a></li>
+                        <li><a href="patient-add.html" class="nav-link">Add Patient</a></li>
+                        <li><a href="patient-discharge.html" class="nav-link">Discharge</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-stethoscope"></i>
+                        <span class="nav-link-text" data-module="doctors">Doctors</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="doctors.html" class="nav-link">View All</a></li>
+                        <li><a href="doctor-schedule.html" class="nav-link">Schedule</a></li>
+                        <li><a href="doctor-availability.html" class="nav-link">Availability</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-calendar"></i>
+                        <span class="nav-link-text" data-module="appointments">Appointments</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="appointments.html" class="nav-link">View All</a></li>
+                        <li><a href="appointment-calendar.html" class="nav-link">Calendar</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-receipt"></i>
+                        <span class="nav-link-text" data-module="billing">Billing</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="bills.html" class="nav-link">View Bills</a></li>
+                        <li><a href="billing-create.html" class="nav-link">Create Bill</a></li>
+                        <li><a href="billing-history.html" class="nav-link">History</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logoutUser(); return false;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-link-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <nav class="navbar-admin">
+                <div class="navbar-right">
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-info">
+                            <p class="mb-0" id="userName">Admin User</p>
+                            <small id="userRole" class="text-muted">Administrator</small>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="page-container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Add New Patient</h2>
+                    <a href="patients.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Patients
+                    </a>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header">
+                                <h5 class="mb-0">Patient Registration Form</h5>
+                            </div>
+                            <div class="card-body">
+                                <form id="patientForm" onsubmit="saveNewPatient(event)">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="patientName" class="form-label">Full Name *</label>
+                                            <input type="text" class="form-control" id="patientName" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="patientEmail" class="form-label">Email *</label>
+                                            <input type="email" class="form-control" id="patientEmail" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="patientPhone" class="form-label">Phone *</label>
+                                            <input type="tel" class="form-control" id="patientPhone" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="patientAge" class="form-label">Age *</label>
+                                            <input type="number" class="form-control" id="patientAge" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label for="patientGender" class="form-label">Gender *</label>
+                                            <select class="form-control" id="patientGender" required>
+                                                <option value="">Select Gender</option>
+                                                <option value="Male">Male</option>
+                                                <option value="Female">Female</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label for="patientBloodGroup" class="form-label">Blood Group</label>
+                                            <select class="form-control" id="patientBloodGroup">
+                                                <option value="">Select Blood Group</option>
+                                                <option value="A+">A+</option>
+                                                <option value="A-">A-</option>
+                                                <option value="B+">B+</option>
+                                                <option value="B-">B-</option>
+                                                <option value="AB+">AB+</option>
+                                                <option value="AB-">AB-</option>
+                                                <option value="O+">O+</option>
+                                                <option value="O-">O-</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="patientAddress" class="form-label">Address</label>
+                                        <textarea class="form-control" id="patientAddress" rows="2"></textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="patientDisease" class="form-label">Current Illness/Disease</label>
+                                        <input type="text" class="form-control" id="patientDisease">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="patientMedications" class="form-label">Current Medications</label>
+                                        <textarea class="form-control" id="patientMedications" rows="2"></textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="patientAllergies" class="form-label">Allergies</label>
+                                        <textarea class="form-control" id="patientAllergies" rows="2"></textarea>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="patientEmergencyContact" class="form-label">Emergency Contact</label>
+                                        <input type="tel" class="form-control" id="patientEmergencyContact">
+                                    </div>
+
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save"></i> Save Patient
+                                        </button>
+                                        <a href="patients.html" class="btn btn-secondary">
+                                            <i class="fas fa-times"></i> Cancel
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="card bg-light">
+                            <div class="card-header">
+                                <h5 class="mb-0">Instructions</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="list-unstyled">
+                                    <li><i class="fas fa-check text-success"></i> Fill all required fields (*)</li>
+                                    <li><i class="fas fa-check text-success"></i> Enter valid email address</li>
+                                    <li><i class="fas fa-check text-success"></i> Phone number in valid format</li>
+                                    <li><i class="fas fa-check text-success"></i> Provide emergency contact</li>
+                                    <li><i class="fas fa-check text-success"></i> Click Save to register patient</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        let patients = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('✅ Patient-Add page loaded!');
+            
+            const user = requireAuth();
+            if (!user) return;
+            updateUserInfo(user);
+            loadPatients();
+            
+            // Debug: Check if form exists
+            const form = document.getElementById('patientForm');
+            console.log('📝 Form element exists:', !!form);
+            console.log('📝 Form onsubmit:', form ? form.onsubmit : 'N/A');
+            
+            if (form) {
+                form.addEventListener('submit', function(e) {
+                    console.log('🔥 Form submit event triggered!');
+                    console.log('🔥 Event type:', e.type);
+                    console.log('🔥 Event default prevented:', e.defaultPrevented);
+                });
+            }
+        });
+
+        function loadPatients() {
+            try {
+                const saved = localStorage.getItem('patients');
+                patients = saved ? JSON.parse(saved) : [];
+            } catch (error) {
+                console.error('Error loading patients:', error);
+                patients = [];
+            }
+        }
+
+        function saveNewPatient(e) {
+            e.preventDefault();
+            console.log('🚀 saveNewPatient() function called!');
+            
+            const fullName = document.getElementById('patientName').value.trim();
+            console.log('📝 Full Name:', fullName);
+            
+            if (!fullName) {
+                alert('Please enter patient name');
+                return;
+            }
+
+            // Validate gender
+            const genderValue = document.getElementById('patientGender').value.trim();
+            console.log('👤 Gender Value:', genderValue);
+            
+            if (!genderValue || genderValue === '') {
+                alert('❌ Please select a gender (Male, Female, or Other)');
+                document.getElementById('patientGender').focus();
+                return;
+            }
+
+            // Split name into first and last name
+            const nameParts = fullName.split(' ');
+            const firstName = nameParts[0];
+            const lastName = nameParts.slice(1).join(' ') || '';
+
+            const patientData = {
+                first_name: firstName,
+                last_name: lastName,
+                email: document.getElementById('patientEmail').value.trim(),
+                phone: document.getElementById('patientPhone').value.trim(),
+                age: parseInt(document.getElementById('patientAge').value) || 0,
+                gender: genderValue,
+                blood_group: document.getElementById('patientBloodGroup').value || null,
+                address: document.getElementById('patientAddress').value.trim(),
+                medical_history: document.getElementById('patientDisease').value.trim(),
+                allergies: document.getElementById('patientAllergies').value.trim(),
+                emergency_contact_phone: document.getElementById('patientEmergencyContact').value.trim()
+            };
+
+            console.log('📤 Sending patient data to API:', patientData);
+
+            // Save to database via API
+            const authToken = localStorage.getItem('authToken');
+            console.log('🔑 Auth token present:', !!authToken);
+
+            fetch('http://localhost/Astamika/backend/api/patients.php?action=create', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${authToken}`
+                },
+                body: JSON.stringify(patientData)
+            })
+            .then(response => {
+                console.log('📨 API Response Status:', response.status);
+                console.log('📨 API Response Headers:', response.headers);
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP Error: ${response.status} ${response.statusText}`);
+                }
+                
+                return response.text().then(text => {
+                    console.log('📥 Raw API Response:', text);
+                    if (!text) {
+                        throw new Error('Empty response from API');
+                    }
+                    try {
+                        return JSON.parse(text);
+                    } catch (e) {
+                        console.error('❌ JSON Parse Error:', e.message);
+                        console.error('❌ Response text was:', text);
+                        throw new Error('Invalid JSON response: ' + text.substring(0, 100));
+                    }
+                });
+            })
+            .then(data => {
+                console.log('📥 API Response Data:', data);
+                
+                if (data.success) {
+                    console.log('✅ Patient saved to database successfully!');
+                    console.log('   Patient ID:', data.patient_id);
+                    console.log('   Registration Number:', data.registration_number);
+                    
+                    alert('✅ Patient saved successfully to database!\nPatient ID: ' + data.patient_id + '\nRegistration Number: ' + data.registration_number);
+                    document.getElementById('patientForm').reset();
+                    
+                    // Sync patients from API to localStorage
+                    console.log('🔄 Syncing patients from API...');
+                    loadPatientsFromAPI();
+                    
+                    // Redirect to patients list after 1 second
+                    setTimeout(() => {
+                        window.location.href = 'patients.html';
+                    }, 1000);
+                } else {
+                    console.error('❌ API Error:', data.message || 'Unknown error');
+                    alert('❌ Error: ' + (data.message || 'Failed to save patient'));
+                }
+            })
+            .catch(error => {
+                console.error('❌ Fetch Error:', error);
+                console.error('❌ Error Name:', error.name);
+                console.error('❌ Error Message:', error.message);
+                console.error('❌ Error Stack:', error.stack);
+                alert('❌ Error saving patient: ' + error.message);
+            });
+        }
+
+        function loadPatientsFromAPI() {
+            const authToken = localStorage.getItem('authToken');
+            console.log('� SYNCING patients from DATABASE to all browsers...');
+            
+            fetch('http://localhost/Astamika/backend/api/patients.php?action=list', {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${authToken}`,
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('API Error: ' + response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log('📥 Patients API Response:', data);
+                
+                if (data.success && Array.isArray(data.data)) {
+                    console.log('✅ Synced ' + data.data.length + ' patients from DATABASE - All browsers will see same data!');
+                    
+                    const formattedPatients = data.data.map(p => ({
+                        id: p.id,
+                        name: `${p.first_name || ''} ${p.last_name || ''}`.trim(),
+                        first_name: p.first_name,
+                        last_name: p.last_name,
+                        email: p.email || '',
+                        phone: p.phone || '',
+                        age: p.age || 0,
+                        gender: p.gender || '',
+                        blood_group: p.blood_group || '',
+                        address: p.address || '',
+                        medical_history: p.medical_history || '',
+                        allergies: p.allergies || '',
+                        emergency_contact_phone: p.emergency_contact_phone || '',
+                        status: p.status || 'active'
+                    }));
+                    
+                    localStorage.setItem('patients', JSON.stringify(formattedPatients));
+                    console.log('✅ localStorage updated - Next browser refresh will show all patients!');
+                } else {
+                    console.error('❌ Invalid sync response:', data);
+                }
+            })
+            .catch(error => {
+                console.error('❌ Failed to sync from DATABASE:', error.message);
+            });
+        }
+
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout?')) {
+                logout();
+            }
+        }
+
+        function toggleSubmenu(element) {
+            element.parentElement.classList.toggle('expanded');
+            const submenu = element.parentElement.querySelector('.nav-submenu');
+            if (submenu) submenu.classList.toggle('show');
+        }
+    </script>
+        <script src="js/hospital-name.js"></script>
+    <script src="js/module-settings.js"></script>
+</body>
+</html>

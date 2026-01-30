@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTMIKA Admin - Reports</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin-style.css">
+    <style>
+    p.text-muted{
+    color: var(--secondary-color) !important;
+
+}
+
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-hospital-user"></i>
+                    <span class="sidebar-logo-text">ASTMIKA</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="nav-link-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users"></i>
+                        <span class="nav-link-text" data-module="patients">Patients</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="patients.html" class="nav-link">View All</a></li>
+                        <li><a href="patient-add.html" class="nav-link">Add Patient</a></li>
+                        <li><a href="patient-discharge.html" class="nav-link">Discharge</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-stethoscope"></i>
+                        <span class="nav-link-text" data-module="doctors">Doctors</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="doctors.html" class="nav-link">View All</a></li>
+                        <li><a href="doctor-schedule.html" class="nav-link">Schedule</a></li>
+                        <li><a href="doctor-availability.html" class="nav-link">Availability</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-calendar"></i>
+                        <span class="nav-link-text" data-module="appointments">Appointments</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="appointments.html" class="nav-link">View All</a></li>
+                        <li><a href="appointment-calendar.html" class="nav-link">Calendar</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-receipt"></i>
+                        <span class="nav-link-text" data-module="billing">Billing</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="bills.html" class="nav-link">View Bills</a></li>
+                        <li><a href="billing-create.html" class="nav-link">Create Bill</a></li>
+                        <li><a href="billing-history.html" class="nav-link">History</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-box"></i>
+                        <span class="nav-link-text" data-module="inventory">Inventory</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="inventory-list.html" class="nav-link">Items</a></li>
+                        <li><a href="inventory-add.html" class="nav-link">Add Item</a></li>
+                        <li><a href="inventory-transfer.html" class="nav-link">Transfer</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-file-alt"></i>
+                        <span class="nav-link-text">Reports</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu show">
+                        <li><a href="reports.html" class="nav-link">View Reports</a></li>
+                        <li><a href="settings.html" class="nav-link">Settings</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logoutUser(); return false;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-link-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <nav class="navbar-admin">
+                <div class="navbar-right">
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-info">
+                            <p class="mb-0" id="userName">Admin User</p>
+                            <small id="userRole" class="text-muted">Administrator</small>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="page-container">
+                <h2 class="mb-4">System Reports</h2>
+
+                <div class="row mb-4">
+                    <div class="col-md-3">
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                            <input type="date" class="form-control" id="startDate" onchange="generateReports()">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="fas fa-calendar"></i></span>
+                            <input type="date" class="form-control" id="endDate" onchange="generateReports()">
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <button class="btn btn-primary" onclick="generateReports()">
+                            <i class="fas fa-sync"></i> Generate Report
+                        </button>
+                        <button class="btn btn-success" onclick="exportToCSV()">
+                            <i class="fas fa-download"></i> Export CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header" style="background: #0f766e; color: white;">
+                                <h5 class="mb-0">Patient Statistics</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center">
+                                    <div class="col-md-6">
+                                        <h4 id="totalPatients" style="color: #0f766e;">0</h4>
+                                        <p class="text-muted">Total Patients</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h4 id="activePatients" style="color: #0f766e;">0</h4>
+                                        <p class="text-muted">Active Patients</p>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="row text-center">
+                                    <div class="col-md-6">
+                                        <h4 id="dischargedPatients" style="color: #28a745;">0</h4>
+                                        <p class="text-muted">Discharged</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h4 id="newPatients" style="color: #0f766e;">0</h4>
+                                        <p class="text-muted">New This Month</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header" style="background: #0f766e; color: white;">
+                                <h5 class="mb-0">Appointment Statistics</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center">
+                                    <div class="col-md-6">
+                                        <h4 id="totalAppointments" style="color: #0f766e;">0</h4>
+                                        <p class="text-muted">Total Appointments</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h4 id="completedAppointments" style="color: #28a745;">0</h4>
+                                        <p class="text-muted">Completed</p>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="row text-center">
+                                    <div class="col-md-6">
+                                        <h4 id="pendingAppointments" style="color: #ffc107;">0</h4>
+                                        <p class="text-muted">Pending</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h4 id="cancelledAppointments" style="color: #dc3545;">0</h4>
+                                        <p class="text-muted">Cancelled</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header" style="background: #0f766e; color: white;">
+                                <h5 class="mb-0">Billing Statistics</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center">
+                                    <div class="col-md-6">
+                                        <h5 id="totalBills" style="color: #0f766e;">PKR 0</h5>
+                                        <p class="text-muted">Total Billing</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h5 id="paidBills" style="color: #28a745;">PKR 0</h5>
+                                        <p class="text-muted">Paid</p>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="row text-center">
+                                    <div class="col-md-6">
+                                        <h5 id="pendingBills" style="color: #dc3545;">PKR 0</h5>
+                                        <p class="text-muted">Pending</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card">
+                            <div class="card-header" style="background: #0f766e; color: white;">
+                                <h5 class="mb-0">Inventory Status</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row text-center">
+                                    <div class="col-md-6">
+                                        <h4 id="totalItems" style="color: #0f766e;">0</h4>
+                                        <p class="text-muted">Total Items</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <h4 id="lowStockItems" style="color: #ffc107;">0</h4>
+                                        <p class="text-muted">Low Stock</p>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="row text-center">
+                                    <div class="col-md-12">
+                                        <h4 id="outOfStockItems" style="color: #dc3545;">0</h4>
+                                        <p class="text-muted">Out of Stock</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header" style="background: #0f766e; color: white;">
+                        <h5 class="mb-0">Top Doctors by Appointments</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Doctor Name</th>
+                                    <th>Appointments</th>
+                                    <th>Completion Rate</th>
+                                </tr>
+                            </thead>
+                            <tbody id="topDoctorsBody">
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted py-4">No data available</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        function getDefaultPatients() {
+            return [];
+        }
+
+        function getDefaultAppointments() {
+            return [
+                { id: 'APT001', patientName: 'Ahmed Khan', doctorName: 'Dr. Ahmed Khan', date: '2025-12-10', time: '09:00', status: 'Completed' },
+                { id: 'APT002', patientName: 'Fatima Ali', doctorName: 'Dr. Fatima Ali', date: '2025-12-11', time: '10:00', status: 'Completed' },
+                { id: 'APT003', patientName: 'Sarah Johnson', doctorName: 'Dr. Sarah Johnson', date: '2025-12-12', time: '11:00', status: 'Pending' },
+                { id: 'APT004', patientName: 'Michael Brown', doctorName: 'Dr. Ahmed Khan', date: '2025-12-13', time: '14:00', status: 'Completed' }
+            ];
+        }
+
+        function getDefaultBills() {
+            return [
+                { id: 'BILL001', billNumber: 'BILL001', patientId: 'P001', patientName: 'Ahmed Khan', service: 'Consultation', amount: 500, discount: 0, total: 500, totalAmount: 500, date: '2025-12-01', billDate: '2025-12-01', status: 'Paid', paymentStatus: 'Paid', paymentMethod: 'Cash', notes: '' },
+                { id: 'BILL002', billNumber: 'BILL002', patientId: 'P002', patientName: 'Fatima Ali', service: 'Lab Test', amount: 1000, discount: 10, total: 900, totalAmount: 900, date: '2025-12-02', billDate: '2025-12-02', status: 'Paid', paymentStatus: 'Paid', paymentMethod: 'Card', notes: '' },
+                { id: 'BILL003', billNumber: 'BILL003', patientId: 'P003', patientName: 'Sarah Johnson', service: 'X-Ray', amount: 800, discount: 0, total: 800, totalAmount: 800, date: '2025-12-03', billDate: '2025-12-03', status: 'Pending', paymentStatus: 'Pending', paymentMethod: 'Pending', notes: '' },
+                { id: 'BILL004', billNumber: 'BILL004', patientId: 'P004', patientName: 'Michael Brown', service: 'Surgery', amount: 5000, discount: 5, total: 4750, totalAmount: 4750, date: '2025-12-04', billDate: '2025-12-04', status: 'Paid', paymentStatus: 'Paid', paymentMethod: 'Bank Transfer', notes: 'Emergency Surgery' }
+            ];
+        }
+
+        function getDefaultInventory() {
+            return [
+                { id: 'INV001', name: 'Paracetamol', quantity: 100, minStock: 20 },
+                { id: 'INV002', name: 'Antibiotics', quantity: 50, minStock: 15 },
+                { id: 'INV003', name: 'Bandages', quantity: 5, minStock: 10 },
+                { id: 'INV004', name: 'Syringes', quantity: 0, minStock: 30 }
+            ];
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = requireAuth();
+            if (!user) return;
+            updateUserInfo(user);
+
+            // Set date range to current month
+            const today = new Date();
+            const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+            document.getElementById('startDate').valueAsDate = firstDay;
+            document.getElementById('endDate').valueAsDate = today;
+
+            generateReports();
+        });
+
+        function generateReports() {
+            try {
+                console.log('Generating reports...');
+                const startDate = new Date(document.getElementById('startDate').value);
+                const endDate = new Date(document.getElementById('endDate').value);
+
+                // Patient Stats
+                const patients = JSON.parse(localStorage.getItem('patients')) || getDefaultPatients();
+                const activePatients = patients.filter(p => p.status !== 'Discharged').length;
+                const dischargedPatients = patients.filter(p => p.status === 'Discharged').length;
+                const newPatients = patients.filter(p => {
+                    const date = new Date(p.dateAdded || 0);
+                    return date >= startDate && date <= endDate;
+                }).length;
+
+                console.log('Patients loaded:', patients.length);
+                document.getElementById('totalPatients').textContent = patients.length;
+                document.getElementById('activePatients').textContent = activePatients;
+                document.getElementById('dischargedPatients').textContent = dischargedPatients;
+                document.getElementById('newPatients').textContent = newPatients;
+
+                // Appointment Stats
+                const appointments = JSON.parse(localStorage.getItem('appointments')) || getDefaultAppointments();
+                const completedApts = appointments.filter(a => a.status === 'Completed').length;
+                const pendingApts = appointments.filter(a => a.status === 'Pending').length;
+                const cancelledApts = appointments.filter(a => a.status === 'Cancelled').length;
+
+                console.log('Appointments loaded:', appointments.length);
+                document.getElementById('totalAppointments').textContent = appointments.length;
+                document.getElementById('completedAppointments').textContent = completedApts;
+                document.getElementById('pendingAppointments').textContent = pendingApts;
+                document.getElementById('cancelledAppointments').textContent = cancelledApts;
+
+                // Billing Stats
+                const bills = JSON.parse(localStorage.getItem('bills')) || getDefaultBills();
+                const totalBilling = bills.reduce((sum, b) => sum + (b.totalAmount || b.total || 0), 0);
+                const paidBilling = bills.filter(b => b.paymentStatus === 'Paid' || b.status === 'Paid').reduce((sum, b) => sum + (b.totalAmount || b.total || 0), 0);
+                const pendingBilling = bills.filter(b => b.paymentStatus === 'Pending' || b.status === 'Pending').reduce((sum, b) => sum + (b.totalAmount || b.total || 0), 0);
+
+                console.log('Bills loaded:', bills.length, 'Total:', totalBilling);
+                document.getElementById('totalBills').textContent = 'PKR ' + totalBilling.toFixed(2);
+                document.getElementById('paidBills').textContent = 'PKR ' + paidBilling.toFixed(2);
+                document.getElementById('pendingBills').textContent = 'PKR ' + pendingBilling.toFixed(2);
+
+                // Inventory Stats
+                const inventory = JSON.parse(localStorage.getItem('inventory')) || getDefaultInventory();
+                const lowStock = inventory.filter(i => i.quantity > 0 && i.quantity <= i.minStock).length;
+                const outOfStock = inventory.filter(i => i.quantity === 0).length;
+
+                console.log('Inventory loaded:', inventory.length);
+                document.getElementById('totalItems').textContent = inventory.length;
+                document.getElementById('lowStockItems').textContent = lowStock;
+                document.getElementById('outOfStockItems').textContent = outOfStock;
+
+                // Top Doctors
+                const doctorStats = {};
+                appointments.forEach(apt => {
+                    if (!doctorStats[apt.doctorName]) {
+                        doctorStats[apt.doctorName] = { total: 0, completed: 0 };
+                    }
+                    doctorStats[apt.doctorName].total++;
+                    if (apt.status === 'Completed') doctorStats[apt.doctorName].completed++;
+                });
+
+                const topDoctors = Object.entries(doctorStats)
+                    .map(([name, stats]) => ({
+                        name,
+                        appointments: stats.total,
+                        completionRate: stats.total > 0 ? ((stats.completed / stats.total) * 100).toFixed(1) : 0
+                    }))
+                    .sort((a, b) => b.appointments - a.appointments)
+                    .slice(0, 5);
+
+                console.log('Top doctors:', topDoctors.length);
+                const tbody = document.getElementById('topDoctorsBody');
+                if (topDoctors.length === 0) {
+                    tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted py-4">No data available</td></tr>';
+                } else {
+                    tbody.innerHTML = topDoctors.map(d => `
+                        <tr>
+                            <td>${d.name}</td>
+                            <td>${d.appointments}</td>
+                            <td><span class="badge bg-success">${d.completionRate}%</span></td>
+                        </tr>
+                    `).join('');
+                }
+                console.log('Reports generated successfully');
+            } catch (error) {
+                console.error('Error generating reports:', error);
+                alert('Error generating reports: ' + error.message);
+            }
+        }
+
+        function exportToCSV() {
+            const patients = JSON.parse(localStorage.getItem('patients')) || getDefaultPatients();
+            const appointments = JSON.parse(localStorage.getItem('appointments')) || getDefaultAppointments();
+            const bills = JSON.parse(localStorage.getItem('bills')) || getDefaultBills();
+
+            let csv = 'ASTMIKA HOSPITAL - SYSTEM REPORT\n\n';
+            csv += `Generated: ${new Date().toLocaleString()}\n`;
+            csv += `Period: ${document.getElementById('startDate').value} to ${document.getElementById('endDate').value}\n\n`;
+
+            csv += 'PATIENTS SUMMARY\n';
+            csv += `Total Patients: ${patients.length}\n`;
+            csv += `Active: ${patients.filter(p => p.status !== 'Discharged').length}\n`;
+            csv += `Discharged: ${patients.filter(p => p.status === 'Discharged').length}\n\n`;
+
+            csv += 'APPOINTMENTS SUMMARY\n';
+            csv += `Total: ${appointments.length}\n`;
+            csv += `Completed: ${appointments.filter(a => a.status === 'Completed').length}\n`;
+            csv += `Pending: ${appointments.filter(a => a.status === 'Pending').length}\n\n`;
+
+            csv += 'BILLING SUMMARY\n';
+            csv += `Total Billing: PKR ${bills.reduce((sum, b) => sum + (b.totalAmount || b.total || 0), 0).toFixed(2)}\n`;
+            csv += `Paid: PKR ${bills.filter(b => b.paymentStatus === 'Paid' || b.status === 'Paid').reduce((sum, b) => sum + (b.totalAmount || b.total || 0), 0).toFixed(2)}\n\n`;
+
+            const link = document.createElement('a');
+            link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+            link.download = `ASTMIKA_Report_${new Date().getTime()}.csv`;
+            link.click();
+        }
+
+        function toggleSubmenu(element) {
+            element.parentElement.classList.toggle('expanded');
+            const submenu = element.parentElement.querySelector('.nav-submenu');
+            if (submenu) submenu.classList.toggle('show');
+        }
+
+        function toggleUserDropdown() {
+            alert('User Profile');
+        }
+
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout?')) {
+                logout();
+            }
+        }
+    </script>
+        <script src="js/hospital-name.js"></script>
+    <script src="js/module-settings.js"></script>
+</body>
+</html>

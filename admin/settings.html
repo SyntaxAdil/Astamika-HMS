@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTMIKA Admin - Settings</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin-style.css">
+    <style>
+        .settings-section {
+            animation: fadeIn 0.3s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        /* Page headers */
+        .page-container h2 {
+            color: #f1f5f9 !important;
+            font-weight: 700;
+            margin-bottom: 2rem !important;
+        }
+        
+        /* Card content text - Override Bootstrap */
+        .card-body p,
+        .card-body small,
+        .card-body span,
+        .card-body li {
+            color: #cbd5e1 !important;
+        }
+        
+        .card-body h4,
+        .card-body h5,
+        .card-body h6 {
+            color: #f1f5f9 !important;
+        }
+        
+        /* Form labels override Bootstrap */
+        .form-label {
+            color: #f1f5f9 !important;
+            font-weight: 600;
+        }
+        
+        /* Input fields - ensure text is visible */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="time"],
+        textarea,
+        select {
+            color: #f1f5f9 !important;
+            background-color: rgba(15, 23, 42, 0.8) !important;
+            border-color: rgba(148, 163, 184, 0.3) !important;
+        }
+        
+        /* All paragraph text */
+        p {
+            color: #cbd5e1 !important;
+        }
+        
+        /* All strong text */
+        strong, b, .text-bold {
+            color: #f1f5f9 !important;
+        }
+        
+        /* Lists */
+        ul li,
+        ol li {
+            color: #cbd5e1 !important;
+        }
+        
+        /* Links */
+        a {
+            color: #3b82f6 !important;
+        }
+        
+        a:hover {
+            color: #60a5fa !important;
+        }
+        
+        /* Text muted */
+        .text-muted,
+        small {
+            color: #94a3b8 !important;
+        }
+        
+        /* Settings menu */
+        .list-group-item {
+            background-color: rgba(15, 23, 42, 0.6) !important;
+            color: #cbd5e1 !important;
+            border-color: rgba(148, 163, 184, 0.2) !important;
+        }
+        
+        .list-group-item.active {
+            background-color: #3b82f6 !important;
+            color: #f1f5f9 !important;
+            border-color: #3b82f6 !important;
+        }
+        
+        /* Alert text override */
+        .alert p,
+        .alert small,
+        .alert span {
+            color: inherit !important;
+        }
+        
+        /* Badges */
+        .badge {
+            color: #f1f5f9 !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-hospital-user"></i>
+                    <span class="sidebar-logo-text">ASTMIKA</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="nav-link-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users"></i>
+                        <span class="nav-link-text">Patients</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="patients.html" class="nav-link">View All</a></li>
+                        <li><a href="patient-add.html" class="nav-link">Add Patient</a></li>
+                        <li><a href="patient-discharge.html" class="nav-link">Discharge</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-stethoscope"></i>
+                        <span class="nav-link-text">Doctors</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="doctors.html" class="nav-link">View All</a></li>
+                        <li><a href="doctor-schedule.html" class="nav-link">Schedule</a></li>
+                        <li><a href="doctor-availability.html" class="nav-link">Availability</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-calendar"></i>
+                        <span class="nav-link-text">Appointments</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="appointments.html" class="nav-link">View All</a></li>
+                        <li><a href="appointment-calendar.html" class="nav-link">Calendar</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-receipt"></i>
+                        <span class="nav-link-text">Billing</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="bills.html" class="nav-link">View Bills</a></li>
+                        <li><a href="billing-create.html" class="nav-link">Create Bill</a></li>
+                        <li><a href="billing-history.html" class="nav-link">History</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-box"></i>
+                        <span class="nav-link-text">Inventory</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="inventory-list.html" class="nav-link">Items</a></li>
+                        <li><a href="inventory-add.html" class="nav-link">Add Item</a></li>
+                        <li><a href="inventory-transfer.html" class="nav-link">Transfer</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-file-alt"></i>
+                        <span class="nav-link-text">Reports</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu show">
+                        <li><a href="reports.html" class="nav-link">View Reports</a></li>
+                        <li><a href="settings.html" class="nav-link">Settings</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logoutUser(); return false;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-link-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <nav class="navbar-admin">
+                <div class="navbar-right">
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-info">
+                            <p class="mb-0" id="userName">Admin User</p>
+                            <small id="userRole" class="text-muted">Administrator</small>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="page-container">
+                <h2 class="mb-4">System Settings</h2>
+
+                <div class="row">
+                    <div class="col-lg-3">
+                        <div class="list-group" id="settingsMenu">
+                            <a href="#general" class="list-group-item list-group-item-action active" data-bs-toggle="list">
+                                <i class="fas fa-cog"></i> General Settings
+                            </a>
+                            <a href="#modules" class="list-group-item list-group-item-action" data-bs-toggle="list">
+                                <i class="fas fa-cube"></i> Module Names
+                            </a>
+                            <a href="#account" class="list-group-item list-group-item-action" data-bs-toggle="list">
+                                <i class="fas fa-user"></i> Account Settings
+                            </a>
+                            <a href="#notifications" class="list-group-item list-group-item-action" data-bs-toggle="list">
+                                <i class="fas fa-bell"></i> Notifications
+                            </a>
+                            <a href="#backup" class="list-group-item list-group-item-action" data-bs-toggle="list">
+                                <i class="fas fa-database"></i> Backup & Data
+                            </a>
+                            <a href="#about" class="list-group-item list-group-item-action" data-bs-toggle="list">
+                                <i class="fas fa-info-circle"></i> About System
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-9">
+                        <!-- General Settings -->
+                        <div class="card mb-4 settings-section" id="general">
+                            <div class="card-header" style="background: #0f766e; color: white;">
+                                <h5 class="mb-0"><i class="fas fa-cog"></i> General Settings</h5>
+                            </div>
+                            <div class="card-body">
+                                <form onsubmit="saveGeneralSettings(event)">
+                                    <div class="mb-3">
+                                        <label class="form-label">Hospital Name</label>
+                                        <input type="text" class="form-control" id="hospitalName" value="ASTMIKA Hospital" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Hospital Address</label>
+                                        <textarea class="form-control" id="hospitalAddress" rows="2" placeholder="Enter hospital address..."></textarea>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Phone Number</label>
+                                                <input type="tel" class="form-control" id="hospitalPhone" placeholder="+880-1XXX-XXXXXX">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Email Address</label>
+                                                <input type="email" class="form-control" id="hospitalEmail" placeholder="info@astamika.com">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Working Hours (Start)</label>
+                                                <input type="time" class="form-control" id="workingHoursStart" value="09:00">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Working Hours (End)</label>
+                                                <input type="time" class="form-control" id="workingHoursEnd" value="17:00">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Default Currency</label>
+                                        <select class="form-select" id="currency">
+                                            <option value="BDT" selected>BDT (Bangladeshi Taka)</option>
+                                            <option value="USD">USD (US Dollar)</option>
+                                            <option value="EUR">EUR (Euro)</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Save Settings
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Module Names Settings -->
+                        <div class="card mb-4 settings-section" id="modules" style="display: none;">
+                            <div class="card-header" style="background: #0f766e; color: white;">
+                                <h5 class="mb-0"><i class="fas fa-cube"></i> Customize Module Names</h5>
+                            </div>
+                            <div class="card-body">
+                                <p class="text-muted mb-4">Customize the names of modules displayed in the sidebar and throughout the admin panel. Changes will appear immediately across all pages.</p>
+                                
+                                <!-- Hospital Name Setting -->
+                                <div class="row mb-4">
+                                    <div class="col-md-6">
+                                        <div class="mb-3">
+                                            <label class="form-label"><strong>Hospital/Clinic Name</strong></label>
+                                            <input type="text" class="form-control" id="hospitalName" value="ASTMIKA" required>
+                                            <small class="text-muted">This name will appear everywhere - sidebar, navbar, page title, and throughout the website</small>
+                                        </div>
+                                    </div>
+                                </div>
+                                <hr>
+                                
+                                <form onsubmit="saveModuleNames(event)">
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Patients Module Name</label>
+                                                <input type="text" class="form-control" id="modulePatientsName" value="Patients" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Doctors Module Name</label>
+                                                <input type="text" class="form-control" id="moduleDoctorsName" value="Doctors" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Staff Module Name</label>
+                                                <input type="text" class="form-control" id="moduleStaffName" value="Staff" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Appointments Module Name</label>
+                                                <input type="text" class="form-control" id="moduleAppointmentsName" value="Appointments" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Billing Module Name</label>
+                                                <input type="text" class="form-control" id="moduleBillingName" value="Billing" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Inventory Module Name</label>
+                                                <input type="text" class="form-control" id="moduleInventoryName" value="Inventory" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="alert alert-info">
+                                        <i class="fas fa-info-circle"></i> <strong>Tip:</strong> Module name changes will automatically update in the sidebar and all admin pages.
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Save Module Names
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Account Settings -->
+                        <div class="card mb-4 settings-section" id="account" style="display: none;">
+                            <div class="card-header" style="background: #0f766e; color: white;">
+                                <h5 class="mb-0"><i class="fas fa-user"></i> Account Settings</h5>
+                            </div>
+                            <div class="card-body">
+                                <form onsubmit="saveAccountSettings(event)">
+                                    <div class="mb-3">
+                                        <label class="form-label">Full Name</label>
+                                        <input type="text" class="form-control" id="accountName" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Email Address</label>
+                                        <input type="email" class="form-control" id="accountEmail" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label">Current Password</label>
+                                        <input type="password" class="form-control" id="currentPassword" required>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">New Password</label>
+                                                <input type="password" class="form-control" id="newPassword">
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <div class="mb-3">
+                                                <label class="form-label">Confirm Password</label>
+                                                <input type="password" class="form-control" id="confirmPassword">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Update Account
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+
+                        <!-- Notifications -->
+                        <div class="card mb-4 settings-section" id="notifications" style="display: none;">
+                            <div class="card-header" style="background: #0f766e; color: white;">
+                                <h5 class="mb-0"><i class="fas fa-bell"></i> Notification Settings</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="emailNotifications" checked>
+                                    <label class="form-check-label" for="emailNotifications">
+                                        Email Notifications for Appointments
+                                    </label>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="smsNotifications" checked>
+                                    <label class="form-check-label" for="smsNotifications">
+                                        SMS Notifications for Billing
+                                    </label>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="lowStockAlerts" checked>
+                                    <label class="form-check-label" for="lowStockAlerts">
+                                        Low Stock Inventory Alerts
+                                    </label>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="systemUpdates" checked>
+                                    <label class="form-check-label" for="systemUpdates">
+                                        System Update Notifications
+                                    </label>
+                                </div>
+                                <button class="btn btn-primary" onclick="saveNotifications()">
+                                    <i class="fas fa-save"></i> Save Preferences
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Backup & Data -->
+                        <div class="card mb-4 settings-section" id="backup" style="display: none;">
+                            <div class="card-header" style="background: #0f766e; color: white;">
+                                <h5 class="mb-0"><i class="fas fa-database"></i> Backup & Data Management</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="alert alert-info">
+                                    <i class="fas fa-info-circle"></i> Last Backup: <strong id="lastBackup">Never</strong>
+                                </div>
+                                <h6 class="mb-3">Database Backup</h6>
+                                <p class="text-muted">Backup all patient, appointment, billing and inventory data to a JSON file.</p>
+                                <button class="btn btn-success mb-4" onclick="backupDatabase()">
+                                    <i class="fas fa-download"></i> Backup Now
+                                </button>
+
+                                <hr>
+
+                                <h6 class="mb-3">Restore from Backup</h6>
+                                <p class="text-muted">Upload a previously saved backup file to restore data.</p>
+                                <div class="input-group mb-3">
+                                    <input type="file" class="form-control" id="backupFile" accept=".json">
+                                    <button class="btn btn-warning" onclick="restoreDatabase()">
+                                        <i class="fas fa-upload"></i> Restore
+                                    </button>
+                                </div>
+
+                                <hr>
+
+                                <h6 class="mb-3 text-danger">Danger Zone</h6>
+                                <p class="text-muted">Clear all data from the system. <strong>This action cannot be undone!</strong></p>
+                                <button class="btn btn-danger" onclick="clearAllData()">
+                                    <i class="fas fa-trash"></i> Clear All Data
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- About System -->
+                        <div class="card mb-4 settings-section" id="about" style="display: none;">
+                            <div class="card-header" style="background: #0f766e; color: white;">
+                                <h5 class="mb-0"><i class="fas fa-info-circle"></i> About System</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <p><strong>System Name:</strong> ASTMIKA Hospital Management System</p>
+                                        <p><strong>Version:</strong> 1.0.0</p>
+                                        <p><strong>Build Date:</strong> 2024</p>
+                                        <p><strong>Status:</strong> <span class="badge bg-success">Active</span></p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p><strong>Database:</strong> Browser Local Storage</p>
+                                        <p><strong>Data Persistence:</strong> <span class="badge bg-info">Local</span></p>
+                                        <p><strong>Users:</strong> Role-based (Admin, Doctor, Receptionist)</p>
+                                    </div>
+                                </div>
+                                <hr>
+                                <h6>Features Included:</h6>
+                                <ul>
+                                    <li>Patient Management System</li>
+                                    <li>Doctor Management & Scheduling</li>
+                                    <li>Appointment Booking & Tracking</li>
+                                    <li>Billing & Invoice Generation</li>
+                                    <li>Inventory Management</li>
+                                    <li>System Reports & Analytics</li>
+                                    <li>Role-based Access Control</li>
+                                    <li>Data Backup & Restore</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = requireAuth();
+            if (!user) return;
+            updateUserInfo(user);
+            document.getElementById('accountName').value = user.fullName;
+            document.getElementById('accountEmail').value = user.email;
+            loadSettings();
+            loadAndApplyHospitalName();
+            updateLastBackup();
+
+            // Settings menu toggle - optimized version
+            const settingsSections = {
+                'general': document.getElementById('general'),
+                'modules': document.getElementById('modules'),
+                'account': document.getElementById('account'),
+                'notifications': document.getElementById('notifications'),
+                'backup': document.getElementById('backup'),
+                'about': document.getElementById('about')
+            };
+            
+            // Hide all sections except general initially
+            Object.keys(settingsSections).forEach(key => {
+                if (key !== 'general' && settingsSections[key]) {
+                    settingsSections[key].style.display = 'none';
+                }
+            });
+            
+            document.querySelectorAll('#settingsMenu a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('href').slice(1);
+                    
+                    // Hide all sections
+                    Object.values(settingsSections).forEach(section => {
+                        if (section) {
+                            section.style.display = 'none';
+                        }
+                    });
+                    
+                    // Show selected section
+                    if (settingsSections[target]) {
+                        settingsSections[target].style.display = 'block';
+                        // Add small delay before scroll to ensure display is applied
+                        setTimeout(() => {
+                            settingsSections[target].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }, 10);
+                    }
+                    
+                    // Update active menu item
+                    document.querySelectorAll('#settingsMenu a').forEach(a => a.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+        });
+
+        function loadSettings() {
+            // Load general settings and module names from database
+            loadGeneralSettings();
+            loadModuleNamesForSettings();
+        }
+        
+        function loadGeneralSettings() {
+            // Load from localStorage as fallback
+            const settings = JSON.parse(localStorage.getItem('hospitalSettings')) || {};
+            const notifications = JSON.parse(localStorage.getItem('notificationSettings')) || {};
+            
+            document.getElementById('hospitalName').value = settings.name || 'ASTAMIKA Hospital';
+            document.getElementById('hospitalAddress').value = settings.address || '';
+            document.getElementById('hospitalPhone').value = settings.phone || '';
+            document.getElementById('hospitalEmail').value = settings.email || '';
+            document.getElementById('workingHoursStart').value = settings.workingHoursStart || '09:00';
+            document.getElementById('workingHoursEnd').value = settings.workingHoursEnd || '17:00';
+            document.getElementById('currency').value = settings.currency || 'BDT';
+            
+            if (document.getElementById('emailNotifications')) {
+                document.getElementById('emailNotifications').checked = notifications.email !== false;
+            }
+            if (document.getElementById('smsNotifications')) {
+                document.getElementById('smsNotifications').checked = notifications.sms !== false;
+            }
+            if (document.getElementById('lowStockAlerts')) {
+                document.getElementById('lowStockAlerts').checked = notifications.inventory !== false;
+            }
+            if (document.getElementById('systemUpdates')) {
+                document.getElementById('systemUpdates').checked = notifications.updates !== false;
+            }
+        }
+        
+        /**
+         * Load module names from settings or localStorage
+         */
+        async function loadModuleNamesForSettings() {
+            try {
+                // Try to load from backend API
+                const response = await fetch('../backend/api/settings.php?action=list&category=modules');
+                const result = await response.json();
+                
+                if (result.data) {
+                    document.getElementById('modulePatientsName').value = result.data['module_patients_name'] || 'Patients';
+                    document.getElementById('moduleDoctorsName').value = result.data['module_doctors_name'] || 'Doctors';
+                    document.getElementById('moduleStaffName').value = result.data['module_staff_name'] || 'Staff';
+                    document.getElementById('moduleAppointmentsName').value = result.data['module_appointments_name'] || 'Appointments';
+                    document.getElementById('moduleBillingName').value = result.data['module_billing_name'] || 'Billing';
+                    document.getElementById('moduleInventoryName').value = result.data['module_inventory_name'] || 'Inventory';
+                    return;
+                }
+            } catch (error) {
+                console.warn('Could not load module names from database:', error);
+            }
+            
+            // Fallback to defaults or localStorage
+            const moduleSettings = JSON.parse(localStorage.getItem('moduleSettings')) || {};
+            document.getElementById('modulePatientsName').value = moduleSettings.patients || 'Patients';
+            document.getElementById('moduleDoctorsName').value = moduleSettings.doctors || 'Doctors';
+            document.getElementById('moduleStaffName').value = moduleSettings.staff || 'Staff';
+            document.getElementById('moduleAppointmentsName').value = moduleSettings.appointments || 'Appointments';
+            document.getElementById('moduleBillingName').value = moduleSettings.billing || 'Billing';
+            document.getElementById('moduleInventoryName').value = moduleSettings.inventory || 'Inventory';
+        }
+
+        function saveGeneralSettings(event) {
+            event.preventDefault();
+            const hospitalName = document.getElementById('hospitalName').value;
+            const hospitalAddress = document.getElementById('hospitalAddress').value;
+            const hospitalPhone = document.getElementById('hospitalPhone').value;
+            const hospitalEmail = document.getElementById('hospitalEmail').value;
+            const workingHoursStart = document.getElementById('workingHoursStart').value;
+            const workingHoursEnd = document.getElementById('workingHoursEnd').value;
+            const currency = document.getElementById('currency').value;
+            
+            const settings = {
+                name: hospitalName,
+                address: hospitalAddress,
+                phone: hospitalPhone,
+                email: hospitalEmail,
+                workingHoursStart: workingHoursStart,
+                workingHoursEnd: workingHoursEnd,
+                currency: currency
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('hospitalSettings', JSON.stringify(settings));
+            
+            // Update sidebar hospital name on this page
+            const sidebarLogoText = document.querySelector('.sidebar-logo-text');
+            if (sidebarLogoText) {
+                sidebarLogoText.textContent = hospitalName;
+            }
+            
+            // Dispatch event so other pages can update their sidebars
+            try {
+                const hospitalNameEvent = new CustomEvent('hospitalNameChanged', {
+                    detail: { hospitalName: hospitalName }
+                });
+                window.dispatchEvent(hospitalNameEvent);
+            } catch (e) {
+                console.error('Error dispatching event:', e);
+            }
+            
+            alert('✓ General Settings saved successfully!');
+        }
+
+        function saveAccountSettings(event) {
+            event.preventDefault();
+            const currentPass = document.getElementById('currentPassword').value;
+            const user = JSON.parse(localStorage.getItem('currentUser')) || {};
+            
+            if (currentPass !== user.password) {
+                alert('Current password is incorrect!');
+                return;
+            }
+
+            const newPass = document.getElementById('newPassword').value;
+            const confirmPass = document.getElementById('confirmPassword').value;
+
+            if (newPass && newPass !== confirmPass) {
+                alert('Passwords do not match!');
+                return;
+            }
+
+            user.fullName = document.getElementById('accountName').value;
+            user.email = document.getElementById('accountEmail').value;
+            if (newPass) user.password = newPass;
+
+            localStorage.setItem('currentUser', JSON.stringify(user));
+            alert('Account updated successfully!');
+        }
+
+        function saveNotifications() {
+            const notifications = {
+                email: document.getElementById('emailNotifications').checked,
+                sms: document.getElementById('smsNotifications').checked,
+                inventory: document.getElementById('lowStockAlerts').checked,
+                updates: document.getElementById('systemUpdates').checked
+            };
+            
+            // Save to localStorage
+            localStorage.setItem('notificationSettings', JSON.stringify(notifications));
+            
+            alert('✓ Notification preferences saved!');
+        }
+
+        function backupDatabase() {
+            const backup = {
+                timestamp: new Date().toISOString(),
+                data: {
+                    patients: JSON.parse(localStorage.getItem('patients')) || [],
+                    doctors: JSON.parse(localStorage.getItem('doctors')) || [],
+                    appointments: JSON.parse(localStorage.getItem('appointments')) || [],
+                    bills: JSON.parse(localStorage.getItem('bills')) || [],
+                    inventory: JSON.parse(localStorage.getItem('inventory')) || [],
+                    schedules: JSON.parse(localStorage.getItem('schedules')) || [],
+                    transfers: JSON.parse(localStorage.getItem('transfers')) || []
+                }
+            };
+
+            const link = document.createElement('a');
+            link.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(backup, null, 2));
+            link.download = `ASTMIKA_Backup_${new Date().getTime()}.json`;
+            link.click();
+
+            localStorage.setItem('lastBackup', new Date().toISOString());
+            updateLastBackup();
+            alert('Backup created successfully!');
+        }
+
+        function restoreDatabase() {
+            const file = document.getElementById('backupFile').files[0];
+            if (!file) {
+                alert('Please select a backup file');
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const backup = JSON.parse(e.target.result);
+                    localStorage.setItem('patients', JSON.stringify(backup.data.patients || []));
+                    localStorage.setItem('doctors', JSON.stringify(backup.data.doctors || []));
+                    localStorage.setItem('appointments', JSON.stringify(backup.data.appointments || []));
+                    localStorage.setItem('bills', JSON.stringify(backup.data.bills || []));
+                    localStorage.setItem('inventory', JSON.stringify(backup.data.inventory || []));
+                    localStorage.setItem('schedules', JSON.stringify(backup.data.schedules || []));
+                    localStorage.setItem('transfers', JSON.stringify(backup.data.transfers || []));
+                    localStorage.setItem('lastBackup', new Date().toISOString());
+                    updateLastBackup();
+                    alert('Database restored successfully!');
+                } catch (error) {
+                    alert('Error restoring backup: ' + error.message);
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function clearAllData() {
+            if (confirm('Are you absolutely sure? This will DELETE ALL DATA and cannot be undone!')) {
+                if (confirm('This is your last chance. All patient, appointment, billing and inventory data will be permanently deleted. Continue?')) {
+                    localStorage.clear();
+                    alert('All data has been cleared!');
+                    window.location.href = 'login.html';
+                }
+            }
+        }
+
+        function updateLastBackup() {
+            const lastBackup = localStorage.getItem('lastBackup');
+            if (lastBackup) {
+                document.getElementById('lastBackup').textContent = new Date(lastBackup).toLocaleString();
+            }
+        }
+
+        function toggleSubmenu(element) {
+            element.parentElement.classList.toggle('expanded');
+            const submenu = element.parentElement.querySelector('.nav-submenu');
+            if (submenu) submenu.classList.toggle('show');
+        }
+
+        function toggleUserDropdown() {
+            alert('User Profile');
+        }
+
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout?')) {
+                logout();
+            }
+        }
+
+        // Function to load hospital name from settings and apply to sidebar
+        function loadAndApplyHospitalName() {
+            try {
+                const settings = JSON.parse(localStorage.getItem('hospitalSettings')) || {};
+                const hospitalName = settings.name || 'ASTMIKA';
+                
+                const sidebarLogoText = document.querySelector('.sidebar-logo-text');
+                if (sidebarLogoText) {
+                    sidebarLogoText.textContent = hospitalName;
+                }
+            } catch (e) {
+                // Silent fail - use default name
+            }
+        }
+
+        // ======================= MODULE NAMES MANAGEMENT =======================
+
+        /**
+         * Load module names from settings
+         */
+        async function loadModuleNamesForSettings() {
+            try {
+                const response = await fetch('../backend/api/settings.php?action=list&category=modules');
+                const result = await response.json();
+                
+                if (result.status === 'success' && result.data) {
+                    document.getElementById('modulePatientsName').value = result.data['module_patients_name'] || 'Patients';
+                    document.getElementById('moduleDoctorsName').value = result.data['module_doctors_name'] || 'Doctors';
+                    document.getElementById('moduleStaffName').value = result.data['module_staff_name'] || 'Staff';
+                    document.getElementById('moduleAppointmentsName').value = result.data['module_appointments_name'] || 'Appointments';
+                    document.getElementById('moduleBillingName').value = result.data['module_billing_name'] || 'Billing';
+                    document.getElementById('moduleInventoryName').value = result.data['module_inventory_name'] || 'Inventory';
+                }
+            } catch (error) {
+                console.warn('Could not load module names:', error);
+            }
+        }
+
+        /**
+         * Save module names to database
+         */
+        async function saveModuleNames(event) {
+            event.preventDefault();
+            
+            // Get the module names
+            const moduleNames = {
+                patients: document.getElementById('modulePatientsName').value,
+                doctors: document.getElementById('moduleDoctorsName').value,
+                staff: document.getElementById('moduleStaffName').value,
+                appointments: document.getElementById('moduleAppointmentsName').value,
+                billing: document.getElementById('moduleBillingName').value,
+                inventory: document.getElementById('moduleInventoryName').value
+            };
+            
+            // Save to localStorage as fallback
+            localStorage.setItem('moduleSettings', JSON.stringify(moduleNames));
+            
+            // Also notify settings changed
+            notifyModuleSettingsChanged();
+            
+            alert('✓ Module names saved successfully! Changes will appear immediately across all pages.');
+        }
+
+        /**
+         * Notify all pages of module settings changes
+         */
+        function notifyModuleSettingsChanged() {
+            localStorage.setItem('moduleSettingsChanged', Date.now().toString());
+            localStorage.removeItem('moduleSettingsChanged');
+            
+            // Trigger event for other tabs
+            window.dispatchEvent(new Event('storage'));
+        }
+
+        /**
+         * Load module names from settings API
+         */
+        async function loadModuleNamesForSettings() {
+            try {
+                const response = await fetch('../backend/api/settings.php?action=list&category=modules');
+                const result = await response.json();
+                
+                if (result.data) {
+                    document.getElementById('modulePatientsName').value = result.data['module_patients_name'] || 'Patients';
+                    document.getElementById('moduleDoctorsName').value = result.data['module_doctors_name'] || 'Doctors';
+                    document.getElementById('moduleStaffName').value = result.data['module_staff_name'] || 'Staff';
+                    document.getElementById('moduleAppointmentsName').value = result.data['module_appointments_name'] || 'Appointments';
+                    document.getElementById('moduleBillingName').value = result.data['module_billing_name'] || 'Billing';
+                    document.getElementById('moduleInventoryName').value = result.data['module_inventory_name'] || 'Inventory';
+                }
+            } catch (error) {
+                console.warn('Could not load module names:', error);
+            }
+            
+            // Load hospital name
+            try {
+                const response = await fetch('../backend/api/settings.php?action=list&category=general');
+                const result = await response.json();
+                
+                if (result.data && result.data.hospital_name) {
+                    document.getElementById('hospitalName').value = result.data.hospital_name;
+                }
+            } catch (error) {
+                console.warn('Could not load hospital name:', error);
+            }
+        }
+
+        /**
+         * Notify all pages of module settings changes
+         */
+        function notifyModuleSettingsChanged() {
+            localStorage.setItem('moduleSettingsChanged', Date.now().toString());
+            localStorage.removeItem('moduleSettingsChanged');
+            
+            // Trigger event for other tabs
+            window.dispatchEvent(new Event('storage'));
+        }
+
+        // Load module names when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            loadModuleNamesForSettings();
+        });
+    </script>
+    <script src="js/hospital-name.js"></script>
+    <script src="js/module-settings.js"></script>
+</body>
+</html>

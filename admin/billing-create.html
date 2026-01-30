@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTMIKA Admin - Create Bill</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin-style.css">
+    <style>
+        *{
+            color: #cacaca !important;
+
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-hospital-user"></i>
+                    <span class="sidebar-logo-text">ASTMIKA</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="nav-link-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users"></i>
+                        <span class="nav-link-text" data-module="patients">Patients</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="patients.html" class="nav-link">View All</a></li>
+                        <li><a href="patient-add.html" class="nav-link">Add Patient</a></li>
+                        <li><a href="patient-discharge.html" class="nav-link">Discharge</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-stethoscope"></i>
+                        <span class="nav-link-text" data-module="doctors">Doctors</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="doctors.html" class="nav-link">View All</a></li>
+                        <li><a href="doctor-schedule.html" class="nav-link">Schedule</a></li>
+                        <li><a href="doctor-availability.html" class="nav-link">Availability</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-calendar"></i>
+                        <span class="nav-link-text" data-module="appointments">Appointments</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="appointments.html" class="nav-link">View All</a></li>
+                        <li><a href="appointment-calendar.html" class="nav-link">Calendar</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-receipt"></i>
+                        <span class="nav-link-text" data-module="billing">Billing</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu show">
+                        <li><a href="bills.html" class="nav-link">View Bills</a></li>
+                        <li><a href="billing-create.html" class="nav-link">Create Bill</a></li>
+                        <li><a href="billing-history.html" class="nav-link">History</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-box"></i>
+                        <span class="nav-link-text" data-module="inventory">Inventory</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="inventory-list.html" class="nav-link">Items</a></li>
+                        <li><a href="inventory-add.html" class="nav-link">Add Item</a></li>
+                        <li><a href="inventory-transfer.html" class="nav-link">Transfer</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="reports.html" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span class="nav-link-text">Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings.html" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span class="nav-link-text">Settings</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logoutUser(); return false;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-link-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <nav class="navbar-admin">
+                <div class="navbar-right">
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-info">
+                            <p class="mb-0" id="userName">Admin User</p>
+                            <small id="userRole" class="text-muted">Administrator</small>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="page-container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Create New Bill</h2>
+                    <a href="bills.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Bills
+                    </a>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header" style="background: #0f766e; color: white;">
+                                <h5 class="mb-0">Bill Details</h5>
+                            </div>
+                            <div class="card-body">
+                                <form onsubmit="createBill(event)">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Patient Name</label>
+                                            <select class="form-select" id="patientName" required onchange="loadPatientDetails()">
+                                                <option value="">Select Patient</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Bill Date</label>
+                                            <input type="date" class="form-control" id="billDate" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Patient Email</label>
+                                            <input type="email" class="form-control" id="patientEmail" readonly>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Phone Number</label>
+                                            <input type="tel" class="form-control" id="patientPhone" readonly>
+                                        </div>
+                                    </div>
+
+                                    <hr class="my-4">
+
+                                    <h5 class="mb-3">Services & Charges</h5>
+                                    <div id="servicesContainer">
+                                        <div class="service-row row mb-3">
+                                            <div class="col-md-6">
+                                                <input type="text" class="form-control" placeholder="Service Description" required>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <input type="number" class="form-control service-amount" placeholder="Amount" step="0.01" required>
+                                            </div>
+                                            <div class="col-md-3">
+                                                <button type="button" class="btn btn-danger btn-sm" onclick="removeService(this)">
+                                                    <i class="fas fa-trash"></i> Remove
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <button type="button" class="btn btn-outline-primary mb-4" onclick="addServiceRow()">
+                                        <i class="fas fa-plus"></i> Add Service
+                                    </button>
+
+                                    <hr class="my-4">
+
+                                    <div class="row">
+                                        <div class="col-md-6 ms-auto">
+                                            <div class="row mb-3">
+                                                <label class="col-sm-6">Subtotal:</label>
+                                                <div class="col-sm-6 text-end">
+                                                    <span id="subtotal">PKR 0.00</span>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <label class="col-sm-6">Discount (%):</label>
+                                                <div class="col-sm-6">
+                                                    <input type="number" class="form-control" id="discountPercent" min="0" max="100" step="0.01" value="0" onchange="calculateTotal()">
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <label class="col-sm-6">Discount Amount:</label>
+                                                <div class="col-sm-6 text-end">
+                                                    <span id="discountAmount">PKR 0.00</span>
+                                                </div>
+                                            </div>
+                                            <div class="row mb-3">
+                                                <label class="col-sm-6"><strong>Total:</strong></label>
+                                                <div class="col-sm-6 text-end">
+                                                    <h5 id="totalAmount" style="color: #0f766e;">PKR 0.00</h5>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <hr class="my-4">
+
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Payment Status</label>
+                                            <select class="form-select" id="paymentStatus" required>
+                                                <option value="Pending">Pending</option>
+                                                <option value="Partial">Partial</option>
+                                                <option value="Paid">Paid</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Payment Method</label>
+                                            <select class="form-select" id="paymentMethod" required>
+                                                <option value="Cash">Cash</option>
+                                                <option value="Card">Card</option>
+                                                <option value="Bank Transfer">Bank Transfer</option>
+                                                <option value="Insurance">Insurance</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Notes</label>
+                                        <textarea class="form-control" id="notes" rows="3" placeholder="Additional notes..."></textarea>
+                                    </div>
+
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-save"></i> Create Bill
+                                        </button>
+                                        <a href="bills.html" class="btn btn-secondary">
+                                            <i class="fas fa-times"></i> Cancel
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="card sticky-top" style="top: 20px;">
+                            <div class="card-header" style="background: #0f766e; color: white;">
+                                <h5 class="mb-0">Bill Summary</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-2">
+                                    <strong>Patient:</strong> <span id="summaryPatient">-</span>
+                                </div>
+                                <div class="mb-2">
+                                    <strong>Bill Date:</strong> <span id="summaryDate">-</span>
+                                </div>
+                                <hr>
+                                <div class="mb-2">
+                                    <strong>Subtotal:</strong> <span id="summarySub" class="float-end">PKR 0.00</span>
+                                </div>
+                                <div class="mb-2">
+                                    <strong>Discount:</strong> <span id="summaryDiscount" class="float-end">PKR 0.00</span>
+                                </div>
+                                <div class="mb-2">
+                                    <strong style="font-size: 18px; color: #0f766e;">Total:</strong> <span id="summaryTotal" class="float-end" style="font-size: 18px; color: #0f766e;">PKR 0.00</span>
+                                </div>
+                                <hr>
+                                <div>
+                                    <strong>Status:</strong> <span id="summaryStatus" class="badge bg-warning">-</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = requireAuth();
+            if (!user) return;
+            updateUserInfo(user);
+            document.getElementById('billDate').valueAsDate = new Date();
+            loadPatients();
+        });
+
+        function loadPatients() {
+            const patients = JSON.parse(localStorage.getItem('patients')) || [];
+            const select = document.getElementById('patientName');
+            select.innerHTML = '<option value="">Select Patient</option>';
+            patients.forEach(p => {
+                const option = document.createElement('option');
+                option.value = JSON.stringify(p);
+                option.textContent = p.name;
+                select.appendChild(option);
+            });
+        }
+
+        function loadPatientDetails() {
+            const select = document.getElementById('patientName');
+            if (select.value) {
+                const patient = JSON.parse(select.value);
+                document.getElementById('patientEmail').value = patient.email || '';
+                document.getElementById('patientPhone').value = patient.phone || '';
+                document.getElementById('summaryPatient').textContent = patient.name;
+            }
+        }
+
+        function addServiceRow() {
+            const container = document.getElementById('servicesContainer');
+            const row = document.createElement('div');
+            row.className = 'service-row row mb-3';
+            row.innerHTML = `
+                <div class="col-md-6">
+                    <input type="text" class="form-control" placeholder="Service Description" required>
+                </div>
+                <div class="col-md-3">
+                    <input type="number" class="form-control service-amount" placeholder="Amount" step="0.01" required onchange="calculateTotal()">
+                </div>
+                <div class="col-md-3">
+                    <button type="button" class="btn btn-danger btn-sm" onclick="removeService(this)">
+                        <i class="fas fa-trash"></i> Remove
+                    </button>
+                </div>
+            `;
+            container.appendChild(row);
+        }
+
+        function removeService(btn) {
+            btn.closest('.service-row').remove();
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const services = document.querySelectorAll('.service-amount');
+            let subtotal = 0;
+            services.forEach(s => {
+                subtotal += parseFloat(s.value) || 0;
+            });
+
+            const discountPercent = parseFloat(document.getElementById('discountPercent').value) || 0;
+            const discountAmount = (subtotal * discountPercent) / 100;
+            const total = subtotal - discountAmount;
+
+            document.getElementById('subtotal').textContent = 'PKR ' + subtotal.toFixed(2);
+            document.getElementById('discountAmount').textContent = 'PKR ' + discountAmount.toFixed(2);
+            document.getElementById('totalAmount').textContent = 'PKR ' + total.toFixed(2);
+
+            document.getElementById('summarySub').textContent = 'PKR ' + subtotal.toFixed(2);
+            document.getElementById('summaryDiscount').textContent = 'PKR ' + discountAmount.toFixed(2);
+            document.getElementById('summaryTotal').textContent = 'PKR ' + total.toFixed(2);
+        }
+
+        function createBill(event) {
+            event.preventDefault();
+
+            const patientName = document.getElementById('patientName').value;
+            if (!patientName) {
+                alert('Please select a patient');
+                return;
+            }
+
+            const patient = JSON.parse(patientName);
+            const billDate = document.getElementById('billDate').value;
+            const services = [];
+            const serviceRows = document.querySelectorAll('.service-row');
+            
+            serviceRows.forEach(row => {
+                const desc = row.querySelector('input[type="text"]').value;
+                const amount = parseFloat(row.querySelector('.service-amount').value);
+                if (desc && amount) {
+                    services.push({ description: desc, amount });
+                }
+            });
+
+            if (services.length === 0) {
+                alert('Please add at least one service');
+                return;
+            }
+
+            const subtotal = services.reduce((sum, s) => sum + s.amount, 0);
+            const discountPercent = parseFloat(document.getElementById('discountPercent').value) || 0;
+            const discountAmount = (subtotal * discountPercent) / 100;
+            const totalAmount = subtotal - discountAmount;
+
+            const bill = {
+                id: Date.now(),
+                billNumber: 'BILL-' + Date.now(),
+                patientName: patient.name,
+                patientEmail: patient.email,
+                patientPhone: patient.phone,
+                billDate,
+                services,
+                subtotal,
+                discountPercent,
+                discountAmount,
+                totalAmount,
+                paymentStatus: document.getElementById('paymentStatus').value,
+                paymentMethod: document.getElementById('paymentMethod').value,
+                notes: document.getElementById('notes').value
+            };
+
+            const bills = JSON.parse(localStorage.getItem('bills')) || [];
+            bills.push(bill);
+            localStorage.setItem('bills', JSON.stringify(bills));
+
+            alert('Bill created successfully!');
+            window.location.href = 'bills.html';
+        }
+
+        function toggleSubmenu(element) {
+            element.parentElement.classList.toggle('expanded');
+            const submenu = element.parentElement.querySelector('.nav-submenu');
+            if (submenu) submenu.classList.toggle('show');
+        }
+
+        function toggleUserDropdown() {
+            alert('User Profile');
+        }
+
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout?')) {
+                logout();
+            }
+        }
+    </script>
+        <script src="js/hospital-name.js"></script>
+    <script src="js/module-settings.js"></script>
+</body>
+</html>

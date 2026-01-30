@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTMIKA Admin - Patient Discharge</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin-style.css">
+</head>
+<body>
+    <div class="admin-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-hospital-user"></i>
+                    <span class="sidebar-logo-text">ASTMIKA</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="nav-link-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users"></i>
+                        <span class="nav-link-text" data-module="patients">Patients</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu show">
+                        <li><a href="patients.html" class="nav-link">View All</a></li>
+                        <li><a href="patient-add.html" class="nav-link">Add Patient</a></li>
+                        <li><a href="patient-discharge.html" class="nav-link">Discharge</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-stethoscope"></i>
+                        <span class="nav-link-text" data-module="doctors">Doctors</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="doctors.html" class="nav-link">View All</a></li>
+                        <li><a href="doctor-schedule.html" class="nav-link">Schedule</a></li>
+                        <li><a href="doctor-availability.html" class="nav-link">Availability</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-calendar"></i>
+                        <span class="nav-link-text" data-module="appointments">Appointments</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="appointments.html" class="nav-link">View All</a></li>
+                        <li><a href="appointment-calendar.html" class="nav-link">Calendar</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-receipt"></i>
+                        <span class="nav-link-text" data-module="billing">Billing</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="bills.html" class="nav-link">View Bills</a></li>
+                        <li><a href="billing-create.html" class="nav-link">Create Bill</a></li>
+                        <li><a href="billing-history.html" class="nav-link">History</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logoutUser(); return false;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-link-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <nav class="navbar-admin">
+                <div class="navbar-right">
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-info">
+                            <p class="mb-0" id="userName">Admin User</p>
+                            <small id="userRole" class="text-muted">Administrator</small>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="page-container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Patient Discharge</h2>
+                    <a href="patients.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back
+                    </a>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Discharge Patients</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Patient ID</th>
+                                    <th>Name</th>
+                                    <th>Status</th>
+                                    <th>Admission Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dischargeTableBody">
+                                <!-- Loaded from JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Discharge Modal -->
+                <div class="modal fade" id="dischargeModal" tabindex="-1">
+                    <div class="modal-dialog">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title">Discharge Patient</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body">
+                                <form id="dischargeForm">
+                                    <div class="mb-3">
+                                        <label class="form-label">Patient</label>
+                                        <input type="text" class="form-control" id="dischargePatient" readonly>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="dischargeDate" class="form-label">Discharge Date</label>
+                                        <input type="date" class="form-control" id="dischargeDate" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="dischargeNotes" class="form-label">Discharge Notes</label>
+                                        <textarea class="form-control" id="dischargeNotes" rows="3"></textarea>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                <button type="button" class="btn btn-danger" onclick="confirmDischarge()">Discharge Patient</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        let selectedPatientForDischarge = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = requireAuth();
+            if (!user) return;
+            updateUserInfo(user);
+            loadDischargePatients();
+        });
+
+        function loadDischargePatients() {
+            // Load from API (database is source of truth)
+            const authToken = localStorage.getItem('authToken');
+            
+            console.log('📋 Loading active patients for discharge...');
+            
+            fetch('http://localhost/Astamika/backend/api/patients.php?action=list', {
+                method: 'GET',
+                headers: {
+                    'Authorization': `Bearer ${authToken}`,
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('API Error: ' + response.status);
+                return response.json();
+            })
+            .then(data => {
+                if (data.success && Array.isArray(data.data)) {
+                    console.log('✅ Loaded ' + data.data.length + ' patients from DATABASE');
+                    
+                    // Format and filter active patients
+                    const activePatients = data.data
+                        .filter(p => p.status === 'active' || p.status === 'Active')
+                        .map(p => ({
+                            id: p.id,
+                            name: `${p.first_name} ${p.last_name}`.trim(),
+                            first_name: p.first_name,
+                            last_name: p.last_name,
+                            status: p.status,
+                            date: new Date().toLocaleDateString()
+                        }));
+                    
+                    renderDischargeTable(activePatients);
+                } else {
+                    console.error('❌ Invalid API response:', data);
+                    renderDischargeTable([]);
+                }
+            })
+            .catch(error => {
+                console.error('❌ Failed to load patients:', error);
+                // Fallback to localStorage
+                const patients = JSON.parse(localStorage.getItem('patients')) || [];
+                const activePatients = patients.filter(p => p.status === 'active' || p.status === 'Active');
+                renderDischargeTable(activePatients);
+            });
+        }
+
+        function renderDischargeTable(patients) {
+            const tbody = document.getElementById('dischargeTableBody');
+            tbody.innerHTML = patients.map(p => `
+                <tr>
+                    <td><strong>${p.id}</strong></td>
+                    <td>${p.name}</td>
+                    <td><span class="badge bg-success">Active</span></td>
+                    <td>${p.date}</td>
+                    <td>
+                        <button class="btn btn-sm btn-danger" onclick="openDischargeModal('${p.id}', '${p.name}')">
+                            <i class="fas fa-sign-out-alt"></i> Discharge
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function openDischargeModal(patientId, patientName) {
+            selectedPatientForDischarge = patientId;
+            document.getElementById('dischargePatient').value = patientName;
+            document.getElementById('dischargeDate').valueAsDate = new Date();
+            new bootstrap.Modal(document.getElementById('dischargeModal')).show();
+        }
+
+        function confirmDischarge() {
+            const authToken = localStorage.getItem('authToken');
+            const dischargeDate = document.getElementById('dischargeDate').value;
+            const dischargeNotes = document.getElementById('dischargeNotes').value;
+            
+            if (!selectedPatientForDischarge) {
+                alert('❌ No patient selected!');
+                return;
+            }
+
+            console.log('🔄 Discharging patient ID:', selectedPatientForDischarge);
+            
+            // Use the discharge action in the API
+            fetch('http://localhost/Astamika/backend/api/patients.php?action=discharge', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${authToken}`
+                },
+                body: JSON.stringify({
+                    patient_id: selectedPatientForDischarge,
+                    discharge_date: dischargeDate,
+                    discharge_notes: dischargeNotes
+                })
+            })
+            .then(response => {
+                console.log('📨 API Response Status:', response.status);
+                if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
+                return response.text().then(text => {
+                    if (!text) throw new Error('Empty response from API');
+                    try {
+                        return JSON.parse(text);
+                    } catch (e) {
+                        console.error('❌ JSON Parse Error:', e.message);
+                        throw new Error('Invalid JSON response');
+                    }
+                });
+            })
+            .then(data => {
+                console.log('📥 API Response:', data);
+                
+                if (data.success) {
+                    console.log('✅ Patient discharged successfully!');
+                    alert('✅ Patient discharged successfully!');
+                    bootstrap.Modal.getInstance(document.getElementById('dischargeModal')).hide();
+                    loadDischargePatients(); // Reload list
+                    selectedPatientForDischarge = null;
+                } else {
+                    console.error('❌ Discharge failed:', data.message);
+                    alert('❌ Error: ' + (data.message || 'Failed to discharge patient'));
+                }
+            })
+            .catch(error => {
+                console.error('❌ Fetch Error:', error);
+                alert('❌ Error discharging patient: ' + error.message);
+            });
+        }
+
+        function toggleUserDropdown() {
+            alert('User Profile');
+        }
+
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout?')) {
+                logout();
+            }
+        }
+
+        function toggleSubmenu(element) {
+            element.parentElement.classList.toggle('expanded');
+            const submenu = element.parentElement.querySelector('.nav-submenu');
+            if (submenu) submenu.classList.toggle('show');
+        }
+    </script>
+        <script src="js/hospital-name.js"></script>
+    <script src="js/module-settings.js"></script>
+</body>
+</html>

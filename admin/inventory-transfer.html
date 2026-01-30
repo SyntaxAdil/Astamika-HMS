@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTMIKA Admin - Stock Transfer</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin-style.css">
+    <style>
+        *{
+            color: #cacaca !important;
+    }
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-hospital-user"></i>
+                    <span class="sidebar-logo-text">ASTMIKA</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="nav-link-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users"></i>
+                        <span class="nav-link-text" data-module="patients">Patients</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="patients.html" class="nav-link">View All</a></li>
+                        <li><a href="patient-add.html" class="nav-link">Add Patient</a></li>
+                        <li><a href="patient-discharge.html" class="nav-link">Discharge</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-stethoscope"></i>
+                        <span class="nav-link-text" data-module="doctors">Doctors</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="doctors.html" class="nav-link">View All</a></li>
+                        <li><a href="doctor-schedule.html" class="nav-link">Schedule</a></li>
+                        <li><a href="doctor-availability.html" class="nav-link">Availability</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-calendar"></i>
+                        <span class="nav-link-text" data-module="appointments">Appointments</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="appointments.html" class="nav-link">View All</a></li>
+                        <li><a href="appointment-calendar.html" class="nav-link">Calendar</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-receipt"></i>
+                        <span class="nav-link-text" data-module="billing">Billing</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="bills.html" class="nav-link">View Bills</a></li>
+                        <li><a href="billing-create.html" class="nav-link">Create Bill</a></li>
+                        <li><a href="billing-history.html" class="nav-link">History</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-box"></i>
+                        <span class="nav-link-text" data-module="inventory">Inventory</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu show">
+                        <li><a href="inventory-list.html" class="nav-link">Items</a></li>
+                        <li><a href="inventory-add.html" class="nav-link">Add Item</a></li>
+                        <li><a href="inventory-transfer.html" class="nav-link">Transfer</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logoutUser(); return false;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-link-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <nav class="navbar-admin">
+                <div class="navbar-right">
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-info">
+                            <p class="mb-0" id="userName">Admin User</p>
+                            <small id="userRole" class="text-muted">Administrator</small>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="page-container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Stock Transfer</h2>
+                    <a href="inventory-list.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Items
+                    </a>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header" style="background: #0f766e; color: white;">
+                                <h5 class="mb-0">Create Stock Transfer</h5>
+                            </div>
+                            <div class="card-body">
+                                <form onsubmit="createTransfer(event)">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Item Name *</label>
+                                            <select class="form-select" id="transferItem" required onchange="loadItemDetails()">
+                                                <option value="">Select Item</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Transfer Date *</label>
+                                            <input type="date" class="form-control" id="transferDate" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">From Location *</label>
+                                            <input type="text" class="form-control" id="fromLocation" readonly placeholder="Current location">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">To Location *</label>
+                                            <select class="form-select" id="toLocation" required>
+                                                <option value="">Select Destination</option>
+                                                <option value="Main Pharmacy">Main Pharmacy</option>
+                                                <option value="OPD">OPD</option>
+                                                <option value="Emergency Ward">Emergency Ward</option>
+                                                <option value="ICU">ICU</option>
+                                                <option value="Operation Theatre">Operation Theatre</option>
+                                                <option value="Warehouse">Warehouse</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Available Quantity</label>
+                                            <input type="text" class="form-control" id="availableQty" readonly>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Transfer Quantity *</label>
+                                            <input type="number" class="form-control" id="transferQty" min="1" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Reason for Transfer *</label>
+                                        <select class="form-select" id="transferReason" required>
+                                            <option value="">Select Reason</option>
+                                            <option value="Department Request">Department Request</option>
+                                            <option value="Stock Balancing">Stock Balancing</option>
+                                            <option value="Restocking">Restocking</option>
+                                            <option value="Emergency Need">Emergency Need</option>
+                                            <option value="Inventory Check">Inventory Check</option>
+                                            <option value="Other">Other</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Notes</label>
+                                        <textarea class="form-control" id="transferNotes" rows="3" placeholder="Additional notes about this transfer..."></textarea>
+                                    </div>
+
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-exchange-alt"></i> Process Transfer
+                                        </button>
+                                        <a href="inventory-list.html" class="btn btn-secondary">
+                                            <i class="fas fa-times"></i> Cancel
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="card sticky-top" style="top: 20px;">
+                            <div class="card-header" style="background: #0f766e; color: white;">
+                                <h5 class="mb-0">Transfer Summary</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <strong>Item:</strong>
+                                    <div id="summaryItem">-</div>
+                                </div>
+                                <div class="mb-3">
+                                    <strong>From Location:</strong>
+                                    <div id="summaryFrom">-</div>
+                                </div>
+                                <div class="mb-3">
+                                    <strong>To Location:</strong>
+                                    <div id="summaryTo">-</div>
+                                </div>
+                                <div class="mb-3">
+                                    <strong>Quantity:</strong>
+                                    <div style="font-size: 18px; color: #0f766e;">
+                                        <span id="summaryQty">0</span> units
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <strong>Reason:</strong>
+                                    <div id="summaryReason">-</div>
+                                </div>
+                                <hr>
+                                <div class="alert alert-info small">
+                                    <i class="fas fa-info-circle"></i> All transfers are logged and cannot be undone. They will be recorded in the transfer history.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-4">
+                    <div class="card-header" style="background: #0f766e; color: white;">
+                        <h5 class="mb-0">Transfer History</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Item</th>
+                                    <th>From Location</th>
+                                    <th>To Location</th>
+                                    <th>Quantity</th>
+                                    <th>Reason</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transferHistoryBody">
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted py-4">
+                                        <i class="fas fa-inbox"></i> No transfers yet
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = requireAuth();
+            if (!user) return;
+            updateUserInfo(user);
+            
+            document.getElementById('transferDate').valueAsDate = new Date();
+            
+            document.getElementById('transferItem').addEventListener('change', loadItemDetails);
+            document.getElementById('toLocation').addEventListener('change', updateSummary);
+            document.getElementById('transferQty').addEventListener('change', updateSummary);
+            document.getElementById('transferReason').addEventListener('change', updateSummary);
+            
+            loadInventoryItems();
+            loadTransferHistory();
+        });
+
+        function loadInventoryItems() {
+            const inventory = JSON.parse(localStorage.getItem('inventory')) || [];
+            const select = document.getElementById('transferItem');
+            select.innerHTML = '<option value="">Select Item</option>';
+            
+            inventory.forEach(item => {
+                const option = document.createElement('option');
+                option.value = JSON.stringify(item);
+                option.textContent = `${item.name} (${item.quantity} available)`;
+                select.appendChild(option);
+            });
+        }
+
+        function loadItemDetails() {
+            const select = document.getElementById('transferItem');
+            if (select.value) {
+                const item = JSON.parse(select.value);
+                document.getElementById('fromLocation').value = item.location || 'Unknown';
+                document.getElementById('availableQty').value = item.quantity;
+                document.getElementById('summaryItem').textContent = item.name;
+                document.getElementById('summaryFrom').textContent = item.location || 'Unknown';
+            }
+        }
+
+        function updateSummary() {
+            const toLocation = document.getElementById('toLocation').value;
+            const qty = document.getElementById('transferQty').value || 0;
+            const reason = document.getElementById('transferReason').value;
+            
+            document.getElementById('summaryTo').textContent = toLocation || '-';
+            document.getElementById('summaryQty').textContent = qty;
+            document.getElementById('summaryReason').textContent = reason || '-';
+        }
+
+        function createTransfer(event) {
+            event.preventDefault();
+
+            const itemValue = document.getElementById('transferItem').value;
+            if (!itemValue) {
+                alert('Please select an item');
+                return;
+            }
+
+            const item = JSON.parse(itemValue);
+            const transferQty = parseInt(document.getElementById('transferQty').value);
+
+            if (transferQty > item.quantity) {
+                alert(`Cannot transfer more than available quantity (${item.quantity})`);
+                return;
+            }
+
+            const transfer = {
+                id: Date.now(),
+                date: document.getElementById('transferDate').value,
+                itemId: item.id,
+                itemName: item.name,
+                fromLocation: document.getElementById('fromLocation').value,
+                toLocation: document.getElementById('toLocation').value,
+                quantity: transferQty,
+                reason: document.getElementById('transferReason').value,
+                notes: document.getElementById('transferNotes').value
+            };
+
+            const transfers = JSON.parse(localStorage.getItem('transfers')) || [];
+            transfers.push(transfer);
+            localStorage.setItem('transfers', JSON.stringify(transfers));
+
+            alert('Stock transfer processed successfully!');
+            document.querySelector('form').reset();
+            loadTransferHistory();
+            loadInventoryItems();
+            document.getElementById('transferDate').valueAsDate = new Date();
+        }
+
+        function loadTransferHistory() {
+            const transfers = JSON.parse(localStorage.getItem('transfers')) || [];
+            const tbody = document.getElementById('transferHistoryBody');
+
+            if (transfers.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted py-4"><i class="fas fa-inbox"></i> No transfers yet</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = transfers.slice().reverse().map(transfer => `
+                <tr>
+                    <td>${new Date(transfer.date).toLocaleDateString()}</td>
+                    <td><strong>${transfer.itemName}</strong></td>
+                    <td>${transfer.fromLocation}</td>
+                    <td>${transfer.toLocation}</td>
+                    <td>${transfer.quantity}</td>
+                    <td>${transfer.reason}</td>
+                    <td>
+                        <button class="btn btn-sm btn-danger" onclick="deleteTransfer(${transfer.id})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function deleteTransfer(id) {
+            if (confirm('Are you sure you want to delete this transfer record?')) {
+                let transfers = JSON.parse(localStorage.getItem('transfers')) || [];
+                transfers = transfers.filter(t => t.id !== id);
+                localStorage.setItem('transfers', JSON.stringify(transfers));
+                loadTransferHistory();
+                alert('Transfer record deleted');
+            }
+        }
+
+        function toggleSubmenu(element) {
+            element.parentElement.classList.toggle('expanded');
+            const submenu = element.parentElement.querySelector('.nav-submenu');
+            if (submenu) submenu.classList.toggle('show');
+        }
+
+        function toggleUserDropdown() {
+            alert('User Profile');
+        }
+
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout?')) {
+                logout();
+            }
+        }
+    </script>
+        <script src="js/hospital-name.js"></script>
+    <script src="js/module-settings.js"></script>
+</body>
+</html>

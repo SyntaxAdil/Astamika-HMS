@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTMIKA Admin - Dashboard</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="css/admin-style.css">
+   
+
+
+</head>
+
+<body>
+    <div class="admin-wrapper">
+        <!-- ==================== SIDEBAR ==================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-hospital-user"></i>
+                    <span class="sidebar-logo-text">ASTMIKA</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link active">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="nav-link-text">Dashboard</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users"></i>
+                        <span class="nav-link-text" data-module="patients">Patients</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="patients.html" class="nav-link">View All</a></li>
+                        <li><a href="patient-add.html" class="nav-link">Add Patient</a></li>
+                        <li><a href="patient-discharge.html" class="nav-link">Discharge</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-stethoscope"></i>
+                        <span class="nav-link-text" data-module="doctors">Doctors</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="doctors.html" class="nav-link">View All</a></li>
+                        <li><a href="doctor-schedule.html" class="nav-link">Schedule</a></li>
+                        <li><a href="doctor-availability.html" class="nav-link">Availability</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users-cog"></i>
+                        <span class="nav-link-text" data-module="staff">Staff</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="staff.html" class="nav-link">Manage Staff</a></li>
+                        <li><a href="user-management.html" class="nav-link">User Accounts</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-calendar"></i>
+                        <span class="nav-link-text" data-module="appointments">Appointments</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="appointments.html" class="nav-link">View All</a></li>
+                        <li><a href="appointment-calendar.html" class="nav-link">Calendar</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-receipt"></i>
+                        <span class="nav-link-text" data-module="billing">Billing</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="bills.html" class="nav-link">View Bills</a></li>
+                        <li><a href="billing-create.html" class="nav-link">Create Bill</a></li>
+                        <li><a href="billing-history.html" class="nav-link">History</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-box"></i>
+                        <span class="nav-link-text" data-module="inventory">Inventory</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="inventory-list.html" class="nav-link">Items</a></li>
+                        <li><a href="inventory-add.html" class="nav-link">Add Item</a></li>
+                        <li><a href="inventory-transfer.html" class="nav-link">Transfer</a></li>
+                    </ul>
+                </li>
+
+                <li class="nav-item">
+                    <a href="reports.html" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span class="nav-link-text">Reports</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="settings.html" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span class="nav-link-text">Settings</span>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logoutUser(); return false;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-link-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- ==================== MAIN CONTENT ==================== -->
+        <div class="main-content" id="mainContent">
+            <!-- Top Navbar -->
+            <nav class="navbar-admin" id="navbarAdmin">
+                <div class="navbar-content">
+                    <div class="navbar-search">
+                        <input type="text" placeholder="Search dashboard, patients, payments..." class="form-control" id="dashboardSearch">
+                    </div>
+                    <div class="navbar-right">
+                        <!-- Notifications Dropdown -->
+                        <div class="navbar-dropdown">
+                            <div class="navbar-icon" id="notificationIcon" title="Notifications" style="cursor: pointer;">
+                                <i class="fas fa-bell"></i>
+                                <span class="notification-badge" id="notificationCount">0</span>
+                            </div>
+                            <div class="dropdown-panel" id="notificationPanel" style="display: none;">
+                                <div class="dropdown-header">
+                                    <h6>Notifications</h6>
+                                    <button class="btn-close btn-sm" onclick="closeNotificationDropdown()"></button>
+                                </div>
+                                <div class="dropdown-body" id="notificationList">
+                                    <p class="text-muted text-center py-3">No notifications</p>
+                                </div>
+                                <div class="dropdown-footer">
+                                    <a href="#" class="text-center d-block">View All Notifications</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Messages Dropdown -->
+                        <div class="navbar-dropdown">
+                            <div class="navbar-icon" id="messageIcon" title="Messages" style="cursor: pointer;">
+                                <i class="fas fa-envelope"></i>
+                                <span class="notification-badge" id="messageCount">0</span>
+                            </div>
+                            <div class="dropdown-panel" id="messagePanel" style="display: none;">
+                                <div class="dropdown-header">
+                                    <h6>Messages</h6>
+                                    <button class="btn-close btn-sm" onclick="closeMessageDropdown()"></button>
+                                </div>
+                                <div class="dropdown-body" id="messageList">
+                                    <p class="text-muted text-center py-3">No messages</p>
+                                </div>
+                                <div class="dropdown-footer">
+                                    <a href="#" class="text-center d-block">View All Messages</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="user-menu" id="userMenu">
+                            <div class="user-avatar" id="userAvatar">A</div>
+                            <div class="user-info">
+                                <p class="mb-0" id="userName">Admin User</p>
+                                <small id="userRole" class="text-muted">Administrator</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Page Content -->
+            <div class="page-container" id="pageContent">
+                <!-- Dashboard Home -->
+                <div id="dashboard-page" class="page-content-section">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2>Dashboard</h2>
+                        <div>
+                            <button class="btn btn-outline-primary me-2" onclick="exportDashboard()">
+                                <i class="fas fa-download"></i> Export
+                            </button>
+                            <button class="btn btn-primary" onclick="printDashboard()">
+                                <i class="fas fa-print"></i> Print
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="dashboard-cards">
+                        <div class="stat-card">
+                            <div class="stat-icon primary">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h4 id="totalPatients">0</h4>
+                                <p>Total Patients</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon success">
+                                <i class="fas fa-stethoscope"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h4 id="activeDoctors">0</h4>
+                                <p>Active Doctors</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon danger">
+                                <i class="fas fa-procedures"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h4 id="activePatients">0</h4>
+                                <p>Active Patients</p>
+                            </div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-icon warning">
+                                <i class="fas fa-money-bill"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h4 id="dashboardRevenue">৳0</h4>
+                                <p>Daily Revenue</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Section -->
+                    <div class="row mt-4 g-4">
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Revenue Trend (Last 7 Days)</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="revenueChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Patient Status</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="patientChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Appointment Status</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="appointmentChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h5 class="mb-0">Department Breakdown</h5>
+                                </div>
+                                <div class="card-body">
+                                    <canvas id="departmentChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="card mt-4">
+                        <div class="card-header">
+                            <h5 class="mb-0">Recent Activities</h5>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table" id="activityTable">
+                                <thead>
+                                    <tr>
+                                        <th>Date/Time</th>
+                                        <th>Activity</th>
+                                        <th>User</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2025-12-04 14:30:00</td>
+                                        <td>Patient Registration</td>
+                                        <td>Sarah (Receptionist)</td>
+                                        <td><span class="badge badge-success">Success</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-12-04 13:45:00</td>
+                                        <td>Appointment Scheduled</td>
+                                        <td>John (Doctor)</td>
+                                        <td><span class="badge badge-success">Success</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-12-04 12:15:00</td>
+                                        <td>Bill Generated</td>
+                                        <td>Account (Admin)</td>
+                                        <td><span class="badge badge-success">Success</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2025-12-04 11:00:00</td>
+                                        <td>Inventory Update</td>
+                                        <td>Store (Staff)</td>
+                                        <td><span class="badge badge-success">Success</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- End of Dashboard Content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Auth JS -->
+    <script src="js/auth.js"></script>
+    
+    <!-- Dashboard JS -->
+    <script src="js/dashboard.js"></script>
+
+    <script>
+        // User menu dropdown toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const userMenu = document.getElementById('userMenu');
+            const userDropdown = document.getElementById('userDropdown');
+            
+            if (userMenu && userDropdown) {
+                userMenu.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    userDropdown.classList.toggle('d-none');
+                });
+                
+                document.addEventListener('click', function(e) {
+                    if (!userMenu.contains(e.target)) {
+                        userDropdown.classList.add('d-none');
+                    }
+                });
+            }
+        });
+
+        // Print dashboard function
+        function printDashboard() {
+            window.print();
+        }
+
+        // Export dashboard as CSV
+        function exportDashboard() {
+            const totalPatients = document.getElementById('totalPatients').textContent;
+            const activeDoctors = document.getElementById('activeDoctors').textContent;
+            const activePatients = document.getElementById('activePatients').textContent;
+            const revenue = document.getElementById('dashboardRevenue').textContent;
+            
+            let csv = 'Dashboard Report\n';
+            csv += 'Generated: ' + new Date().toLocaleString() + '\n\n';
+            csv += 'Statistics\n';
+            csv += 'Total Patients,' + totalPatients + '\n';
+            csv += 'Active Doctors,' + activeDoctors + '\n';
+            csv += 'Active Patients,' + activePatients + '\n';
+            csv += 'Revenue,' + revenue + '\n\n';
+            
+            // Add bills data if available
+            if (dashboardData.bills && dashboardData.bills.length > 0) {
+                csv += '\nBills\n';
+                csv += 'Bill ID,Patient,Amount,Date,Status\n';
+                dashboardData.bills.forEach(bill => {
+                    csv += `${bill.id},${bill.patientName},${bill.total},${bill.date},${bill.status}\n`;
+                });
+            }
+            
+            // Download CSV
+            const element = document.createElement('a');
+            element.setAttribute('href', 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv));
+            element.setAttribute('download', 'dashboard-report-' + new Date().toISOString().split('T')[0] + '.csv');
+            element.style.display = 'none';
+            document.body.appendChild(element);
+            element.click();
+            document.body.removeChild(element);
+        }
+    </script>
+    
+    <!-- Module Settings Manager -->
+        <script src="js/hospital-name.js"></script>
+    <script src="js/module-settings.js"></script>
+</body>
+</html>

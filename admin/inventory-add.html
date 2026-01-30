@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTMIKA Admin - Add Inventory Item</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/admin-style.css">
+    <style>
+        *{
+            color: #cacaca !important;
+    }
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-hospital-user"></i>
+                    <span class="sidebar-logo-text">ASTMIKA</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="nav-link-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users"></i>
+                        <span class="nav-link-text" data-module="patients">Patients</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="patients.html" class="nav-link">View All</a></li>
+                        <li><a href="patient-add.html" class="nav-link">Add Patient</a></li>
+                        <li><a href="patient-discharge.html" class="nav-link">Discharge</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-stethoscope"></i>
+                        <span class="nav-link-text" data-module="doctors">Doctors</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="doctors.html" class="nav-link">View All</a></li>
+                        <li><a href="doctor-schedule.html" class="nav-link">Schedule</a></li>
+                        <li><a href="doctor-availability.html" class="nav-link">Availability</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-calendar"></i>
+                        <span class="nav-link-text" data-module="appointments">Appointments</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="appointments.html" class="nav-link">View All</a></li>
+                        <li><a href="appointment-calendar.html" class="nav-link">Calendar</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-receipt"></i>
+                        <span class="nav-link-text" data-module="billing">Billing</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="bills.html" class="nav-link">View Bills</a></li>
+                        <li><a href="billing-create.html" class="nav-link">Create Bill</a></li>
+                        <li><a href="billing-history.html" class="nav-link">History</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-box"></i>
+                        <span class="nav-link-text" data-module="inventory">Inventory</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu show">
+                        <li><a href="inventory-list.html" class="nav-link">Items</a></li>
+                        <li><a href="inventory-add.html" class="nav-link">Add Item</a></li>
+                        <li><a href="inventory-transfer.html" class="nav-link">Transfer</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logoutUser(); return false;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-link-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <nav class="navbar-admin">
+                <div class="navbar-right">
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-info">
+                            <p class="mb-0" id="userName">Admin User</p>
+                            <small id="userRole" class="text-muted">Administrator</small>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="page-container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Add New Inventory Item</h2>
+                    <a href="inventory-list.html" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to Items
+                    </a>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header" style="background: #0f766e; color: white;">
+                                <h5 class="mb-0">Item Information</h5>
+                            </div>
+                            <div class="card-body">
+                                <form onsubmit="addItem(event)">
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Item Name *</label>
+                                            <input type="text" class="form-control" id="itemName" required placeholder="e.g., Paracetamol 500mg">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">SKU *</label>
+                                            <input type="text" class="form-control" id="itemSku" required placeholder="e.g., SKU-001">
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Category *</label>
+                                            <select class="form-select" id="itemCategory" required>
+                                                <option value="">Select Category</option>
+                                                <option value="Medicine">Medicine</option>
+                                                <option value="Equipment">Equipment</option>
+                                                <option value="Supplies">Medical Supplies</option>
+                                                <option value="Other">Other</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Unit of Measurement *</label>
+                                            <select class="form-select" id="itemUnit" required>
+                                                <option value="">Select Unit</option>
+                                                <option value="Pieces">Pieces</option>
+                                                <option value="Boxes">Boxes</option>
+                                                <option value="Bottles">Bottles</option>
+                                                <option value="Tablets">Tablets</option>
+                                                <option value="Kg">Kilogram (Kg)</option>
+                                                <option value="Liters">Liters</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Initial Quantity *</label>
+                                            <input type="number" class="form-control" id="itemQuantity" min="0" required placeholder="0">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Unit Price (PKR) *</label>
+                                            <input type="number" class="form-control" id="itemPrice" step="0.01" min="0" required placeholder="0.00">
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Minimum Stock Level *</label>
+                                            <input type="number" class="form-control" id="itemMinStock" min="0" value="5" required placeholder="5">
+                                            <small class="text-muted">Alert when quantity goes below this</small>
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Expiry Date</label>
+                                            <input type="date" class="form-control" id="itemExpiry">
+                                        </div>
+                                    </div>
+
+                                    <div class="row mb-3">
+                                        <div class="col-md-6">
+                                            <label class="form-label">Supplier Name</label>
+                                            <input type="text" class="form-control" id="itemSupplier" placeholder="Optional">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label class="form-label">Location/Department</label>
+                                            <input type="text" class="form-control" id="itemLocation" placeholder="e.g., Pharmacy, Store Room">
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Description</label>
+                                        <textarea class="form-control" id="itemDescription" rows="3" placeholder="Additional details about the item..."></textarea>
+                                    </div>
+
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-primary">
+                                            <i class="fas fa-plus"></i> Add Item
+                                        </button>
+                                        <a href="inventory-list.html" class="btn btn-secondary">
+                                            <i class="fas fa-times"></i> Cancel
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-4">
+                        <div class="card sticky-top" style="top: 20px;">
+                            <div class="card-header" style="background: #0f766e; color: white;">
+                                <h5 class="mb-0">Summary</h5>
+                            </div>
+                            <div class="card-body">
+                                <div class="mb-3">
+                                    <strong>Total Value:</strong>
+                                    <div style="font-size: 24px; color: #0f766e;">
+                                        PKR <span id="totalValue">0.00</span>
+                                    </div>
+                                </div>
+                                <hr>
+                                <div class="mb-3">
+                                    <h6>Quick Info</h6>
+                                    <ul class="list-unstyled small">
+                                        <li><i class="fas fa-info-circle"></i> All fields marked with * are required</li>
+                                        <li><i class="fas fa-calendar-alt"></i> Expiry date is optional</li>
+                                        <li><i class="fas fa-warning"></i> Low stock alerts at minimum level</li>
+                                        <li><i class="fas fa-check"></i> Item will be added to inventory immediately</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = requireAuth();
+            if (!user) return;
+            updateUserInfo(user);
+
+            document.getElementById('itemQuantity').addEventListener('change', calculateTotal);
+            document.getElementById('itemPrice').addEventListener('change', calculateTotal);
+        });
+
+        function calculateTotal() {
+            const quantity = parseInt(document.getElementById('itemQuantity').value) || 0;
+            const price = parseFloat(document.getElementById('itemPrice').value) || 0;
+            const total = quantity * price;
+            document.getElementById('totalValue').textContent = total.toFixed(2);
+        }
+
+        function addItem(event) {
+            event.preventDefault();
+
+            const item = {
+                id: Date.now(),
+                name: document.getElementById('itemName').value,
+                sku: document.getElementById('itemSku').value,
+                category: document.getElementById('itemCategory').value,
+                unit: document.getElementById('itemUnit').value,
+                quantity: parseInt(document.getElementById('itemQuantity').value),
+                price: parseFloat(document.getElementById('itemPrice').value),
+                minStock: parseInt(document.getElementById('itemMinStock').value),
+                expiry: document.getElementById('itemExpiry').value,
+                supplier: document.getElementById('itemSupplier').value,
+                location: document.getElementById('itemLocation').value,
+                description: document.getElementById('itemDescription').value,
+                dateAdded: new Date().toISOString()
+            };
+
+            const inventory = JSON.parse(localStorage.getItem('inventory')) || [];
+            inventory.push(item);
+            localStorage.setItem('inventory', JSON.stringify(inventory));
+
+            alert('Item added to inventory successfully!');
+            window.location.href = 'inventory-list.html';
+        }
+
+        function toggleSubmenu(element) {
+            element.parentElement.classList.toggle('expanded');
+            const submenu = element.parentElement.querySelector('.nav-submenu');
+            if (submenu) submenu.classList.toggle('show');
+        }
+
+        function toggleUserDropdown() {
+            alert('User Profile');
+        }
+
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout?')) {
+                logout();
+            }
+        }
+    </script>
+        <script src="js/hospital-name.js"></script>
+    <script src="js/module-settings.js"></script>
+</body>
+</html>

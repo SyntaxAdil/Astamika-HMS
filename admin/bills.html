@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTMIKA Admin - Billing</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="css/admin-style.css">
+    <style>
+        .bill-preview { background: white; padding: 30px; border: 1px solid #ddd; border-radius: 10px; }
+        @media print {
+            body * { visibility: hidden; }
+            .bill-preview, .bill-preview * { visibility: visible; }
+            .bill-preview { position: absolute; left: 0; top: 0; width: 100%; }
+            .no-print { display: none !important; }
+        }
+        /* ==================== BILLING SECTION - DARK MODERN THEME ==================== */
+
+/* Bill Preview Container */
+.bill-preview {
+    background: var(--bg-card);
+    padding: 3rem;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    color: var(--text-primary);
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* Bill Header - Hospital Info */
+.bill-preview h2 {
+    color: var(--primary-color) !important;
+    font-weight: 800;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.bill-preview p {
+    color: var(--text-secondary) !important;
+    margin: 0.3rem 0;
+}
+
+/* Invoice Title */
+.bill-preview h4 {
+    color: var(--primary-color) !important;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+/* Horizontal Rules */
+.bill-preview hr {
+    border: none;
+    border-top: 2px solid rgba(59, 130, 246, 0.3);
+    margin: 1.5rem 0;
+}
+
+/* Invoice Table */
+.bill-preview table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.bill-preview table thead {
+    background: var(--primary-gradient);
+}
+
+.bill-preview table thead tr {
+    background: transparent !important;
+}
+
+.bill-preview table thead th {
+    padding: 1rem;
+    color: var(--text-primary) !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+}
+
+.bill-preview table tbody td {
+    padding: 1rem;
+    color: var(--text-secondary) !important;
+    border: 1px solid rgba(148, 163, 184, 0.2) !important;
+    background: rgba(15, 23, 42, 0.3);
+}
+
+/* Invoice Summary Section */
+.bill-preview > div[style*="width: 300px"] {
+    background: rgba(15, 23, 42, 0.5);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+}
+
+.bill-preview > div[style*="width: 300px"] > div {
+    border-bottom: 1px solid rgba(148, 163, 184, 0.2) !important;
+}
+
+.bill-preview > div[style*="width: 300px"] span {
+    color: var(--text-secondary) !important;
+}
+
+/* Total Amount */
+.bill-preview > div[style*="width: 300px"] > div:last-child {
+    border-bottom: none !important;
+    border-top: 2px solid rgba(59, 130, 246, 0.5) !important;
+}
+
+.bill-preview > div[style*="width: 300px"] > div:last-child span {
+    color: var(--primary-color) !important;
+    font-weight: 800;
+}
+
+/* Discount Row */
+.bill-preview > div[style*="color: #28a745"] span {
+    color: var(--success-color) !important;
+}
+
+/* Status Section */
+.bill-preview > div[style*="background-color: #f8f9fa"] {
+    background: rgba(59, 130, 246, 0.1) !important;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 1.2rem;
+    border-radius: 12px;
+    margin: 1.5rem 0;
+}
+
+.bill-preview > div[style*="background-color: #f8f9fa"] p {
+    color: var(--text-primary) !important;
+    margin: 0;
+}
+
+.bill-preview > div[style*="background-color: #f8f9fa"] span {
+    color: var(--text-primary) !important;
+    font-weight: 700;
+}
+
+/* Status Colors */
+.bill-preview span[style*="color: #28a745"] {
+    color: var(--success-color) !important;
+}
+
+.bill-preview span[style*="color: #ffc107"] {
+    color: var(--warning-color) !important;
+}
+
+/* Footer Text */
+.bill-preview p[style*="text-align: center"] {
+    color: var(--text-muted) !important;
+    font-size: 0.9rem;
+}
+
+/* Bill Actions - No Print */
+.no-print {
+    margin-bottom: 2rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.no-print .btn {
+    padding: 0.8rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.no-print .btn-secondary {
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+    border: none;
+    color: var(--text-primary);
+}
+
+.no-print .btn-info {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    border: none;
+    color: var(--text-primary);
+}
+
+.no-print .btn-success {
+    background: var(--success-gradient);
+    border: none;
+    color: var(--text-primary);
+}
+
+.no-print .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Bills List Card */
+#billsListView .card {
+    background: var(--bg-card);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 20px;
+    box-shadow: var(--shadow);
+}
+
+#billsListView .card-header {
+    background: var(--primary-gradient);
+    border-bottom: none;
+    padding: 1.5rem;
+    border-radius: 20px 20px 0 0;
+}
+
+#billsListView .card-header h5 {
+    color: var(--text-primary);
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Search and Filter Section */
+.form-control,
+.form-select {
+    background: rgba(15, 23, 42, 0.5);
+    border: 2px solid rgba(148, 163, 184, 0.2);
+    color: var(--text-primary);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    transition: var(--transition);
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: rgba(15, 23, 42, 0.7);
+    border-color: var(--primary-color);
+    color: var(--text-primary);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+.form-control::placeholder {
+    color: var(--text-muted);
+}
+
+.form-select option {
+    background: var(--bg-card);
+    color: var(--text-primary);
+}
+
+/* Table Styling */
+#billsListView .table {
+    color: var(--text-primary);
+    margin: 0;
+}
+
+#billsListView .table thead {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.5) 0%, rgba(30, 41, 59, 0.5) 100%);
+}
+
+#billsListView .table th {
+    color: var(--text-primary);
+    font-weight: 700;
+    padding: 1.2rem;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.9rem;
+}
+
+#billsListView .table td {
+    color: var(--text-secondary);
+    padding: 1.2rem;
+    vertical-align: middle;
+    border-color: rgba(148, 163, 184, 0.1);
+}
+
+#billsListView .table tbody tr {
+    transition: var(--transition-fast);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+}
+
+#billsListView .table tbody tr:hover {
+    background: rgba(59, 130, 246, 0.08);
+    transform: scale(1.002);
+}
+
+#billsListView .table strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Badge Styling */
+.badge {
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.3px;
+}
+
+.badge.bg-success {
+    background: var(--success-gradient) !important;
+}
+
+.badge.bg-warning {
+    background: var(--accent-gradient) !important;
+}
+
+/* Table Action Buttons */
+#billsListView .btn-sm {
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+#billsListView .btn-info {
+    background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+    border: none;
+    color: var(--text-primary);
+}
+
+#billsListView .btn-danger {
+    background: var(--danger-gradient);
+    border: none;
+    color: var(--text-primary);
+}
+
+#billsListView .btn-sm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Modal Styling */
+.modal-content {
+    background: var(--bg-card);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 20px;
+    box-shadow: var(--shadow-xl);
+}
+
+.modal-header {
+    background: var(--primary-gradient);
+    border-bottom: none;
+    border-radius: 20px 20px 0 0;
+    padding: 1.5rem 2rem;
+}
+
+.modal-header .modal-title {
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.modal-header .btn-close {
+    filter: brightness(0) invert(1);
+    opacity: 0.8;
+}
+
+.modal-header .btn-close:hover {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.modal-body {
+    padding: 2rem;
+}
+
+.modal-body .form-label {
+    color: var(--text-secondary);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.modal-body textarea {
+    background: rgba(15, 23, 42, 0.5);
+    border: 2px solid rgba(148, 163, 184, 0.2);
+    color: var(--text-primary);
+    border-radius: 12px;
+}
+
+.modal-body textarea:focus {
+    background: rgba(15, 23, 42, 0.7);
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2);
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(148, 163, 184, 0.2);
+    padding: 1.5rem 2rem;
+    background: rgba(15, 23, 42, 0.3);
+    border-radius: 0 0 20px 20px;
+}
+
+/* Empty State */
+.text-muted {
+    color: var(--text-muted) !important;
+}
+
+#billTableBody td i.fa-inbox {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+}
+
+/* Page Header */
+.page-container h2 {
+    color: var(--text-primary);
+    font-weight: 800;
+    font-size: 2rem;
+    letter-spacing: -0.5px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .bill-preview {
+        padding: 1.5rem;
+    }
+    
+    .bill-preview h2 {
+        font-size: 1.8rem;
+    }
+    
+    .bill-preview h4 {
+        font-size: 1.2rem;
+    }
+    
+    .no-print {
+        flex-direction: column;
+    }
+    
+    .no-print .btn {
+        width: 100%;
+    }
+    
+    #billsListView .table {
+        font-size: 0.85rem;
+    }
+    
+    #billsListView .btn-sm {
+        padding: 0.4rem 0.8rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    
+    .bill-preview,
+    .bill-preview * {
+        visibility: visible;
+    }
+    
+    .bill-preview {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        box-shadow: none;
+        border: none;
+    }
+    
+    .bill-preview h2,
+    .bill-preview h4,
+    .bill-preview p,
+    .bill-preview span,
+    .bill-preview td,
+    .bill-preview th {
+        color: black !important;
+    }
+    
+    .bill-preview table {
+        border: 1px solid #000;
+    }
+    
+    .bill-preview table thead {
+        background: #e0e0e0 !important;
+    }
+    
+    .bill-preview table th,
+    .bill-preview table td {
+        border: 1px solid #000 !important;
+    }
+    
+    .no-print {
+        display: none !important;
+    }
+    
+    .bill-preview hr {
+        border-top: 2px solid #000;
+    }
+}
+
+/* Animation for Bill Preview */
+@keyframes slideInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+#billPreviewView {
+    animation: slideInFromRight 0.5s ease;
+}
+
+/* Loading State */
+.loading-spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(59, 130, 246, 0.3);
+    border-radius: 50%;
+    border-top-color: var(--primary-color);
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Success/Error Messages */
+.alert {
+    border-radius: 12px;
+    border: none;
+    padding: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.alert-success {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--success-color);
+    border-left: 4px solid var(--success-color);
+}
+
+.alert-danger {
+    background: rgba(239, 68, 68, 0.15);
+    color: var(--danger-color);
+    border-left: 4px solid var(--danger-color);
+}
+
+.alert-info {
+    background: rgba(59, 130, 246, 0.15);
+    color: var(--primary-color);
+    border-left: 4px solid var(--primary-color);
+}
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-hospital-user"></i>
+                    <span class="sidebar-logo-text">ASTMIKA</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="nav-link-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="patients.html" class="nav-link">
+                        <i class="fas fa-users"></i>
+                        <span class="nav-link-text">Patients</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="doctors.html" class="nav-link">
+                        <i class="fas fa-stethoscope"></i>
+                        <span class="nav-link-text" data-module="doctors">Doctors</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users-cog"></i>
+                        <span class="nav-link-text" data-module="staff">Staff</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="staff.html" class="nav-link">Manage Staff</a></li>
+                        <li><a href="user-management.html" class="nav-link">User Accounts</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="appointments.html" class="nav-link">
+                        <i class="fas fa-calendar"></i>
+                        <span class="nav-link-text" data-module="appointments">Appointments</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-receipt"></i>
+                        <span class="nav-link-text" data-module="billing">Billing</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu show">
+                        <li><a href="bills.html" class="nav-link">View Bills</a></li>
+                        <li><a href="billing-create.html" class="nav-link">Create Bill</a></li>
+                        <li><a href="billing-history.html" class="nav-link">History</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-box"></i>
+                        <span class="nav-link-text" data-module="inventory">Inventory</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="inventory-list.html" class="nav-link">Items</a></li>
+                        <li><a href="inventory-add.html" class="nav-link">Add Item</a></li>
+                        <li><a href="inventory-transfer.html" class="nav-link">Transfer</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="reports.html" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span class="nav-link-text">Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings.html" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span class="nav-link-text">Settings</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logoutUser(); return false;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-link-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <!-- Navbar -->
+            <nav class="navbar-admin">
+                <div class="navbar-right">
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-info">
+                            <p class="mb-0" id="userName">Admin User</p>
+                            <small id="userRole" class="text-muted">Administrator</small>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Page Content -->
+            <div class="page-container">
+                <div class="d-flex justify-content-between align-items-center mb-4 no-print">
+                    <h2>Billing Management</h2>
+                    <a href="billing-create.html" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Create Bill
+                    </a>
+                </div>
+
+                <!-- Search and Filter Section -->
+                <div class="row mb-4 no-print">
+                    <div class="col-md-4">
+                        <input type="text" class="form-control" id="searchInput" placeholder="Search by patient name..." onkeyup="searchBills()">
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="filterStatus" onchange="searchBills()">
+                            <option value="">All Status</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="sortBy" onchange="searchBills()">
+                            <option value="recent">Most Recent</option>
+                            <option value="oldest">Oldest</option>
+                            <option value="amount">Highest Amount</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <button class="btn btn-secondary w-100" onclick="clearSearch()">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bills List View -->
+                <div id="billsListView">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0">All Bills</h5>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Bill ID</th>
+                                        <th>Patient</th>
+                                        <th>Amount</th>
+                                        <th>Date</th>
+                                        <th>Status</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="billTableBody">
+                                    <!-- Loaded from JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bill Preview View -->
+                <div id="billPreviewView" class="d-none">
+                    <div class="no-print mb-3">
+                        <button class="btn btn-secondary" onclick="backToBillsList()">
+                            <i class="fas fa-arrow-left"></i> Back to Bills
+                        </button>
+                        <button class="btn btn-info" onclick="printBill()">
+                            <i class="fas fa-print"></i> Print Bill
+                        </button>
+                        <button class="btn btn-success" onclick="downloadBill()">
+                            <i class="fas fa-download"></i> Download PDF
+                        </button>
+                    </div>
+                    <div class="bill-preview" id="billPreviewContent">
+                        <!-- Bill content loaded here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Bill Modal -->
+        <div class="modal fade" id="billModal" tabindex="-1">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Create Bill</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <form id="billForm">
+                            <div class="mb-3">
+                                <label for="billPatient" class="form-label">Patient</label>
+                                <select class="form-control" id="billPatient" required>
+                                    <option value="">Select Patient</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="billService" class="form-label">Service</label>
+                                <select class="form-control" id="billService" required>
+                                    <option value="">Select Service</option>
+                                    <option value="Consultation">Consultation - ৳500</option>
+                                    <option value="Lab Test">Lab Test - ৳1000</option>
+                                    <option value="X-Ray">X-Ray - ৳800</option>
+                                    <option value="Surgery">Surgery - ৳5000</option>
+                                    <option value="Admission">Admission - ৳200/day</option>
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label for="billQuantity" class="form-label">Quantity</label>
+                                <input type="number" class="form-control" id="billQuantity" value="1" min="1" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="billAmount" class="form-label">Amount (৳)</label>
+                                <input type="number" class="form-control" id="billAmount" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="billDiscount" class="form-label">Discount (%)</label>
+                                <input type="number" class="form-control" id="billDiscount" value="0" min="0" max="100">
+                            </div>
+                            <div class="mb-3">
+                                <label for="billNotes" class="form-label">Notes</label>
+                                <textarea class="form-control" id="billNotes" rows="2"></textarea>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary" onclick="saveBill()">Create Bill</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Auth JS -->
+    <script src="js/auth.js"></script>
+    
+    <!-- Module Settings Manager -->
+        <script src="js/hospital-name.js"></script>
+    <script src="js/module-settings.js"></script>
+    
+    <!-- Billing JS -->
+    <script src="js/bills.js"></script>
+</body>
+</html>

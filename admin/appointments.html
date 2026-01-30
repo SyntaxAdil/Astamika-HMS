@@ -1,0 +1,1809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASTMIKA Admin - Appointments</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Admin CSS -->
+    <link rel="stylesheet" href="css/admin-style.css">
+    
+    <style>
+        /* Custom Action Modal Styles */
+        .action-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .action-modal.show {
+            display: flex;
+        }
+        
+        .action-modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 0;
+            min-width: 320px;
+            max-width: 400px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            animation: modalSlideIn 0.3s ease;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+        
+        .action-modal-header {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #2c3e50 !important;
+        }
+        
+        .action-modal-header h5 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 600;
+            color: #000 !important;
+        }
+        
+        .action-modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: #7f8c8d;
+            cursor: pointer;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: all 0.2s;
+        }
+        
+        .action-modal-close:hover {
+            background: #f8f9fa;
+            color: #2c3e50;
+        }
+        
+        .action-modal-body {
+            padding: 0;
+        }
+        
+        .action-modal-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #f1f3f5;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .action-modal-item:last-child {
+            border-bottom: none;
+        }
+        
+        .action-modal-item:hover:not(.disabled) {
+            background: #f8f9fa;
+        }
+        
+        .action-modal-item.disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .action-modal-item i {
+            width: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .action-modal-item.edit-action {
+            color: #3498db;
+        }
+        
+        .action-modal-item.delete-action {
+            color: #e74c3c;
+        }
+        
+        .action-modal-item.add-patient-action {
+            color: #27ae60;
+        }
+        
+        .action-modal-item.disabled {
+            color: #95a5a6;
+        }
+        
+        .action-modal-divider {
+            height: 1px;
+            background: #e9ecef;
+            margin: 5px 0;
+        }
+        
+        /* Simple action button in table */
+        .action-btn {
+            background: none;
+            border: none;
+            color: #7f8c8d;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        
+        .action-btn:hover {
+            background: #f8f9fa;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-hospital-user"></i>
+                    <span class="sidebar-logo-text">ASTMIKA</span>
+                </div>
+            </div>
+
+            <ul class="sidebar-nav">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        <span class="nav-link-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users"></i>
+                        <span class="nav-link-text" data-module="patients">Patients</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="patients.html" class="nav-link">View All</a></li>
+                        <li><a href="patient-add.html" class="nav-link">Add Patient</a></li>
+                        <li><a href="patient-discharge.html" class="nav-link">Discharge</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-stethoscope"></i>
+                        <span class="nav-link-text" data-module="doctors">Doctors</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="doctors.html" class="nav-link">View All</a></li>
+                        <li><a href="doctor-schedule.html" class="nav-link">Schedule</a></li>
+                        <li><a href="doctor-availability.html" class="nav-link">Availability</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-users-cog"></i>
+                        <span class="nav-link-text" data-module="staff">Staff</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="staff.html" class="nav-link">Manage Staff</a></li>
+                        <li><a href="user-management.html" class="nav-link">User Accounts</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-calendar"></i>
+                        <span class="nav-link-text" data-module="appointments">Appointments</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu show">
+                        <li><a href="appointments.html" class="nav-link">View All</a></li>
+                        <li><a href="appointment-calendar.html" class="nav-link">Calendar</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-receipt"></i>
+                        <span class="nav-link-text" data-module="billing">Billing</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="bills.html" class="nav-link">View Bills</a></li>
+                        <li><a href="billing-create.html" class="nav-link">Create Bill</a></li>
+                        <li><a href="billing-history.html" class="nav-link">History</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="toggleSubmenu(this)">
+                        <i class="fas fa-box"></i>
+                        <span class="nav-link-text" data-module="inventory">Inventory</span>
+                        <i class="fas fa-chevron-down collapse-icon"></i>
+                    </a>
+                    <ul class="nav-submenu">
+                        <li><a href="inventory-list.html" class="nav-link">Items</a></li>
+                        <li><a href="inventory-add.html" class="nav-link">Add Item</a></li>
+                        <li><a href="inventory-transfer.html" class="nav-link">Transfer</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item">
+                    <a href="reports.html" class="nav-link">
+                        <i class="fas fa-file-alt"></i>
+                        <span class="nav-link-text">Reports</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="settings.html" class="nav-link">
+                        <i class="fas fa-cog"></i>
+                        <span class="nav-link-text">Settings</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link" onclick="logoutUser(); return false;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        <span class="nav-link-text">Logout</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <div class="main-content">
+            <!-- Navbar -->
+            <nav class="navbar-admin">
+                <div class="navbar-search">
+                    <input type="text" class="form-control" placeholder="Search appointments..." id="appointmentSearch">
+                </div>
+                <div class="navbar-right">
+                    <!-- Notifications Dropdown -->
+                    <div class="navbar-dropdown">
+                        <div class="navbar-icon" id="notificationIcon" title="Notifications" style="cursor: pointer;">
+                            <i class="fas fa-bell"></i>
+                            <span class="notification-badge" id="notificationCount">0</span>
+                        </div>
+                        <div class="dropdown-panel" id="notificationPanel" style="display: none;">
+                            <div class="dropdown-header">
+                                <h6>Notifications</h6>
+                                <button class="btn-close btn-sm" onclick="closeNotificationDropdown()"></button>
+                            </div>
+                            <div class="dropdown-body" id="notificationList">
+                                <p class="text-muted text-center py-3">No notifications</p>
+                            </div>
+                            <div class="dropdown-footer">
+                                <a href="#" class="text-center d-block">View All Notifications</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Messages Dropdown -->
+                    <div class="navbar-dropdown">
+                        <div class="navbar-icon" id="messageIcon" title="Messages" style="cursor: pointer;">
+                            <i class="fas fa-envelope"></i>
+                            <span class="notification-badge" id="messageCount">0</span>
+                        </div>
+                        <div class="dropdown-panel" id="messagePanel" style="display: none;">
+                            <div class="dropdown-header">
+                                <h6>Messages</h6>
+                                <button class="btn-close btn-sm" onclick="closeMessageDropdown()"></button>
+                            </div>
+                            <div class="dropdown-body" id="messageList">
+                                <p class="text-muted text-center py-3">No messages</p>
+                            </div>
+                            <div class="dropdown-footer">
+                                <a href="#" class="text-center d-block">View All Messages</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="user-menu" id="userMenu">
+                        <div class="user-avatar" id="userAvatar">A</div>
+                        <div class="user-info">
+                            <p class="mb-0" id="userName">Admin User</p>
+                            <small id="userRole" class="text-muted">Administrator</small>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Page Content -->
+            <div class="page-container">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2>Appointments Management</h2>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#appointmentModal">
+                        <i class="fas fa-plus"></i> Schedule Appointment
+                    </button>
+                </div>
+
+                <div class="row mb-3 g-2">
+                    <div class="col-auto">
+                        <select class="form-select form-select-sm" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="Scheduled">Scheduled</option>
+                            <option value="Completed">Completed</option>
+                            <option value="Cancelled">Cancelled</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">All Appointments</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Appointment ID</th>
+                                    <th>Patient</th>
+                                    <th>Doctor</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="appointmentTableBody">
+                                <!-- Loaded from JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Modal -->
+    <div class="action-modal" id="actionModal">
+        <div class="action-modal-content">
+            <div class="action-modal-header">
+                <h5>Appointment Actions</h5>
+                <button class="action-modal-close" onclick="closeActionModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="action-modal-body" id="actionModalBody">
+                <!-- Actions will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Schedule Appointment Modal -->
+    <div class="modal fade" id="appointmentModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <span id="modalTitleText">Schedule Appointment</span>
+                        <small id="appointmentInfoDisplay" class="d-block text-muted" style="font-size: 0.75rem; margin-top: 5px;"></small>
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="appointmentForm">
+                        <div class="mb-3">
+                            <label for="appointmentPatient" class="form-label">Patient</label>
+                            <select class="form-control" id="appointmentPatient" required onchange="updateAppointmentDisplay()">
+                                <option value="">Select Patient</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="appointmentDoctor" class="form-label">Doctor</label>
+                            <select class="form-control" id="appointmentDoctor" required onchange="updateAppointmentDisplay()">
+                                <option value="">Select Doctor</option>
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label for="appointmentDate" class="form-label">Date</label>
+                            <input type="date" class="form-control" id="appointmentDate" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="appointmentTime" class="form-label">Time</label>
+                            <input type="time" class="form-control" id="appointmentTime" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="appointmentStatus" class="form-label">Status</label>
+                            <select class="form-control" id="appointmentStatus" required>
+                                <option value="Pending">Pending</option>
+                                <option value="Scheduled">Scheduled</option>
+                                <option value="Pending">Pending</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" onclick="saveAppointment()">Save Appointment</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Auth JS -->
+    <script src="js/auth.js"></script>
+    
+    <!-- Appointments JS -->
+    <script>
+        let appointments = [];
+        let patients = [];
+        let doctors = [];
+        let editingAppointmentId = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const user = requireAuth();
+            if (!user) return;
+            
+            updateUserInfo(user);
+            loadAndApplyHospitalName();
+            
+            // Load patients and doctors first, then appointments
+            loadPatientsAndDoctors().then(() => {
+                loadData();
+            }).catch(err => {
+                console.warn('⚠️ Failed to load patients/doctors, loading appointments anyway:', err);
+                loadData();
+            });
+            
+            // Auto-refresh appointments every 5 seconds to pick up new bookings
+            setInterval(() => {
+                loadData();
+            }, 5000);
+            
+            // Listen for hospital name changes (from settings.html)
+            window.addEventListener('hospitalNameChanged', function(event) {
+                const hospitalName = event.detail.hospitalName;
+                const sidebarLogoText = document.querySelector('.sidebar-logo-text');
+                if (sidebarLogoText) {
+                    sidebarLogoText.textContent = hospitalName;
+                }
+            });
+            
+            document.getElementById('appointmentModal').addEventListener('hidden.bs.modal', function() {
+                editingAppointmentId = null;
+                document.getElementById('appointmentForm').reset();
+            });
+            
+            document.getElementById('statusFilter').addEventListener('change', renderAppointments);
+            
+            // Add search functionality
+            const appointmentSearch = document.getElementById('appointmentSearch');
+            if (appointmentSearch) {
+                appointmentSearch.addEventListener('keyup', function(e) {
+                    const searchTerm = e.target.value.toLowerCase().trim();
+                    filterAppointmentsBySearch(searchTerm);
+                });
+            }
+            
+            const notificationIcon = document.getElementById('notificationIcon');
+            if (notificationIcon) {
+                notificationIcon.addEventListener('click', toggleNotificationDropdown);
+            }
+
+            const messageIcon = document.getElementById('messageIcon');
+            if (messageIcon) {
+                messageIcon.addEventListener('click', toggleMessageDropdown);
+            }
+
+            // Close dropdowns - SUPER FIXED - Only on actual clicks, ignore ALL other events
+            document.addEventListener('click', function(event) {
+                const notificationPanel = document.getElementById('notificationPanel');
+                const messagePanel = document.getElementById('messagePanel');
+
+                // Close notification/message panels
+                if (notificationPanel && !event.target.closest('.navbar-dropdown:has(#notificationIcon)')) {
+                    notificationPanel.style.display = 'none';
+                }
+                if (messagePanel && !event.target.closest('.navbar-dropdown:has(#messageIcon)')) {
+                    messagePanel.style.display = 'none';
+                }
+                
+                // For action dropdowns - SUPER STRICT check
+                const clickedInsideDropdown = event.target.closest('.action-dropdown');
+                const clickedOnMenuButton = event.target.closest('.action-menu-btn');
+                const clickedInsideTable = event.target.closest('table');
+                
+                // Only close if: clicked outside dropdown AND outside menu button
+                if (!clickedInsideDropdown && !clickedOnMenuButton) {
+                    document.querySelectorAll('.action-dropdown.show').forEach(dropdown => {
+                        dropdown.classList.remove('show');
+                        const menuBtn = dropdown.parentElement.querySelector('.action-menu-btn i');
+                        if (menuBtn) {
+                            menuBtn.classList.remove('fa-times');
+                            menuBtn.classList.add('fa-ellipsis-v');
+                        }
+                    });
+                }
+            }, true); // Use capture phase to handle early
+
+            setupRealtimeSync();
+            updateNotificationBadges();
+        });
+
+        // Load patients and doctors from API for select dropdowns
+        function loadPatientsAndDoctors() {
+            return Promise.all([
+                // Load Patients
+                fetch('../backend/api/patients.php?action=list', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`,
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.data) {
+                        patients = data.data.map(p => ({
+                            id: p.id,
+                            name: `${p.first_name || ''} ${p.last_name || ''}`.trim(),
+                            email: p.email,
+                            phone: p.phone
+                        }));
+                        localStorage.setItem('patients', JSON.stringify(patients));
+                        console.log('✅ Loaded ' + patients.length + ' patients');
+                    }
+                })
+                .catch(err => {
+                    console.warn('⚠️ Failed to load patients:', err);
+                    patients = JSON.parse(localStorage.getItem('patients')) || [];
+                }),
+                
+                // Load Doctors
+                fetch('../backend/api/doctors.php?action=list', {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${localStorage.getItem('authToken')}`,
+                        'Content-Type': 'application/json'
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success && data.data) {
+                        doctors = data.data.map(d => ({
+                            id: d.id,
+                            name: `${d.first_name || ''} ${d.last_name || ''}`.trim(),
+                            email: d.email,
+                            phone: d.phone,
+                            specialization: d.specialization
+                        }));
+                        localStorage.setItem('doctors', JSON.stringify(doctors));
+                        console.log('✅ Loaded ' + doctors.length + ' doctors');
+                    }
+                })
+                .catch(err => {
+                    console.warn('⚠️ Failed to load doctors:', err);
+                    doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+                })
+            ]);
+        }
+
+        function loadData() {
+            // Load appointments from admin API
+            console.log('📥 Loading appointments from admin API...');
+            
+            fetch('../backend/api/appointments.php', {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            })
+            .then(response => {
+                if (!response.ok) throw new Error('API Error: ' + response.status);
+                return response.json();
+            })
+            .then(data => {
+                if (data.success && data.data) {
+                    console.log('✅ Loaded ' + data.data.length + ' appointments from API');
+                    console.log('📊 Raw API Response - First 3 appointments:', data.data.slice(0, 3).map(a => ({ id: a.id, status: a.status, patient_id: a.patient_id, patient_name: a.patient_name })));
+                    
+                    // Load patients and doctors for lookup
+                    patients = JSON.parse(localStorage.getItem('patients')) || [];
+                    doctors = JSON.parse(localStorage.getItem('doctors')) || [];
+                    
+                    // Map API response to app format
+                    appointments = data.data.map(apt => {
+                        const mapped = {
+                            id: apt.id,
+                            appointment_code: apt.appointment_number,
+                            patientName: apt.patient_name || apt.pending_patient_name || 'Unknown Patient',
+                            patientId: apt.patient_id,
+                            patientPhone: apt.patient_phone || apt.pending_patient_phone,
+                            patientEmail: apt.patient_email || apt.pending_patient_email,
+                            patientAge: apt.pending_patient_age,
+                            doctorName: `Dr. ${apt.doctor_name || 'Unknown'}`,
+                            doctorId: apt.doctor_id,
+                            date: apt.appointment_date,
+                            appointment_date: apt.appointment_date,
+                            time: formatTimeForDisplay(apt.appointment_time),
+                            appointment_time: apt.appointment_time,
+                            status: capitalizeStatus(apt.status) || 'Pending',
+                            reasonVisit: apt.reason_for_visit,
+                            reason_for_visit: apt.reason_for_visit,
+                            createdAt: apt.created_at,
+                            pending_patient_name: apt.pending_patient_name,
+                            pending_patient_email: apt.pending_patient_email,
+                            pending_patient_phone: apt.pending_patient_phone,
+                            pending_patient_age: apt.pending_patient_age
+                        };
+                        if (apt.id === mapped.id) {
+                            console.log(`📌 Appointment ${apt.id}: API status="${apt.status}" → mapped status="${mapped.status}" | patient_id=${mapped.patientId}`);
+                        }
+                        return mapped;
+                    });
+                    
+                    // Store to localStorage for offline access
+                    localStorage.setItem('appointments', JSON.stringify(appointments));
+                    
+                    populateSelects();
+                    renderAppointments();
+                    updateNotificationBadges(); // ✅ UPDATE BADGE AFTER LOADING APPOINTMENTS
+                    console.log('✅ Rendered ' + appointments.length + ' appointments');
+                } else {
+                    console.error('Invalid API response');
+                    appointments = [];
+                    renderAppointments();
+                    updateNotificationBadges();
+                }
+            })
+            .catch(error => {
+                console.warn('❌ Failed to load from admin API:', error.message);
+                console.log('⚠️ No appointments to display');
+                appointments = [];
+                renderAppointments();
+                updateNotificationBadges();
+            });
+        }
+        
+        function loadAppointmentsFromLocalStorage() {
+            try {
+                appointments = JSON.parse(localStorage.getItem('appointments')) || [];
+                console.log('📋 Loaded from localStorage:', appointments);
+                
+                // Map old field names to new field names
+                appointments = appointments.map((apt, idx) => {
+                    if (apt.patient_name && !apt.patientName) {
+                        apt.patientName = apt.patient_name;
+                    }
+                    if (apt.patient_email && !apt.patientEmail) {
+                        apt.patientEmail = apt.patient_email;
+                    }
+                    if (apt.patient_phone && !apt.patientPhone) {
+                        apt.patientPhone = apt.patient_phone;
+                    }
+                    if (apt.patient_age && !apt.patientAge) {
+                        apt.patientAge = apt.patient_age;
+                    }
+                    if (apt.appointment_date && !apt.date) {
+                        apt.date = apt.appointment_date;
+                    }
+                    if (apt.reason_for_visit && !apt.reasonVisit) {
+                        apt.reasonVisit = apt.reason_for_visit;
+                    }
+                    if (apt.appointment_time && !apt.time) {
+                        apt.time = apt.appointment_time;
+                    }
+                    
+                    if (apt.doctor_id && !apt.doctorName) {
+                        const doctor = doctors.find(d => d.id === apt.doctor_id);
+                        if (doctor) {
+                            apt.doctorName = doctor.name;
+                            apt.doctorId = apt.doctor_id;
+                        }
+                    }
+                    
+                    if (!apt.id) {
+                        apt.id = 'APT' + String(idx + 1).padStart(3, '0');
+                    }
+                    
+                    if (!apt.patientName && apt.patientId) {
+                        const patient = patients.find(p => p.id === apt.patientId);
+                        if (patient) apt.patientName = patient.name;
+                    }
+                    
+                    if (!apt.status) apt.status = 'Pending';
+                    if (!apt.date) apt.date = 'N/A';
+                    if (!apt.time) apt.time = 'N/A';
+                    if (!apt.patientName) apt.patientName = 'Unknown Patient';
+                    if (!apt.doctorName) apt.doctorName = 'Unknown Doctor';
+                    
+                    return apt;
+                });
+                
+                localStorage.setItem('appointments', JSON.stringify(appointments));
+                populateSelects();
+                renderAppointments();
+            } catch (e) {
+                appointments = [];
+                renderAppointments();
+            }
+        }
+        
+        function formatTimeForDisplay(timeStr) {
+            if (!timeStr || timeStr === 'N/A') return 'N/A';
+            
+            // Handle HH:MM format (24-hour) - convert to 12-hour with AM/PM
+            if (typeof timeStr === 'string' && timeStr.match(/^\d{2}:\d{2}/) && !timeStr.includes('AM') && !timeStr.includes('PM')) {
+                const parts = timeStr.split(':');
+                const hour = parseInt(parts[0]);
+                const minute = parts[1];
+                const ampm = hour >= 12 ? 'PM' : 'AM';
+                const displayHour = hour > 12 ? hour - 12 : (hour === 0 ? 12 : hour);
+                return `${displayHour}:${minute} ${ampm}`;
+            }
+            
+            // Already in 12-hour format or other format - return as is
+            return timeStr;
+        }
+        
+        function capitalizeStatus(status) {
+            if (!status) return 'Pending';
+            return status.charAt(0).toUpperCase() + status.slice(1).toLowerCase();
+        }
+
+        function populateSelects() {
+            const patientSelect = document.getElementById('appointmentPatient');
+            const doctorSelect = document.getElementById('appointmentDoctor');
+            
+            patientSelect.innerHTML = '<option value="">Select Patient</option>' + 
+                patients.map(p => `<option value="${p.id}">${p.name}</option>`).join('');
+            
+            doctorSelect.innerHTML = '<option value="">Select Doctor</option>' + 
+                doctors.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+        }
+
+        function renderAppointments() {
+            const tbody = document.getElementById('appointmentTableBody');
+            const statusFilter = document.getElementById('statusFilter').value;
+            
+            const filtered = appointments
+                .map((a, originalIndex) => ({ appointment: a, originalIndex: originalIndex }))
+                .filter(item => !statusFilter || (item.appointment.status || '').toLowerCase() === (statusFilter || '').toLowerCase())
+                // Sort by date (descending) and then by time (descending)
+                .sort((a, b) => {
+                    const dateA = new Date(a.appointment.date || '9999-12-31');
+                    const dateB = new Date(b.appointment.date || '9999-12-31');
+                    
+                    if (dateB.getTime() !== dateA.getTime()) {
+                        return dateB.getTime() - dateA.getTime(); // Most recent first
+                    }
+                    
+                    // If dates are same, sort by time (descending)
+                    const timeA = a.appointment.appointment_time || '00:00';
+                    const timeB = b.appointment.appointment_time || '00:00';
+                    return timeB.localeCompare(timeA);
+                });
+            
+            tbody.innerHTML = filtered.map((item) => {
+                const a = item.appointment;
+                const appointmentIndex = item.originalIndex;
+                
+                const statusClass = {
+                    'Scheduled': 'success',
+                    'Pending': 'warning',
+                    'Completed': 'info',
+                    'Cancelled': 'danger',
+                    'pending': 'warning',
+                    'scheduled': 'success'
+                }[a.status] || 'secondary';
+                
+                // Use patientName (which includes pending_patient_name fallback from mapping)
+                // or fallback to looking up patient by ID, or finally use pending_patient_name
+                let patientName = a.patientName || 
+                                 (a.patientId && patients.find(p => p && p.id === a.patientId)?.name) ||
+                                 a.pending_patient_name ||
+                                 'Unknown Patient';
+                let displayPatientId = a.patientId || 'N/A';
+                
+                let doctorName = 'Unknown Doctor';
+                if (a.doctorName && a.doctorName.trim()) {
+                    doctorName = a.doctorName;
+                } else if (a.doctorId && a.doctorId.trim()) {
+                    const doctor = doctors.find(d => d && d.id === a.doctorId);
+                    if (doctor && doctor.name) doctorName = doctor.name;
+                }
+                
+                const appointmentDate = a.date || 'N/A';
+                const appointmentTime = formatTimeForDisplay(a.time) || 'N/A';
+                
+                const patientEmail = a.patientEmail || '';
+                const patientExists = patients.some(p => 
+                    (patientEmail && p.email === patientEmail) || 
+                    p.name === patientName
+                );
+                
+                return `
+                    <tr data-appointment-index="${appointmentIndex}" data-appointment-id="${a.id}">
+                        <td><strong>${String(a.id).trim()}</strong></td>
+                        <td>${patientName}</td>
+                        <td>${doctorName}</td>
+                        <td>${appointmentDate}</td>
+                        <td>${appointmentTime}</td>
+                        <td><span class="badge bg-${statusClass}">${a.status || 'Pending'}</span></td>
+                        <td>
+                            <button class="action-btn" onclick="openActionModal(${appointmentIndex})" title="Actions">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            
+            localStorage.setItem('appointments', JSON.stringify(appointments));
+        }
+
+        function filterAppointmentsBySearch(searchTerm) {
+            const tbody = document.getElementById('appointmentTableBody');
+            
+            if (!searchTerm) {
+                // If search is cleared, render all appointments
+                renderAppointments();
+                return;
+            }
+            
+            const filtered = appointments
+                .map((a, originalIndex) => ({ appointment: a, originalIndex: originalIndex }))
+                .filter(item => {
+                    const a = item.appointment;
+                    
+                    // Search in: ID, patient name, doctor name, date, time, status
+                    const searchFields = [
+                        String(a.id || '').toLowerCase(),
+                        (a.patientName || '').toLowerCase(),
+                        (a.doctorName || '').toLowerCase(),
+                        (a.date || '').toLowerCase(),
+                        formatTimeForDisplay(a.time || '').toLowerCase(),
+                        (a.status || '').toLowerCase()
+                    ];
+                    
+                    return searchFields.some(field => field.includes(searchTerm));
+                })
+                // Sort by date (descending) and then by time (descending)
+                .sort((a, b) => {
+                    const dateA = new Date(a.appointment.date || '9999-12-31');
+                    const dateB = new Date(b.appointment.date || '9999-12-31');
+                    
+                    if (dateB.getTime() !== dateA.getTime()) {
+                        return dateB.getTime() - dateA.getTime(); // Most recent first
+                    }
+                    
+                    // If dates are same, sort by time (descending)
+                    const timeA = a.appointment.appointment_time || '00:00';
+                    const timeB = b.appointment.appointment_time || '00:00';
+                    return timeB.localeCompare(timeA);
+                });
+            
+            tbody.innerHTML = filtered.map((item) => {
+                const a = item.appointment;
+                const appointmentIndex = item.originalIndex;
+                
+                const statusClass = {
+                    'Scheduled': 'success',
+                    'Pending': 'warning',
+                    'Completed': 'info',
+                    'Cancelled': 'danger',
+                    'pending': 'warning',
+                    'scheduled': 'success'
+                }[a.status] || 'secondary';
+                
+                // Use patientName (which includes pending_patient_name fallback from mapping)
+                // or fallback to looking up patient by ID, or finally use pending_patient_name
+                let patientName = a.patientName || 
+                                 (a.patientId && patients.find(p => p && p.id === a.patientId)?.name) ||
+                                 a.pending_patient_name ||
+                                 'Unknown Patient';
+                
+                let doctorName = 'Unknown Doctor';
+                if (a.doctorName && a.doctorName.trim()) {
+                    doctorName = a.doctorName;
+                } else if (a.doctorId && a.doctorId.trim()) {
+                    const doctor = doctors.find(d => d && d.id === a.doctorId);
+                    if (doctor && doctor.name) doctorName = doctor.name;
+                }
+                
+                const appointmentDate = a.date || 'N/A';
+                const appointmentTime = formatTimeForDisplay(a.time) || 'N/A';
+                
+                return `
+                    <tr data-appointment-index="${appointmentIndex}" data-appointment-id="${a.id}">
+                        <td><strong>${String(a.id).trim()}</strong></td>
+                        <td>${patientName}</td>
+                        <td>${doctorName}</td>
+                        <td>${appointmentDate}</td>
+                        <td>${appointmentTime}</td>
+                        <td><span class="badge bg-${statusClass}">${a.status || 'Pending'}</span></td>
+                        <td>
+                            <button class="action-btn" onclick="openActionModal(${appointmentIndex})" title="Actions">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function editAppointment(index) {
+            closeActionModal();
+            
+            const apt = appointments[index];
+            if (!apt) {
+                alert('Appointment not found');
+                return;
+            }
+            
+            editingAppointmentId = index;
+            
+            let patientId = apt.patientId || '';
+            let doctorId = apt.doctorId || '';
+            
+            // For pending appointments with no patient yet
+            if (!patientId && apt.pending_patient_name) {
+                // Check if patient already exists with this email
+                const existingPatient = patients.find(p => 
+                    p.email === apt.pending_patient_email || 
+                    p.phone === apt.pending_patient_phone
+                );
+                if (existingPatient) {
+                    patientId = existingPatient.id;
+                } else {
+                    // Patient doesn't exist yet - we'll create it or let admin link to existing
+                    // For now, leave patientId empty and show pending patient info
+                    console.log('📝 Pending patient info:', {
+                        name: apt.pending_patient_name,
+                        email: apt.pending_patient_email,
+                        phone: apt.pending_patient_phone,
+                        age: apt.pending_patient_age
+                    });
+                }
+            } else if (!patientId && apt.patientName) {
+                const patient = patients.find(p => p.name === apt.patientName);
+                patientId = patient?.id || '';
+            }
+            
+            if (!doctorId && apt.doctorName) {
+                const doctor = doctors.find(d => d.name === apt.doctorName);
+                doctorId = doctor?.id || '';
+            }
+            
+            let timeValue = apt.time || '';
+            if (timeValue.includes(' AM') || timeValue.includes(' PM')) {
+                timeValue = timeValue.replace(' AM', '').replace(' PM', '');
+            }
+            
+            document.getElementById('appointmentPatient').value = patientId;
+            document.getElementById('appointmentDoctor').value = doctorId;
+            document.getElementById('appointmentDate').value = apt.date || '';
+            document.getElementById('appointmentTime').value = timeValue;
+            document.getElementById('appointmentStatus').value = apt.status || 'Pending';
+            
+            // Store pending patient info for later use
+            document.getElementById('appointmentModal').dataset.pendingPatientName = apt.pending_patient_name || '';
+            document.getElementById('appointmentModal').dataset.pendingPatientEmail = apt.pending_patient_email || '';
+            document.getElementById('appointmentModal').dataset.pendingPatientPhone = apt.pending_patient_phone || '';
+            document.getElementById('appointmentModal').dataset.pendingPatientAge = apt.pending_patient_age || '';
+            document.getElementById('appointmentModal').dataset.appointmentId = apt.id || '';
+            
+            // Update display with appointment info
+            updateAppointmentDisplay();
+            
+            new bootstrap.Modal(document.getElementById('appointmentModal')).show();
+        }
+
+        function updateAppointmentDisplay() {
+            const patientId = document.getElementById('appointmentPatient').value;
+            const doctorId = document.getElementById('appointmentDoctor').value;
+            const patientSelect = document.getElementById('appointmentPatient');
+            const doctorSelect = document.getElementById('appointmentDoctor');
+            
+            let patientText = patientSelect.options[patientSelect.selectedIndex]?.text || 'Select Patient';
+            let doctorText = doctorSelect.options[doctorSelect.selectedIndex]?.text || 'Select Doctor';
+            
+            let displayText = '';
+            if (patientId && doctorId) {
+                displayText = `${patientText} ↔ ${doctorText}`;
+            } else if (patientId) {
+                displayText = `Patient: ${patientText}`;
+            } else if (doctorId) {
+                displayText = `Doctor: ${doctorText}`;
+            }
+            
+            const infoDisplay = document.getElementById('appointmentInfoDisplay');
+            if (infoDisplay) {
+                infoDisplay.textContent = displayText || '';
+            }
+        }
+
+        function saveAppointment() {
+            const form = document.getElementById('appointmentForm');
+            if (!form.checkValidity()) {
+                form.reportValidity();
+                return;
+            }
+
+            let patientId = document.getElementById('appointmentPatient').value;
+            const doctorId = document.getElementById('appointmentDoctor').value;
+            const appointmentModal = document.getElementById('appointmentModal');
+            const appointmentIdToUpdate = appointmentModal.dataset.appointmentId;
+            
+            // Check for pending patient info
+            const pendingPatientName = appointmentModal.dataset.pendingPatientName;
+            const pendingPatientEmail = appointmentModal.dataset.pendingPatientEmail;
+            const pendingPatientPhone = appointmentModal.dataset.pendingPatientPhone;
+            const pendingPatientAge = appointmentModal.dataset.pendingPatientAge;
+            
+            // If this is a pending appointment and no patient selected, auto-create patient
+            if (!patientId && pendingPatientName) {
+                // Create patient automatically
+                const nameParts = pendingPatientName.split(' ');
+                const firstName = nameParts[0];
+                const lastName = nameParts.slice(1).join(' ') || '';
+                
+                const newPatient = {
+                    id: 'P' + Date.now(),
+                    name: pendingPatientName,
+                    firstName: firstName,
+                    lastName: lastName,
+                    email: pendingPatientEmail,
+                    phone: pendingPatientPhone,
+                    age: pendingPatientAge,
+                    gender: 'Other',
+                    registrationNumber: 'PAT-' + Date.now()
+                };
+                
+                // Add to patients array
+                patients.push(newPatient);
+                localStorage.setItem('patients', JSON.stringify(patients));
+                
+                // Update dropdown and select it
+                populateSelects();
+                patientId = newPatient.id;
+                document.getElementById('appointmentPatient').value = patientId;
+                
+                console.log('✅ Auto-created patient from pending appointment:', newPatient);
+            }
+            
+            const patient = patients.find(p => p.id === patientId);
+            const doctor = doctors.find(d => d.id === doctorId);
+
+            if (!patient || !doctor) {
+                alert('Please select a valid patient and doctor');
+                return;
+            }
+
+            const appointmentData = {
+                patientId: patientId,
+                patientName: patient.name || patient.fullName,
+                doctorId: doctorId,
+                doctorName: doctor.name || doctor.fullName,
+                date: document.getElementById('appointmentDate').value,
+                time: document.getElementById('appointmentTime').value,
+                status: document.getElementById('appointmentStatus').value
+            };
+
+            if (editingAppointmentId !== null && appointmentIdToUpdate) {
+                // Update existing appointment - for pending appointments changing to scheduled
+                // API call to update appointment with patient_id
+                const apiPayload = {
+                    status: appointmentData.status,
+                    patient_id: patientId,
+                    reason_for_visit: document.getElementById('appointmentReason')?.value || ''
+                };
+                
+                fetch('http://localhost/Astamika/backend/api/appointments.php/' + appointmentIdToUpdate, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(apiPayload)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Update localStorage as backup
+                        const originalAppointment = appointments[editingAppointmentId];
+                        appointments[editingAppointmentId] = {
+                            ...originalAppointment,
+                            ...appointmentData,
+                            patientId: patientId,
+                            pending_patient_name: undefined,
+                            pending_patient_email: undefined,
+                            pending_patient_phone: undefined,
+                            pending_patient_age: undefined
+                        };
+                        localStorage.setItem('appointments', JSON.stringify(appointments));
+                        
+                        renderAppointments();
+                        updateNotificationBadges();
+                        alert('✅ Appointment updated successfully!');
+                        bootstrap.Modal.getInstance(document.getElementById('appointmentModal')).hide();
+                    } else {
+                        alert('❌ Error: ' + (data.message || 'Failed to update appointment'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    // Fallback: save to localStorage only
+                    const originalAppointment = appointments[editingAppointmentId];
+                    appointments[editingAppointmentId] = {
+                        ...originalAppointment,
+                        ...appointmentData
+                    };
+                    localStorage.setItem('appointments', JSON.stringify(appointments));
+                    renderAppointments();
+                    updateNotificationBadges();
+                    alert('✅ Appointment updated (local save)');
+                    bootstrap.Modal.getInstance(document.getElementById('appointmentModal')).hide();
+                });
+            } else {
+                // Create new appointment via API
+                const appointmentPayload = {
+                    patientId: patientId,
+                    doctorId: doctorId,
+                    date: appointmentData.date,
+                    time: appointmentData.time,
+                    reason_for_visit: document.getElementById('appointmentReason')?.value || ''
+                };
+
+                fetch('http://localhost/Astamika/backend/api/appointments.php?action=book', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(appointmentPayload)
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Add to localStorage with PENDING status
+                        appointments.push({ 
+                            id: data.appointment_id || ('APT' + String(appointments.length + 1).padStart(3, '0')),
+                            patientId: patientId,
+                            patientName: patient.name || patient.fullName,
+                            doctorId: doctorId,
+                            doctorName: doctor.name || doctor.fullName,
+                            status: 'Pending',
+                            createdAt: new Date().toISOString()
+                        });
+                        localStorage.setItem('appointments', JSON.stringify(appointments));
+                        
+                        renderAppointments();
+                        alert('✅ Appointment created successfully!');
+                        bootstrap.Modal.getInstance(document.getElementById('appointmentModal')).hide();
+                    } else {
+                        alert('❌ Error: ' + (data.message || 'Failed to create appointment'));
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    alert('❌ Error creating appointment: ' + error.message);
+                });
+            }
+            
+            editingAppointmentId = null;
+        }
+
+        function deleteAppointment(index) {
+            closeActionModal();
+            
+            const apt = appointments[index];
+            if (!apt) {
+                alert('Appointment not found');
+                return;
+            }
+            
+            if (confirm(`Are you sure you want to delete appointment #${apt.id} for ${apt.patientName}?`)) {
+                const appointmentId = apt.id;
+                
+                // Step 1: Remove from local appointments array first
+                appointments.splice(index, 1);
+                
+                // Step 2: Save to localStorage immediately with special marker
+                localStorage.setItem('appointments', JSON.stringify(appointments));
+                
+                // Step 3: Add to deleted list to prevent reload from re-adding it
+                let deletedAppointments = JSON.parse(localStorage.getItem('deletedAppointments')) || [];
+                if (!deletedAppointments.includes(appointmentId)) {
+                    deletedAppointments.push(appointmentId);
+                }
+                localStorage.setItem('deletedAppointments', JSON.stringify(deletedAppointments));
+                
+                console.log('✅ Appointment deleted locally. ID:', appointmentId);
+                console.log('🗑️ Deleted appointments list:', deletedAppointments);
+                
+                // Step 4: Delete from backend API (even without auth token)
+                const authToken = localStorage.getItem('authToken');
+                const headers = {
+                    'Content-Type': 'application/json'
+                };
+                if (authToken) {
+                    headers['Authorization'] = `Bearer ${authToken}`;
+                }
+                
+                fetch(`../backend/api/appointments.php/${appointmentId}`, {
+                    method: 'DELETE',
+                    headers: headers
+                })
+                .then(response => {
+                    if (response.ok) {
+                        console.log('✅ Backend deletion successful');
+                    } else {
+                        console.warn('⚠️ Backend deletion response:', response.status);
+                    }
+                    return response.json();
+                })
+                .catch(error => console.warn('❌ Backend delete failed:', error.message));
+                
+                // Step 5: Dispatch custom event for dashboard
+                try {
+                    const appointmentEvent = new CustomEvent('appointmentUpdated', {
+                        detail: { 
+                            appointments: appointments,
+                            action: 'deleted',
+                            deletedId: appointmentId,
+                            deletedAppointments: deletedAppointments  // Pass the entire list
+                        }
+                    });
+                    window.dispatchEvent(appointmentEvent);
+                    console.log('📢 appointmentUpdated event dispatched with deletedList:', deletedAppointments);
+                } catch (e) {
+                    console.warn('Error dispatching event:', e);
+                }
+                
+                // Step 6: Re-render table
+                renderAppointments();
+                updateNotificationBadges();
+                
+                // Show success message
+                alert('✅ Appointment deleted successfully!');
+                
+                // Step 7: Update dashboard if accessible
+                if (window.parent && window.parent.updateNotificationBadges && typeof window.parent.updateNotificationBadges === 'function') {
+                    try {
+                        window.parent.updateNotificationBadges();
+                        console.log('✅ Parent dashboard updated');
+                    } catch (e) {
+                        console.warn('Error updating parent:', e);
+                    }
+                }
+            }
+        }
+
+        function addPatientFromAppointment(index) {
+            closeActionModal();
+            
+            const apt = appointments[index];
+            if (!apt) {
+                alert('Appointment not found');
+                return;
+            }
+
+            let patientEmail = apt.patientEmail || '';
+            let patientName = apt.patientName || 'Unknown Patient';
+            
+            // If name is too short, ask admin to provide complete name
+            if (patientName.length < 3 || patientName === 'Unknown Patient') {
+                patientName = prompt('Please enter patient\'s full name:', patientName);
+                if (!patientName) return; // User cancelled
+            }
+            
+            // Only prevent if THIS appointment already has a patient linked
+            if (apt.patientId && apt.patientId > 0) {
+                alert('This appointment already has a patient linked');
+                return;
+            }
+
+            // Split full name into first and last name for API
+            const nameParts = patientName.split(' ');
+            const firstName = nameParts[0] || '';
+            const lastName = nameParts.slice(1).join(' ') || '';
+
+            const patientData = {
+                first_name: firstName,
+                last_name: lastName,
+                email: patientEmail || '',
+                phone: apt.patientPhone || '',
+                age: apt.patientAge ? parseInt(apt.patientAge) : null,
+                date_of_birth: apt.patientAge ? new Date().getFullYear() - parseInt(apt.patientAge) + '-01-01' : '',
+                gender: '',
+                address: '',
+                status: 'active'
+            };
+
+            // ✅ NEW: Check if patient already exists by email BEFORE trying to create
+            const authToken = localStorage.getItem('authToken');
+            const checkHeaders = { 'Content-Type': 'application/json' };
+            if (authToken) {
+                checkHeaders['Authorization'] = `Bearer ${authToken}`;
+            }
+            
+            fetch('http://localhost/Astamika/backend/api/patients.php?action=list', {
+                method: 'GET',
+                headers: checkHeaders
+            })
+            .then(response => response.json())
+            .then(checkData => {
+                if (checkData.success && checkData.data) {
+                    // Check if patient with this email already exists
+                    const existingPatient = checkData.data.find(p => p.email === patientEmail);
+                    
+                    if (existingPatient) {
+                        // Patient already exists - use existing patient ID
+                        console.log('✅ Patient already exists with email:', patientEmail, 'ID:', existingPatient.id);
+                        
+                        const newPatient = {
+                            id: existingPatient.id,
+                            fullName: `${existingPatient.first_name || ''} ${existingPatient.last_name || ''}`.trim(),
+                            name: `${existingPatient.first_name || ''} ${existingPatient.last_name || ''}`.trim(),
+                            email: existingPatient.email || '',
+                            phone: existingPatient.phone || '',
+                            age: existingPatient.age || '',
+                            gender: existingPatient.gender || '',
+                            address: existingPatient.address || '',
+                            status: 'active'
+                        };
+                        
+                        return updateAppointmentWithPatient(apt, newPatient, patientEmail, patientName, 'existing');
+                    } else {
+                        // Patient doesn't exist - create new one
+                        return createNewPatient(patientData, apt, patientEmail, patientName);
+                    }
+                } else {
+                    // If check fails, try to create new patient anyway
+                    return createNewPatient(patientData, apt, patientEmail, patientName);
+                }
+            })
+            .catch(error => {
+                console.error('Error checking patient existence:', error);
+                // Fallback: try to create patient
+                return createNewPatient(patientData, apt, patientEmail, patientName);
+            });
+        }
+        
+        function updateAppointmentWithPatient(apt, newPatient, patientEmail, patientName, isExisting) {
+            // Update appointment status in local array - will be synced with database
+            const originalStatus = apt.status;
+            apt.status = 'scheduled'; // Use lowercase to match database
+            apt.patientId = newPatient.id;
+            
+            console.log('🔄 Updating appointment:', { id: apt.id, newStatus: 'scheduled', patientId: newPatient.id });
+
+            // Update appointment status in database
+            const authToken = localStorage.getItem('authToken');
+            const updateHeaders = { 'Content-Type': 'application/json' };
+            if (authToken) {
+                updateHeaders['Authorization'] = `Bearer ${authToken}`;
+            }
+            
+            fetch(`http://localhost/Astamika/backend/api/appointments.php/${apt.id}`, {
+                method: 'PUT',
+                headers: updateHeaders,
+                body: JSON.stringify({
+                    status: 'scheduled',
+                    patient_id: newPatient.id
+                })
+            })
+            .then(response => {
+                console.log('📤 API Response Status:', response.status, response.statusText);
+                
+                // Try to parse response as JSON
+                return response.text().then(text => {
+                    console.log('📥 API Response Body:', text);
+                    try {
+                        return { ok: response.ok, status: response.status, data: JSON.parse(text) };
+                    } catch (e) {
+                        return { ok: response.ok, status: response.status, data: { raw: text } };
+                    }
+                });
+            })
+            .then(result => {
+                if (result.ok || result.status === 200 || (result.data && result.data.success)) {
+                    console.log('✅ Appointment status updated in database:', result.data);
+                    
+                    // IMMEDIATELY update the local appointment object and UI
+                    apt.status = 'Scheduled'; // Capitalize for display
+                    apt.patientId = newPatient.id;
+                    apt.patientName = patientName;
+                    apt.patientEmail = patientEmail;
+                    apt.patientPhone = newPatient.phone || '';
+                    apt.pending_patient_name = undefined;
+                    apt.pending_patient_email = undefined;
+                    apt.pending_patient_phone = undefined;
+                    apt.pending_patient_age = undefined;
+                    
+                    // Update localStorage immediately
+                    localStorage.setItem('appointments', JSON.stringify(appointments));
+                    
+                    // UPDATE UI IMMEDIATELY - don't wait for loadData()
+                    console.log('🎯 Updating UI immediately with new status:', apt.status);
+                    renderAppointments();
+                    updateNotificationBadges();
+                    
+                    // Close modal immediately
+                    closeActionModal();
+                    
+                    // Show success message
+                    const patientStatus = isExisting === 'existing' ? '(already existed)' : '(newly created)';
+                    alert(`✅ Patient "${patientName}" linked to appointment! ${patientStatus}\n\nID: ${newPatient.id}\nEmail: ${patientEmail}\nPhone: ${newPatient.phone || 'N/A'}\n\nAppointment status changed to SCHEDULED`);
+                    
+                    // Reload from database in background to ensure sync (don't wait for it)
+                    setTimeout(() => {
+                        console.log('🔄 Background sync: reloading from database...');
+                        loadData();
+                        
+                        // Notify other pages (dashboard) via localStorage
+                        localStorage.setItem('lastAppointmentUpdate', JSON.stringify({
+                            appointmentId: apt.id,
+                            patientId: newPatient.id,
+                            status: 'Scheduled',
+                            timestamp: Date.now()
+                        }));
+                        console.log('📢 Broadcasted appointment update to other tabs via localStorage');
+                        
+                        // Also dispatch event for same-page listeners
+                        window.dispatchEvent(new CustomEvent('appointmentUpdated', {
+                            detail: { 
+                                appointmentId: apt.id,
+                                patientId: newPatient.id,
+                                status: 'Scheduled'
+                            }
+                        }));
+                    }, 1000);
+                } else {
+                    console.error('❌ API returned error:', result.status, result.data);
+                    throw new Error(`API error ${result.status}: ${result.data?.message || 'Unknown error'}`);
+                }
+            })
+            .catch(err => {
+                console.error('❌ Error updating appointment status:', err);
+                alert('⚠️ Error: Could not update appointment status in database.\n\nError: ' + err.message);
+                
+                // Revert local changes
+                apt.status = originalStatus;
+                
+                // Reload to sync with database
+                setTimeout(() => {
+                    loadData();
+                    renderAppointments();
+                }, 500);
+            });
+        }
+        
+        function createNewPatient(patientData, apt, patientEmail, patientName) {
+            // Save patient to database via API
+            fetch('http://localhost/Astamika/backend/api/patients.php?action=create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(patientData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Create local patient object with API-returned ID
+                    const newPatient = {
+                        id: data.patient_id || ('P' + String(patients.length + 1).padStart(3, '0')),
+                        fullName: patientName,
+                        name: patientName,
+                        email: patientEmail || '',
+                        phone: apt.patientPhone || '',
+                        age: apt.patientAge || '',
+                        gender: '',
+                        address: '',
+                        dateAdded: new Date().toISOString(),
+                        status: 'active'
+                    };
+
+                    // Add to local patients array and localStorage
+                    patients.push(newPatient);
+                    localStorage.setItem('patients', JSON.stringify(patients));
+
+                    return updateAppointmentWithPatient(apt, newPatient, patientEmail, patientName, 'new');
+                } else {
+                    alert('❌ Error saving patient: ' + (data.message || 'Unknown error'));
+                }
+            })
+            .catch(error => {
+                console.error('Error creating patient:', error);
+                alert('❌ Error saving patient: ' + error.message);
+            });
+        }
+
+        function toggleUserDropdown() {
+            alert('User Profile');
+        }
+
+        function logoutUser() {
+            if (confirm('Are you sure you want to logout?')) {
+                logout();
+            }
+        }
+
+        function toggleSubmenu(element) {
+            element.parentElement.classList.toggle('expanded');
+            const submenu = element.parentElement.querySelector('.nav-submenu');
+            if (submenu) submenu.classList.toggle('show');
+        }
+
+        function updateNotificationBadges() {
+            try {
+                // Use the global appointments array (loaded from API) instead of localStorage
+                const appointmentsList = appointments || JSON.parse(localStorage.getItem('appointments')) || [];
+                
+                // Count ONLY pending appointments, comparing case-insensitively
+                const pendingAppointments = appointmentsList.filter(a => {
+                    const status = (a.status || '').toLowerCase().trim();
+                    return status === 'pending';
+                }).length;
+                
+                console.log('🔔 Badge Update:', { total: appointmentsList.length, pending: pendingAppointments, statuses: appointmentsList.map(a => a.status) });
+                
+                const notificationBadgeEl = document.getElementById('notificationCount');
+                if (notificationBadgeEl) {
+                    notificationBadgeEl.textContent = pendingAppointments;
+                    console.log('✅ Badge updated to:', pendingAppointments);
+                }
+                
+                const messages = JSON.parse(localStorage.getItem('messages')) || [];
+                const unreadMessages = messages.filter(m => !m.read).length;
+                
+                const messageBadgeEl = document.getElementById('messageCount');
+                if (messageBadgeEl) {
+                    messageBadgeEl.textContent = unreadMessages;
+                }
+
+                updateNotificationList(pendingAppointments);
+                updateMessageList(unreadMessages, messages);
+            } catch (error) {
+                console.error('❌ Error updating notification badges:', error);
+            }
+        }
+
+        function updateNotificationList(count) {
+            try {
+                const notificationList = document.getElementById('notificationList');
+                if (!notificationList) return;
+
+                if (count === 0) {
+                    notificationList.innerHTML = '<p class="text-muted text-center py-3">No pending appointments</p>';
+                    return;
+                }
+
+                // Use the global appointments array (loaded from API) instead of localStorage
+                const appointmentsList = appointments || JSON.parse(localStorage.getItem('appointments')) || [];
+                
+                // Filter ONLY pending appointments - not scheduled
+                const pendingAppointments = appointmentsList.filter(a => {
+                    const status = (a.status || '').toLowerCase().trim();
+                    return status === 'pending';
+                }).slice(0, 5);
+
+                console.log('📋 Notification List - Showing pending appointments:', pendingAppointments.length);
+
+                notificationList.innerHTML = pendingAppointments.map(apt => `
+                    <div class="notification-item p-2 border-bottom">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <p class="mb-1 small"><strong>${apt.patient_name || apt.patientName || 'Unknown Patient'}</strong></p>
+                                <p class="mb-1 small text-muted">Dr. ${apt.doctor_name || apt.doctorName || 'Unknown Doctor'}</p>
+                                <p class="mb-0 small text-muted">${apt.appointment_date || apt.date || 'No date'} at ${apt.appointment_time || apt.time || 'No time'}</p>
+                            </div>
+                            <span class="badge bg-warning text-dark">Pending</span>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                console.error('❌ Error updating notification list:', error);
+            }
+        }
+
+        function updateMessageList(count, messages) {
+            try {
+                const messageList = document.getElementById('messageList');
+                if (!messageList) return;
+
+                if (count === 0 && messages.length === 0) {
+                    messageList.innerHTML = '<p class="text-muted text-center py-3">No messages</p>';
+                    return;
+                }
+
+                const unreadMessages = messages.filter(m => !m.read).slice(0, 5);
+                
+                if (unreadMessages.length === 0) {
+                    messageList.innerHTML = '<p class="text-muted text-center py-3">No unread messages</p>';
+                    return;
+                }
+
+                messageList.innerHTML = unreadMessages.map((msg, idx) => `
+                    <div class="message-item p-2 border-bottom">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div style="flex: 1;">
+                                <p class="mb-1 small"><strong>${msg.from || 'Unknown Sender'}</strong></p>
+                                <p class="mb-1 small">${msg.subject || 'No subject'}</p>
+                                <p class="mb-0 small text-muted">${msg.date || new Date().toLocaleDateString()}</p>
+                            </div>
+                            <i class="fas fa-envelope text-primary small"></i>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (error) {
+                // Error updating message list
+            }
+        }
+
+        function toggleNotificationDropdown() {
+            const notificationPanel = document.getElementById('notificationPanel');
+            const messagePanel = document.getElementById('messagePanel');
+            
+            if (notificationPanel) {
+                const isVisible = notificationPanel.style.display !== 'none';
+                notificationPanel.style.display = isVisible ? 'none' : 'block';
+                if (!isVisible) {
+                    messagePanel.style.display = 'none';
+                }
+            }
+        }
+
+        function toggleMessageDropdown() {
+            const messagePanel = document.getElementById('messagePanel');
+            const notificationPanel = document.getElementById('notificationPanel');
+            
+            if (messagePanel) {
+                const isVisible = messagePanel.style.display !== 'none';
+                messagePanel.style.display = isVisible ? 'none' : 'block';
+                if (!isVisible) {
+                    notificationPanel.style.display = 'none';
+                }
+            }
+        }
+
+        function closeNotificationDropdown() {
+            const notificationPanel = document.getElementById('notificationPanel');
+            if (notificationPanel) notificationPanel.style.display = 'none';
+        }
+
+        function closeMessageDropdown() {
+            const messagePanel = document.getElementById('messagePanel');
+            if (messagePanel) messagePanel.style.display = 'none';
+        }
+
+        // Action Modal Functions
+        function openActionModal(index) {
+            const apt = appointments[index];
+            
+            const patientEmail = apt.patientEmail || '';
+            const patientName = apt.patientName || 'Unknown Patient';
+            
+            // Check if THIS appointment already has a linked patient (not pending)
+            // This is different from checking if email exists in patients list
+            const hasLinkedPatient = apt.patientId && apt.patientId > 0;
+            
+            console.log('Appointment check - ID: ' + apt.id + ' | patientId: ' + apt.patientId + ' | hasLinkedPatient: ' + hasLinkedPatient);
+            
+            const modalBody = document.getElementById('actionModalBody');
+            modalBody.innerHTML = `
+                ${!hasLinkedPatient ? `
+                    <div class="action-modal-item add-patient-action" id="addPatientBtn-${index}" onclick="addPatientFromAppointment(${index})">
+                        <i class="fas fa-user-plus"></i>
+                        <span>Add as Patient</span>
+                    </div>
+                ` : `
+                    <div class="action-modal-item disabled">
+                        <i class="fas fa-check"></i>
+                        <span>Patient Added</span>
+                    </div>
+                `}
+                <div class="action-modal-item edit-action" onclick="editAppointment(${index})">
+                    <i class="fas fa-edit"></i>
+                    <span>Edit Appointment</span>
+                </div>
+                <div class="action-modal-divider"></div>
+                <div class="action-modal-item delete-action" onclick="deleteAppointment(${index})">
+                    <i class="fas fa-trash"></i>
+                    <span>Delete Appointment</span>
+                </div>
+            `;
+            
+            document.getElementById('actionModal').classList.add('show');
+        }
+
+        function closeActionModal() {
+            document.getElementById('actionModal').classList.remove('show');
+        }
+
+        function setupRealtimeSync() {
+            // Close action modal when clicking outside
+            document.getElementById('actionModal').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeActionModal();
+                }
+            });
+
+            window.addEventListener('appointmentCreated', function(event) {
+                loadData();
+                updateNotificationBadges();
+            });
+
+            window.addEventListener('messageCreated', function(event) {
+                updateNotificationBadges();
+            });
+
+            // Set up periodic refresh from API (every 30 seconds)
+            const apiRefreshInterval = setInterval(function() {
+                const authToken = localStorage.getItem('authToken');
+                if (authToken) {
+                    console.log('🔄 Auto-refreshing appointments from API...');
+                    loadData();
+                }
+            }, 30000); // Refresh every 30 seconds
+
+            // Also check localStorage for quick changes every 2 seconds
+            const localStorageCheckInterval = setInterval(function() {
+                try {
+                    const currentAppointments = JSON.parse(localStorage.getItem('appointments')) || [];
+                    const currentMessages = JSON.parse(localStorage.getItem('messages')) || [];
+                    
+                    if (!window.lastAppointmentCountCheck) {
+                        window.lastAppointmentCountCheck = currentAppointments.length;
+                        window.lastMessageCountCheck = currentMessages.length;
+                    } else {
+                        // If localStorage count changed, refresh from API
+                        if (currentAppointments.length !== window.lastAppointmentCountCheck) {
+                            console.log('✅ Detected appointment count change, reloading from API...');
+                            loadData();
+                            updateNotificationBadges();
+                            window.lastAppointmentCountCheck = currentAppointments.length;
+                        }
+                        
+                        if (currentMessages.length !== window.lastMessageCountCheck) {
+                            updateNotificationBadges();
+                            window.lastMessageCountCheck = currentMessages.length;
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Error in localStorage poll:', e);
+                }
+            }, 2000); // Check every 2 seconds
+        }
+
+        // Function to load hospital name from settings and apply to sidebar
+        function loadAndApplyHospitalName() {
+            try {
+                const settings = JSON.parse(localStorage.getItem('hospitalSettings')) || {};
+                const hospitalName = settings.name || 'ASTMIKA';
+                
+                const sidebarLogoText = document.querySelector('.sidebar-logo-text');
+                if (sidebarLogoText) {
+                    sidebarLogoText.textContent = hospitalName;
+                }
+            } catch (e) {
+                // Silent fail - use default name
+            }
+        }
+    </script>
+        <script src="js/hospital-name.js"></script>
+    <script src="js/module-settings.js"></script>
+</body>
+</html>
